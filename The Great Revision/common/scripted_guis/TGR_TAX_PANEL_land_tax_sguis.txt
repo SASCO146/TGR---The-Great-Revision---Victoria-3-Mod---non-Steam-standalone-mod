@@ -1,0 +1,281 @@
+﻿tgr_land_tax_decrease_sgui = {
+    scope = country
+    effect = {
+        if = {
+            limit = {
+                NOT = {
+                    has_variable = tgr_land_tax
+                }
+            }
+            set_variable = {
+                name = tgr_land_tax
+                value = tgr_calculate_land_tax_from_current_law
+            }
+        }
+        else = {
+            change_variable = {
+                name = tgr_land_tax
+                subtract = 0.25
+            }
+            change_variable = {
+                name = tgr_land_tax
+                max = 0
+            }
+        }
+        if = {
+            limit = {
+                has_modifier = tgr_land_tax
+            }
+            remove_modifier = tgr_land_tax
+        }
+        set_local_variable = {
+            name = land_tax_temp
+            value = var:tgr_land_tax
+        }
+        add_modifier = {
+            name = tgr_land_tax
+            multiplier = local_var:land_tax_temp
+        }
+    }
+    is_valid = {
+        has_variable = tgr_land_tax
+        NOT = {
+            var:tgr_land_tax = 0
+        }
+    }
+}
+
+tgr_land_tax_increase_sgui = {
+    scope = country
+    effect = {
+        if = {
+            limit = {
+                NOT = {
+                    has_variable = tgr_land_tax
+                }
+            }
+            set_variable = {
+                name = tgr_land_tax
+                value = tgr_calculate_land_tax_from_current_law
+            }
+        }
+        else = {
+            change_variable = {
+                name = tgr_land_tax
+                add = 0.25
+            }
+            change_variable = {
+                name = tgr_land_tax
+                min = calculate_max_land_tax_level
+            }
+        }
+        if = {
+            limit = {
+                has_modifier = tgr_land_tax
+            }
+            remove_modifier = tgr_land_tax
+        }
+        set_local_variable = {
+            name = land_tax_temp
+            value = var:tgr_land_tax
+        }
+        add_modifier = {
+            name = tgr_land_tax
+            multiplier = local_var:land_tax_temp
+        }
+    }
+    is_valid = {
+        has_variable = tgr_land_tax
+        NOT = {
+            var:tgr_land_tax = calculate_max_land_tax_level
+        }
+    }
+}
+
+tgr_land_tax_decrease_shift_sgui = {
+    scope = country
+    effect = {
+        if = {
+            limit = {
+                NOT = {
+                    has_variable = tgr_land_tax
+                }
+            }
+            set_variable = {
+                name = tgr_land_tax
+                value = tgr_calculate_land_tax_from_current_law
+            }
+        }
+        else = {
+            change_variable = {
+                name = tgr_land_tax
+                subtract = 0.50
+            }
+            change_variable = {
+                name = tgr_land_tax
+                max = 0
+            }
+        }
+        if = {
+            limit = {
+                has_modifier = tgr_land_tax
+            }
+            remove_modifier = tgr_land_tax
+        }
+        set_local_variable = {
+            name = land_tax_temp
+            value = var:tgr_land_tax
+        }
+        add_modifier = {
+            name = tgr_land_tax
+            multiplier = local_var:land_tax_temp
+        }
+    }
+    is_valid = {
+        has_variable = tgr_land_tax
+        NOT = {
+            var:tgr_land_tax = 0
+        }
+    }
+}
+
+tgr_land_tax_increase_shift_sgui = {
+    scope = country
+    effect = {
+        if = {
+            limit = {
+                NOT = {
+                    has_variable = tgr_land_tax
+                }
+            }
+            set_variable = {
+                name = tgr_land_tax
+                value = tgr_calculate_land_tax_from_current_law
+            }
+        }
+        else = {
+            change_variable = {
+                name = tgr_land_tax
+                add = 0.50
+            }
+            change_variable = {
+                name = tgr_land_tax
+                min = calculate_max_land_tax_level
+            }
+        }
+        if = {
+            limit = {
+                has_modifier = tgr_land_tax
+            }
+            remove_modifier = tgr_land_tax
+        }
+        set_local_variable = {
+            name = land_tax_temp
+            value = var:tgr_land_tax
+        }
+        add_modifier = {
+            name = tgr_land_tax
+            multiplier = local_var:land_tax_temp
+        }
+    }
+    is_valid = {
+        has_variable = tgr_land_tax
+        NOT = {
+            var:tgr_land_tax = calculate_max_land_tax_level
+        }
+    }
+}
+
+tgr_land_tax_decrease_ctrl_sgui = {
+    scope = country
+    effect = {
+        if = {
+            limit = {
+                NOT = {
+                    has_variable = tgr_land_tax
+                }
+            }
+            set_variable = {
+                name = tgr_land_tax
+                value = tgr_calculate_land_tax_from_current_law
+            }
+        }
+        else = {
+            change_variable = {
+                name = tgr_land_tax
+                subtract = 1.0
+            }
+            change_variable = {
+                name = tgr_land_tax
+                max = 0
+            }
+        }
+        if = {
+            limit = {
+                has_modifier = tgr_land_tax
+            }
+            remove_modifier = tgr_land_tax
+        }
+        set_local_variable = {
+            name = land_tax_temp
+            value = var:tgr_land_tax
+        }
+        add_modifier = {
+            name = tgr_land_tax
+            multiplier = local_var:land_tax_temp
+        }
+    }
+    is_valid = {
+        has_variable = tgr_land_tax
+        NOT = {
+            var:tgr_land_tax = 0
+        }
+    }
+}
+
+tgr_land_tax_increase_ctrl_sgui = {
+    scope = country
+    effect = {
+        if = {
+            limit = {
+                NOT = {
+                    has_variable = tgr_land_tax
+                }
+            }
+            set_variable = {
+                name = tgr_land_tax
+                value = tgr_calculate_land_tax_from_current_law
+            }
+        }
+        else = {
+            change_variable = {
+                name = tgr_land_tax
+                add = 1.0
+            }
+            change_variable = {
+                name = tgr_land_tax
+                min = calculate_max_land_tax_level
+            }
+        }
+        if = {
+            limit = {
+                has_modifier = tgr_land_tax
+            }
+            remove_modifier = tgr_land_tax
+        }
+        set_local_variable = {
+            name = land_tax_temp
+            value = var:tgr_land_tax
+        }
+        add_modifier = {
+            name = tgr_land_tax
+            multiplier = local_var:land_tax_temp
+        }
+    }
+    is_valid = {
+        has_variable = tgr_land_tax
+        NOT = {
+            var:tgr_land_tax = calculate_max_land_tax_level
+        }
+    }
+}

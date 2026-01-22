@@ -1,0 +1,113 @@
+﻿REPLACE_OR_CREATE:apply_for_a_loan = {
+	groups= {
+		general
+	}
+	requires_approval = yes
+	should_notify_third_parties = yes
+
+	unlocking_technologies = {
+		#mutual_funds
+	}
+
+	selectable = {
+		NOT = { is_country_type = decentralized }
+		is_revolutionary = no
+	}
+
+	potential = {
+		has_modifier = tgr_loans_button_5_modifier_trigger
+		scope:target_country = {
+			has_technology_researched = mutual_funds
+			scaled_gold_reserves > 0.30
+			relations:root >= relations_threshold:cordial
+		}
+	}
+
+	possible = {
+		has_modifier = tgr_loans_button_5_modifier_trigger
+		scope:target_country = {
+			has_technology_researched = mutual_funds
+			scaled_gold_reserves > 0.30
+			relations:root >= relations_threshold:cordial
+		}
+	}
+
+	accept_effect = {
+		root = {
+			save_scope_as = possible_applicant
+		}
+		scope:target_country = {
+			save_scope_as = possible_issuer
+			trigger_event = { 
+				id = international_loans_event.4
+				days = 7 
+				popup = yes 
+			}
+		}
+	}
+
+	pact = {
+		is_two_sided_pact = yes
+
+		relations_progress_per_day = 1 # At -100, -1 relations
+		relations_improvement_max = 50
+
+
+	 	requirement_to_maintain = {
+			trigger = {
+				scope:target_country = {
+					NOT = { has_modifier = tgr_loans_button_5_modifier_trigger_expired }
+				}
+			}
+		}
+
+	}
+
+	ai = {
+		accept_score = {
+		
+			value = 0
+			
+			add = {
+				desc = "DIPLOMATIC_ACCEPTANCE_BASE"
+				value = -10
+			}
+			
+			if = {
+				limit = {
+					AND = {
+						"relations(scope:actor)" >= relations_threshold:cordial
+						"relations(scope:actor)" < relations_threshold:amicable
+					}
+				}
+				add = {
+					desc = "DIPLOMATIC_ACCEPTANCE_RELATIONS"
+					value = 10
+				}
+			}
+			if = {
+				limit = {
+					AND = {
+						"relations(scope:actor)" >= relations_threshold:amicable
+						"relations(scope:actor)" < relations_threshold:friendly
+					}
+				}
+				add = {
+					desc = "DIPLOMATIC_ACCEPTANCE_RELATIONS"
+					value = 20
+				}
+			}
+			if = {
+				limit = {
+					"relations(scope:actor)" >= relations_threshold:friendly
+				}
+				add = {
+					desc = "DIPLOMATIC_ACCEPTANCE_RELATIONS"
+					value = 50
+				}
+			}
+			
+		}
+	}
+}
+

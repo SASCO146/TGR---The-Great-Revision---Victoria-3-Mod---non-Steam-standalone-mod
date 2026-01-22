@@ -1,0 +1,17 @@
+﻿# This is executed last among all history  
+GLOBAL = {
+	
+	every_country = {
+		if = {
+			limit = {
+				OR = {
+					c:SPA = this	#SPECIALISATION IMPLEMENTED
+					c:RUS = this	#SPECIALISATION IMPLEMENTED
+				}
+			}
+			
+			add_technology_researched = banking
+			
+		}
+	}	
+}

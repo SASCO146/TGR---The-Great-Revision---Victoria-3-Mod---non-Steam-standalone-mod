@@ -1,0 +1,268 @@
+﻿# texture = filename								The icon that will show up in the Lens and on the map when this Focus is deployed
+# modifier											The effects this Decree has on its state
+# cost												The cost in AUT to set this Decree on a state (scales with Power Rank)
+# unlocking_technologies							A list of technologies, at least one of which must be known to the country to use this Focus
+# unlocking_laws									A list of laws, at least one which must be active in the country to use this Focus. If the country switches away from all unlocking laws the Focus will be removed
+# country_trigger									A trigger in country context that determines if the Decree is permitted/shown in interface or not; should invalidate the Decree on a weekly basis if found invalid
+# state_trigger										A trigger in state context that determines if the Decree is permitted or not; should invalidate the Decree on a weekly basis if found invalid
+# ai_weight											Scripted value which determines the chance of getting the Decree by AI
+
+REPLACE_OR_CREATE:decree_encourage_manufacturing_industry = {
+	texture = "gfx/interface/icons/decree/decree_encourage_manufacturing_industry.dds"
+	unlocking_technologies = {
+		manufacturies
+	}	
+	unlocking_laws = {
+		economic_incentives_industry_manufactoring
+		economic_incentives_industry_light
+		economic_incentives_industry_heavy
+	}	
+	state_trigger = {
+		NOR = { 
+			has_decree = decree_encourage_agricultural_industry
+			has_decree = decree_encourage_resource_industry
+			has_decree = decree_encourage_service_industry
+		}
+	}	
+	modifier = {
+		building_group_bg_manufacturing_throughput_add = 0.25
+		building_group_bg_consumer_goods_throughput_add = 0.25
+		building_group_bg_industry_light_throughput_add = 0.25
+		building_group_bg_industry_heavy_throughput_add = 0.25
+		#building_group_bg_service_throughput_add = 0.25
+	}
+	cost = 100
+	
+	ai_weight = {
+		value = 0
+		if = {
+			limit = {
+				any_scope_building = {
+					is_building_group = bg_manufacturing
+				}
+			}
+			add = 50
+		}
+		if = {
+			limit = {
+				any_scope_building = {
+					is_building_group = bg_manufacturing
+					count >= 3
+				}				
+			}
+			add = 50
+		}
+		if = {
+			limit = {
+				any_scope_building = {
+					is_building_group = bg_manufacturing
+					count >= 5
+				}			
+			}
+			add = 50
+		}
+		if = {
+			limit = {
+				scope:country = {
+					has_strategy = ai_strategy_industrial_expansion
+				}
+			}
+			multiply = 1.5
+		}		
+	}
+}
+
+REPLACE_OR_CREATE:decree_encourage_agricultural_industry = {
+	texture = "gfx/interface/icons/decree/decree_encourage_agricultural_industry.dds"
+	unlocking_technologies = {
+		enclosure
+	}	
+	unlocking_laws = {
+		economic_incentives_agricolture
+		economic_incentives_plantation
+		economic_incentives_fishing
+	}
+	state_trigger = {
+		NOR = { 
+			has_decree = decree_encourage_manufacturing_industry 
+			has_decree = decree_encourage_resource_industry
+			has_decree = decree_encourage_service_industry
+		}
+	}		
+	modifier = {
+		building_group_bg_agriculture_throughput_add = 0.25
+		building_group_bg_plantations_throughput_add = 0.25
+		building_group_bg_ranching_throughput_add = 0.25
+		building_group_bg_fishing_throughput_add = 0.25
+		building_group_bg_whaling_throughput_add = 0.25
+	}
+	cost = 100
+	
+	ai_weight = {
+		value = 0
+		if = {
+			limit = {
+				any_scope_building = {
+					OR = {
+						is_building_group = bg_agriculture
+						is_building_group = bg_ranching
+						is_building_group = bg_plantations
+					}				
+				}
+			}
+			add = 50
+		}
+		if = {
+			limit = {
+				any_scope_building = {
+					OR = {
+						is_building_group = bg_agriculture
+						is_building_group = bg_ranching
+						is_building_group = bg_plantations
+					}
+					count >= 3
+				}		
+			}
+			add = 50
+		}
+		if = {
+			limit = {
+				any_scope_building = {
+					OR = {
+						is_building_group = bg_agriculture
+						is_building_group = bg_ranching
+						is_building_group = bg_plantations
+					}	
+					count >= 5
+				}			
+			}
+			add = 50
+		}
+		if = {
+			limit = {
+				scope:country = {
+					OR = {
+						has_strategy = ai_strategy_plantation_economy
+						has_strategy = ai_strategy_agricultural_expansion
+					}					
+				}
+			}
+			multiply = 1.5
+		}		
+	}
+}
+
+REPLACE_OR_CREATE:decree_encourage_resource_industry = {
+	texture = "gfx/interface/icons/decree/decree_encourage_resource_industry.dds"
+	unlocking_technologies = {
+		shaft_mining
+	}	
+	unlocking_laws = {
+		economic_incentives_extracting_mining
+		economic_incentives_extracting_logging
+		economic_incentives_extracting_oil
+	}
+	state_trigger = {
+		NOR = { 
+			has_decree = decree_encourage_manufacturing_industry 
+			has_decree = decree_encourage_agricultural_industry
+			has_decree = decree_encourage_service_industry
+		}
+	}		
+	modifier = {
+		building_group_bg_mining_throughput_add = 0.25
+		building_group_bg_logging_throughput_add = 0.25
+		building_group_bg_oil_extraction_throughput_add = 0.25
+		building_group_bg_rubber_throughput_add = 0.25
+	}
+	cost = 100
+	
+	ai_weight = {
+		value = 0
+		if = {
+			limit = {
+				any_scope_building = {
+					OR = {
+						is_building_group = bg_mining
+						is_building_group = bg_logging
+						is_building_group = bg_fishing
+						is_building_group = bg_whaling
+						is_building_group = bg_oil_extraction
+					}				
+				}
+			}
+			add = 50
+		}
+		if = {
+			limit = {
+				any_scope_building = {
+					OR = {
+						is_building_group = bg_mining
+						is_building_group = bg_logging
+						is_building_group = bg_fishing
+						is_building_group = bg_whaling
+						is_building_group = bg_oil_extraction
+					}	
+					count >= 3
+				}			
+			}
+			add = 50
+		}
+		if = {
+			limit = {
+				any_scope_building = {
+					OR = {
+						is_building_group = bg_mining
+						is_building_group = bg_logging
+						is_building_group = bg_fishing
+						is_building_group = bg_whaling
+						is_building_group = bg_oil_extraction
+					}	
+					count >= 5
+				}			
+			}
+			add = 50
+		}
+		if = {
+			limit = {
+				scope:country = {
+					has_strategy = ai_strategy_resource_expansion				
+				}
+			}
+			multiply = 1.5
+		}		
+	}
+}
+
+
+REPLACE_OR_CREATE:decree_encourage_service_industry = {
+	texture = "gfx/interface/icons/decree/decree_emergency_relief.dds"
+	unlocking_technologies = {
+		manufacturies
+	}	
+	unlocking_laws = {
+		economic_incentives_services
+		economic_incentives_university
+		economic_incentives_military
+	}	
+	state_trigger = {
+		NOR = { 
+			has_decree = decree_encourage_agricultural_industry
+			has_decree = decree_encourage_resource_industry
+			has_decree = decree_encourage_manufacturing_industry
+		}
+	}	
+	modifier = {
+		building_university_throughput_add = 0.25
+		building_group_bg_military_throughput_add = 0.25
+		building_group_bg_service_throughput_add = 0.25
+	}
+	cost = 100
+	
+	ai_weight = {
+	
+		value = 0
+		
+	}
+}
+

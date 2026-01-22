@@ -1,0 +1,24 @@
+﻿NCharacters = {
+	
+	AGITATOR_MOVEMENT_SUPPORT_BASE_FACTOR = 100															#15 		# Agitators add this much attraction to their movements (scaled by literacy/ig membership, base)
+	AGITATOR_MOVEMENT_SUPPORT_POPULARITY_FACTOR = 0.50													#0.15		# Agitators add this much attraction to their movements (scaled by literacy/ig membership and multiplied by popularity) 
+	
+}
+
+NPolitics = {
+
+	POPULARITY_MOMENTUM_FACTOR = 0.010																	#0.005		# How much Momentum does a party gain or lose from their leader's popularity
+	IG_SUPPORTING_MOVEMENT_MIN_SUPPORTING_CLOUT = 0.05													#0.05		# A movement must be supported by at least this % of the clout in an IG to be shown as a supporting IG for the movement
+	IG_INFLUENCING_MOVEMENT_MIN_SUPPORTING_CLOUT = 0.15													#0.10 		# A movement must be supported by at least this % of the clout in an IG to be a influencing movement for the IG
+	
+	MIN_POP_NUMBER_JOIN_OR_LEAVE_MOVEMENT = 1000														#10			# Min for maximum amount of pops/support that will change political movements in a single update (overrides below max fraction)
+	MAX_POP_FRACTION_JOIN_OR_LEAVE_MOVEMENT = 0.2														#0.1		# Maximum amount of a pop that can change political movements in a single update (for each movement)
+	MOVEMENT_POP_SUPPORT_ATTRACTION_CAP = 0.20															#0.01 		# The fraction of individuals in a pop that will support a movement is capped at ( movement attraction * this ) so that movements with low attraction but no competition won't attract every single pop in the country
+	
+	MOVEMENT_DEFAULT_MIN_SUPPORT_TO_CREATE = 0.055														#0.025		# Default support (as calculated value) required to create a political movement, can be overriden in database
+	MOVEMENT_DEFAULT_MIN_SUPPORT_TO_MAINTAIN = 0.05														#0.01		# Default support (as actual value) required to maintain a political movement, can be overriden in database
+	
+}
+
+
+

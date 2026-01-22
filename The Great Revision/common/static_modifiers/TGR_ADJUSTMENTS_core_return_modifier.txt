@@ -1,0 +1,7 @@
+﻿#MODIFIER FOR USURPER COUNTRY IN CASE THEY REFUSE
+
+REPLACE_OR_CREATE:refused_to_return_core_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_infamy_decay_mult = -0.50
+	country_infamy_generation_mult = 0.50
+}

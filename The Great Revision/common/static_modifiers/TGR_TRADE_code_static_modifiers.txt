@@ -1,0 +1,31 @@
+﻿# All global modifiers are here.  They are applied from certain game-features.
+#
+# Effects are fully scriptable here.
+#these names can NOT be removed or changed, as the code uses them....
+
+# Global Static Modifiers
+INJECT:base_values = {
+
+	country_company_throughput_bonus_add = 0.40										
+	country_company_construction_efficiency_bonus_add = -0.05
+	
+}
+
+# Scales with a country's global prestige rank, so at 20/100 this is multiplied by 0.8x, 50/100 by 0.5x, etc
+# Not applied if the top_prestige_ranking modifier is applied instead
+INJECT:prestige_ranking = {
+	country_company_throughput_bonus_add = -0.10									
+	country_company_construction_efficiency_bonus_add = -0.10						
+}
+
+# Scales with a country's prestige rank compared against TOP_PRESTIGE_RANK_BONUS_THRESHOLD
+# Multiplied by 1x if at TOP_PRESTIGE_RANK_BONUS_THRESHOLD, all the way up to TOP_PRESTIGE_RANK_BONUS_SCALE if at rank 1
+INJECT:top_prestige_ranking = {
+	country_company_throughput_bonus_add = -0.10										
+	country_company_construction_efficiency_bonus_add = -0.10						
+}
+
+INJECT:unemployment_birth_penalty_state = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	state_birth_rate_mult = -0.6
+}

@@ -1,0 +1,372 @@
+﻿REPLACE_OR_CREATE:tgr_usa_border_adjustment_button = {
+	name = "tgr_usa_border_adjustment_button"
+	desc = "tgr_usa_border_adjustment_button_desc"
+
+	visible = { 
+		NOT = {
+			is_subject = yes
+		}
+	}
+
+	possible = {
+		this = c:USA
+		NOT = { has_modifier = usa_consolidated_borders }
+		has_technology_researched = nationalism
+		game_date > 1856.5.28
+		custom_tooltip = {
+			text = tgr_usa_border_adjustment_button_tt
+		}		
+		hidden = {
+		OR = {
+		s:STATE_CALIFORNIA = {
+			any_scope_state = {
+				owner = {
+					NOT = {
+						c:USA = THIS
+					}
+				}
+			}
+		}
+		s:STATE_NEVADA = {
+			any_scope_state = {
+				owner = {
+					NOT = {
+						c:USA = THIS
+					}
+				}
+			}
+		}
+		s:STATE_UTAH = {
+			any_scope_state = {
+				owner = {
+					NOT = {
+						c:USA = THIS
+					}
+				}
+			}
+		}
+		s:STATE_ARIZONA = {
+			any_scope_state = {
+				owner = {
+					NOT = {
+						c:USA = THIS
+					}
+				}
+			}
+		}
+		s:STATE_NEW_MEXICO = {
+			any_scope_state = {
+				owner = {
+					NOT = {
+						c:USA = THIS
+					}
+				}
+			}
+		}
+		s:STATE_OKLAHOMA = {
+			any_scope_state = {
+				owner = {
+					NOT = {
+						c:USA = THIS
+					}
+				}
+			}
+		}
+		s:STATE_MONTANA = {
+			any_scope_state = {
+				owner = {
+					NOT = {
+						c:USA = THIS
+					}
+				}
+			}
+		}
+		s:STATE_WYOMING = {
+			any_scope_state = {
+				owner = {
+					NOT = {
+						c:USA = THIS
+					}
+				}
+			}
+		}
+		s:STATE_COLORADO = {
+			any_scope_state = {
+				owner = {
+					NOT = {
+						c:USA = THIS
+					}
+				}
+			}
+		}
+		s:STATE_NORTH_DAKOTA = {
+			any_scope_state = {
+				owner = {
+					NOT = {
+						c:USA = THIS
+					}
+				}
+			}
+		}
+		s:STATE_SOUTH_DAKOTA = {
+			any_scope_state = {
+				owner = {
+					NOT = {
+						c:USA = THIS
+					}
+				}
+			}
+		}
+		s:STATE_TEXAS = {
+			any_scope_state = {
+				owner = {
+					NOT = {
+						c:USA = THIS
+					}
+				}
+			}
+		}
+		s:STATE_WASHINGTON = {
+			any_scope_state = {
+				owner = {
+					NOT = {
+						c:USA = THIS
+					}
+				}
+			}
+		}
+		s:STATE_IDAHO = {
+			any_scope_state = {
+				owner = {
+					NOT = {
+						c:USA = THIS
+					}
+				}
+			}
+		}
+		s:STATE_OREGON = {
+			any_scope_state = {
+				owner = {
+					NOT = {
+						c:USA = THIS
+					}
+				}
+			}
+		}
+		}
+		}
+	}
+	
+	ai_chance = {
+		value = 9999
+	}
+
+	effect = {
+		hidden_effect = {
+			every_country = {
+				if = {
+					limit = {
+						is_player = no
+					} 
+					trigger_event = { 
+						id = great_revision_events.10
+						popup = yes 
+					}
+				}
+			}
+		}
+		c:USA = {
+			if = {
+				limit = {
+					NOT = { has_modifier = usa_consolidated_borders }
+				}
+				add_modifier = {
+					name = usa_consolidated_borders
+					months = 60
+				}
+			}
+		}
+	}
+}
+
+REPLACE_OR_CREATE:tgr_mexico_border_adjustment_button = {
+	name = "tgr_mexico_border_adjustment_button"
+	desc = "tgr_mexico_border_adjustment_button_desc"
+
+	visible = { 
+		NOT = {
+			is_subject = yes
+		}
+	}
+
+	possible = {
+		this = c:MEX
+		NOT = { has_modifier = mex_consolidated_borders }
+		has_technology_researched = nationalism
+		game_date > 1856.5.28
+		custom_tooltip = {
+			text = tgr_usa_border_adjustment_button_tt
+		}		
+		hidden = {
+		OR = {
+		s:STATE_SONORA = {
+			any_scope_state = {
+				owner = {
+					NOT = {
+						c:MEX = THIS
+					}
+				}
+			}
+		}
+		s:STATE_BAJA_CALIFORNIA = {
+			any_scope_state = {
+				owner = {
+					NOT = {
+						c:MEX = THIS
+					}
+				}
+			}
+		}
+		s:STATE_RIO_GRANDE = {
+			any_scope_state = {
+				owner = {
+					NOT = {
+						c:MEX = THIS
+					}
+				}
+			}
+		}
+		s:STATE_DURANGO = {
+			any_scope_state = {
+				owner = {
+					NOT = {
+						c:MEX = THIS
+					}
+				}
+			}
+		}
+		s:STATE_CHIHUAHUA = {
+			any_scope_state = {
+				owner = {
+					NOT = {
+						c:MEX = THIS
+					}
+				}
+			}
+		}
+		s:STATE_SINALOA = {
+			any_scope_state = {
+				owner = {
+					NOT = {
+						c:MEX = THIS
+					}
+				}
+			}
+		}
+		s:STATE_ZACATECAS = {
+			any_scope_state = {
+				owner = {
+					NOT = {
+						c:MEX = THIS
+					}
+				}
+			}
+		}
+		s:STATE_BAJIO = {
+			any_scope_state = {
+				owner = {
+					NOT = {
+						c:MEX = THIS
+					}
+				}
+			}
+		}
+		s:STATE_YUCATAN = {
+			any_scope_state = {
+				owner = {
+					NOT = {
+						c:MEX = THIS
+					}
+				}
+			}
+		}
+		s:STATE_MEXICO = {
+			any_scope_state = {
+				owner = {
+					NOT = {
+						c:MEX = THIS
+					}
+				}
+			}
+		}
+		s:STATE_VERACRUZ = {
+			any_scope_state = {
+				owner = {
+					NOT = {
+						c:MEX = THIS
+					}
+				}
+			}
+		}
+		s:STATE_GUERRERO = {
+			any_scope_state = {
+				owner = {
+					NOT = {
+						c:MEX = THIS
+					}
+				}
+			}
+		}
+		s:STATE_OAXACA = {
+			any_scope_state = {
+				owner = {
+					NOT = {
+						c:MEX = THIS
+					}
+				}
+			}
+		}
+		s:STATE_JALISCO = {
+			any_scope_state = {
+				owner = {
+					NOT = {
+						c:MEX = THIS
+					}
+				}
+			}
+		}
+		}
+		}
+	}
+	
+	ai_chance = {
+		value = 9999
+	}
+
+	effect = {
+		hidden_effect = {
+			every_country = {
+				if = {
+					limit = {
+						is_player = no
+					} 
+					trigger_event = { 
+						id = great_revision_events.11
+						popup = yes 
+					}
+				}
+			}
+		}
+		c:MEX = {
+			if = {
+				limit = {
+					NOT = { has_modifier = mex_consolidated_borders }
+				}
+				add_modifier = {
+					name = mex_consolidated_borders
+					months = 60
+				}
+			}
+		}
+	}
+}

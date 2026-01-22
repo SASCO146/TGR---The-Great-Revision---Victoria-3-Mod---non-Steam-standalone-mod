@@ -1,0 +1,73 @@
+﻿l_english: 
+ 
+ ########################### MODIFIERS ###########################
+ refused_to_return_core_modifier: "Refused to hand over legitimate territory"
+ 
+ 
+ ########################### EVENTS ###########################
+
+ #FRENCH CORES
+ great_revision_events_core_return.1:0 "[SCOPE.sCountry('french_core_owner').GetName] reclaim the core territories"
+ great_revision_events_core_return.1.t:0 "[SCOPE.sCountry('french_core_owner').GetName] reclaim the core territories"
+ great_revision_events_core_return.1.d:0 "In an aggressive diplomatic move, the ambassador of [SCOPE.sCountry('french_core_owner').GetName] came to us demanding that our government return the territories illegitimately conquered during the war."
+ great_revision_events_core_return.1.f:0 "If accepted, we will transfer the #red;bold; Core territories we currently own#! that are not of our original culture to its rightful owner."
+ great_revision_events_core_return.1.a:0 "We cannot risk another disastrous war... We accept the conditions."
+ great_revision_events_core_return.1.b:0 "Come and get them!"
+ 
+ #JAPAN CORES
+ great_revision_events_core_return.2:0 "[SCOPE.sCountry('japan_core_owner').GetName] reclaim the core territories"
+ great_revision_events_core_return.2.t:0 "[SCOPE.sCountry('japan_core_owner').GetName] reclaim the core territories"
+ great_revision_events_core_return.2.d:0 "In an aggressive diplomatic move, the ambassador of [SCOPE.sCountry('japan_core_owner').GetName] came to us demanding that our government return the territories illegitimately conquered during the war."
+ great_revision_events_core_return.2.f:0 "If accepted, we will transfer the #red;bold; Core territories we currently own#! that are not of our original culture to its rightful owner."
+ great_revision_events_core_return.2.a:0 "We cannot risk another disastrous war... We accept the conditions."
+ great_revision_events_core_return.2.b:0 "Come and get them!"
+ 
+ #AUSTRIA CORES
+ great_revision_events_core_return.3:0 "[SCOPE.sCountry('austria_core_owner').GetName] reclaim the core territories"
+ great_revision_events_core_return.3.t:0 "[SCOPE.sCountry('austria_core_owner').GetName] reclaim the core territories"
+ great_revision_events_core_return.3.d:0 "In an aggressive diplomatic move, the ambassador of [SCOPE.sCountry('austria_core_owner').GetName] came to us demanding that our government return the territories illegitimately conquered during the war."
+ great_revision_events_core_return.3.f:0 "If accepted, we will transfer the #red;bold; Core territories we currently own#! that are not of our original culture to its rightful owner."
+ great_revision_events_core_return.3.a:0 "We cannot risk another disastrous war... We accept the conditions."
+ great_revision_events_core_return.3.b:0 "Come and get them!"
+ 
+ #SPAIN CORES
+ great_revision_events_core_return.4:0 "[SCOPE.sCountry('spain_core_owner').GetName] reclaim the core territories"
+ great_revision_events_core_return.4.t:0 "[SCOPE.sCountry('spain_core_owner').GetName] reclaim the core territories"
+ great_revision_events_core_return.4.d:0 "In an aggressive diplomatic move, the ambassador of [SCOPE.sCountry('spain_core_owner').GetName] came to us demanding that our government return the territories illegitimately conquered during the war."
+ great_revision_events_core_return.4.f:0 "If accepted, we will transfer the #red;bold; Core territories we currently own#! that are not of our original culture to its rightful owner."
+ great_revision_events_core_return.4.a:0 "We cannot risk another disastrous war... We accept the conditions."
+ great_revision_events_core_return.4.b:0 "Come and get them!"
+ 
+ #PORTUGAL CORES
+ great_revision_events_core_return.5:0 "[SCOPE.sCountry('portugal_core_owner').GetName] reclaim the core territories"
+ great_revision_events_core_return.5.t:0 "[SCOPE.sCountry('portugal_core_owner').GetName] reclaim the core territories"
+ great_revision_events_core_return.5.d:0 "In an aggressive diplomatic move, the ambassador of [SCOPE.sCountry('portugal_core_owner').GetName] came to us demanding that our government return the territories illegitimately conquered during the war."
+ great_revision_events_core_return.5.f:0 "If accepted, we will transfer the #red;bold; Core territories we currently own#! that are not of our original culture to its rightful owner."
+ great_revision_events_core_return.5.a:0 "We cannot risk another disastrous war... We accept the conditions."
+ great_revision_events_core_return.5.b:0 "Come and get them!"
+ 
+ #ITALIAN CORES
+ great_revision_events_core_return.6:0 "[SCOPE.sCountry('italy_core_owner').GetName] reclaim the core territories"
+ great_revision_events_core_return.6.t:0 "[SCOPE.sCountry('italy_core_owner').GetName] reclaim the core territories"
+ great_revision_events_core_return.6.d:0 "In an aggressive diplomatic move, the ambassador of [SCOPE.sCountry('italy_core_owner').GetName] came to us demanding that our government return the territories illegitimately conquered during the war."
+ great_revision_events_core_return.6.f:0 "If accepted, we will transfer the #red;bold; Core territories we currently own#! that are not of our original culture to its rightful owner."
+ great_revision_events_core_return.6.a:0 "We cannot risk another disastrous war... We accept the conditions."
+ great_revision_events_core_return.6.b:0 "Come and get them!"
+ 
+ #GERMAN CORES
+ great_revision_events_core_return.7:0 "[SCOPE.sCountry('german_core_owner').GetName] reclaim the core territories"
+ great_revision_events_core_return.7.t:0 "[SCOPE.sCountry('german_core_owner').GetName] reclaim the core territories"
+ great_revision_events_core_return.7.d:0 "In an aggressive diplomatic move, the ambassador of [SCOPE.sCountry('german_core_owner').GetName] came to us demanding that our government return the territories illegitimately conquered during the war."
+ great_revision_events_core_return.7.f:0 "If accepted, we will transfer the #red;bold; Core territories we currently own#! that are not of our original culture to its rightful owner."
+ great_revision_events_core_return.7.a:0 "We cannot risk another disastrous war... We accept the conditions."
+ great_revision_events_core_return.7.b:0 "Come and get them!"
+ 
+ #RUSSIAN CORES
+ great_revision_events_core_return.8:0 "[SCOPE.sCountry('russian_core_owner').GetName] reclaim the core territories"
+ great_revision_events_core_return.8.t:0 "[SCOPE.sCountry('russian_core_owner').GetName] reclaim the core territories"
+ great_revision_events_core_return.8.d:0 "In an aggressive diplomatic move, the ambassador of [SCOPE.sCountry('russian_core_owner').GetName] came to us demanding that our government return the territories illegitimately conquered during the war."
+ great_revision_events_core_return.8.f:0 "If accepted, we will transfer the #red;bold; Core territories we currently own#! that are not of our original culture to its rightful owner."
+ great_revision_events_core_return.8.a:0 "We cannot risk another disastrous war... We accept the conditions."
+ great_revision_events_core_return.8.b:0 "Come and get them!"
+ 
+

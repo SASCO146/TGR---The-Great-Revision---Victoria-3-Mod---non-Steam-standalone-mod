@@ -1,0 +1,232 @@
+﻿REPLACE_OR_CREATE:je_international_loans_progress_bar = {
+ 	name = "je_international_loans_progress_bar"
+ 	desc = "je_international_loans_progress_bar_desc"
+
+ 	default_bad = yes
+
+ 	monthly_progress = {			
+ 		# Advance
+			add = {
+				desc = je_international_loans_progress_bar
+				value = -25
+			}
+			if = {
+				limit = {
+					has_law_or_variant = law_type:law_slavery_banned
+				}
+				add = {
+					desc = "je_international_loans_progress_bar_variable_1"
+					value = 1
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_law_or_variant = law_type:law_traditionalism
+					}
+				}
+				add = {
+					desc = "je_international_loans_progress_bar_variable_2"
+					value = 1
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_law_or_variant = law_type:law_isolationism
+					}
+				}
+				add = {
+					desc = "je_international_loans_progress_bar_variable_3"
+					value = 1
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_law_or_variant = law_type:law_cooperative_ownership
+					}
+				}
+				add = {
+					desc = "je_international_loans_progress_bar_variable_4"
+					value = 1
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_law_or_variant = law_type:law_autocracy
+					}
+				}
+				add = {
+					desc = "je_international_loans_progress_bar_variable_5"
+					value = 1
+				}
+			}
+			if = {
+				limit = {
+					scaled_gold_reserves > 0.25
+				}
+				add = {
+					desc = "je_international_loans_progress_bar_variable_6"
+					value = 3
+				}
+			}
+			if = {
+				limit = {
+					weekly_net_fixed_income > 0
+				}
+				add = {
+					desc = "je_international_loans_progress_bar_variable_7"
+					value = 1
+				}
+			}
+			if = {
+				limit = {
+					investment_pool_net_income >= 50000
+				}
+				add = {
+					desc = "je_international_loans_progress_bar_variable_8"
+					value = 1
+				}
+			}
+			if = {
+				limit = {
+					scaled_debt < 0.25
+				}
+				add = {
+					desc = "je_international_loans_progress_bar_variable_9"
+					value = 2
+				}
+			}
+			if = {
+				limit = {
+					gdp_ranking <= 10 # Lower = better
+				}
+				add = {
+					desc = "je_international_loans_progress_bar_variable_10"
+					value = 1
+				}
+			}
+			if = {
+				limit = {
+					government_legitimacy > 90
+				}
+				add = {
+					desc = "je_international_loans_progress_bar_variable_11"
+					value = 2
+				}
+			}
+			if = {
+				limit = {
+					infamy < 25
+				}
+				add = {
+					desc = "je_international_loans_progress_bar_variable_12"
+					value = 1
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						any_political_movement = {
+							political_movement_radicalism >= 0.25
+						}
+					}
+				}
+				add = {
+					desc = "je_international_loans_progress_bar_variable_13"
+					value = 1
+				}
+			}
+			if = {
+				limit = {
+					is_at_war = no
+				}
+				add = {
+					desc = "je_international_loans_progress_bar_variable_14"
+					value = 3
+				}
+			}
+			if = {
+				any_scope_state = {
+					turmoil < 0.2
+				}
+				add = {
+					desc = "je_international_loans_progress_bar_variable_15"
+					value = 1
+				}
+			}
+
+			########## JE BUTTONS ##########
+			
+			##### Banks Agreement Act #####
+			if = {
+				limit = { has_modifier = tgr_loans_button_1_modifier }
+				add = {
+					desc = "je_international_loans_progress_bar_variable_16"
+					value = 2
+				}
+			}	
+			##### Interventionism Act #####
+			if = {
+				limit = { has_modifier = tgr_loans_button_4_modifier }
+				add = {
+					desc = "je_international_loans_progress_bar_variable_17"
+					value = 2
+				}
+			}	
+			##### Encourages Domestic Investment #####
+			if = {
+				limit = { has_modifier = tgr_loans_button_7_modifier }
+				add = {
+					desc = "je_international_loans_progress_bar_variable_22"
+					value = 1
+				}
+			}
+			##### Encourages Domestic Consumption #####
+			if = {
+				limit = { has_modifier = tgr_loans_button_8_modifier }
+				add = {
+					desc = "je_international_loans_progress_bar_variable_23"
+					value = 1
+				}
+			}
+			##### Issue small Government Bonds #####		
+			if = {
+				limit = { has_modifier = tgr_loans_button_2_modifier }
+				add = {
+					desc = "je_international_loans_progress_bar_variable_18"
+					value = -2
+				}
+			}
+			##### Issue big Government Bonds #####
+			if = {
+				limit = { has_modifier = tgr_loans_button_6_modifier }
+				add = {
+					desc = "je_international_loans_progress_bar_variable_19"
+					value = -5
+				}
+			}
+			##### Institute Credit Department #####
+			if = {
+				limit = { has_modifier = je_international_loans_progress_bar_variable_20 }
+				add = {
+					desc = "je_international_loans_progress_bar_variable_20"
+					value = 2
+				}
+			}
+			##### Institute Debit Department #####
+			if = {
+				limit = { has_modifier = tgr_loans_button_5_modifier_trigger }
+				add = {
+					desc = "je_international_loans_progress_bar_variable_21"
+					value = -5
+				}
+			}
+	}
+
+ 	start_value = 10
+ 	min_value = 0
+ 	max_value = 10
+}

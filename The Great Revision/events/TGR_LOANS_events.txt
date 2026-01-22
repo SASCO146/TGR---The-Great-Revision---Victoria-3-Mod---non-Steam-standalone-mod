@@ -1,0 +1,372 @@
+﻿namespace = international_loans_event
+
+#INTERNATIONAL LOAN PROPOSAL
+international_loans_event.1 = {
+    type = country_event
+	placement = ROOT
+	#hidden = yes
+	
+	title = international_loans_event.1.t
+	desc = international_loans_event.1.d
+	flavor = international_loans_event.1.f
+	
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+	
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	
+	duration = 1
+    
+    trigger = {
+
+    }  
+	
+    immediate = {
+	
+    }
+	
+	option = {
+		name = international_loans_event.1.a
+		default_option = yes
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = {
+					OR = { 
+						scaled_debt > 0
+						scaled_gold_reserves < 0.10
+					}
+				}
+				add = 1000
+			}
+		}
+		scope:possible_lender = {
+			trigger_event = { 
+				id = international_loans_event.2
+				popup = yes 
+			}
+		}
+		show_as_tooltip = {
+			scope:possible_lender = {
+				add_treasury = great_revision_international_loans_tgr_loans_button_3_cash_value_negative
+				add_modifier = {
+					name = tgr_loans_button_3_interest_modifier_lender
+					multiplier = great_revision_international_loans_tgr_loans_button_3_interest_value
+					months = 120
+				}
+				add_modifier = {
+					name = tgr_loans_button_3_modifier_lender_sent_loan
+					months = 24
+				}
+			}
+			scope:possible_receiver = {
+				add_treasury = great_revision_international_loans_tgr_loans_button_3_cash_value_positive
+				add_modifier = {
+					name = tgr_loans_button_3_interest_modifier_receiver
+					multiplier = great_revision_international_loans_tgr_loans_button_3_interest_value
+					months = 120
+				}
+				add_modifier = {
+					name = tgr_loans_button_3_modifier_receiver_accepted_loan
+					months = 24
+				}
+			}
+		}
+	}
+	
+	option = {
+		name = international_loans_event.1.b
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = {
+					scaled_gold_reserves > 0.10
+				}
+				add = -1000
+			}
+		}
+		scope:possible_lender = {
+			trigger_event = { 
+				id = international_loans_event.3
+				popup = yes 
+			}
+		}
+	}	
+}
+
+#INTERNATIONAL LOAN PROPOSAL - ACCEPT
+international_loans_event.2 = {
+    type = country_event
+	placement = ROOT
+	#hidden = yes
+	
+	title = international_loans_event.2.t
+	desc = international_loans_event.2.d
+	flavor = international_loans_event.2.f
+	
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+	
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	
+	duration = 1
+    
+    trigger = {
+
+    }  
+	
+    immediate = {
+	
+    }
+	
+	option = {
+		name = international_loans_event.2.a
+		default_option = yes
+		scope:possible_lender = {
+			add_treasury = great_revision_international_loans_tgr_loans_button_3_cash_value_negative
+			add_modifier = {
+				name = tgr_loans_button_3_interest_modifier_lender
+				multiplier = great_revision_international_loans_tgr_loans_button_3_interest_value
+				months = 120
+			}
+		}
+		scope:possible_receiver = {
+			add_treasury = great_revision_international_loans_tgr_loans_button_3_cash_value_positive
+			add_modifier = {
+				name = tgr_loans_button_3_interest_modifier_receiver
+				multiplier = great_revision_international_loans_tgr_loans_button_3_interest_value
+				months = 120
+			}
+		}
+	}	
+	
+	option = {
+		name = international_loans_event.2.b
+	}
+}
+
+#INTERNATIONAL LOAN PROPOSAL - REFUSE
+international_loans_event.3 = {
+    type = country_event
+	placement = ROOT
+	#hidden = yes
+	
+	title = international_loans_event.3.t
+	desc = international_loans_event.3.d
+	flavor = international_loans_event.3.f
+	
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+	
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	
+	duration = 1
+    
+    trigger = {
+
+    }  
+	
+    immediate = {
+	
+    }
+	
+	option = {
+		name = international_loans_event.3.a
+		default_option = yes
+		scope:possible_receiver = {
+			add_modifier = {
+				name = tgr_loans_button_3_modifier_receiver_refused_loan
+				months = 24
+			}
+		}
+	}	
+}
+
+
+#APPLY FOR INTERNATIONAL LOAN
+international_loans_event.4 = {
+    type = country_event
+	placement = ROOT
+	#hidden = yes
+	
+	title = international_loans_event.4.t
+	desc = international_loans_event.4.d
+	flavor = international_loans_event.4.f
+	
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+	
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	
+	duration = 1
+    
+    trigger = {
+
+    }  
+	
+    immediate = {
+	
+    }
+	
+	option = {
+		name = international_loans_event.4.a
+		default_option = yes
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = {
+					scaled_gold_reserves > 0.3
+				}
+				add = 1000
+			}
+		}
+		scope:possible_applicant = {
+			trigger_event = { 
+				id = international_loans_event.5
+				popup = yes 
+			}
+		}
+		show_as_tooltip = {
+			scope:possible_issuer = {
+				add_treasury = great_revision_international_loans_tgr_loans_button_4_cash_value_negative
+				add_modifier = {
+					name = tgr_loans_button_5_interest_modifier_issuer
+					multiplier = great_revision_international_loans_tgr_loans_button_4_interest_value
+					months = 120
+				}
+			}
+			scope:possible_applicant = {
+				add_treasury = great_revision_international_loans_tgr_loans_button_4_cash_value_positive
+				add_modifier = {
+					name = tgr_loans_button_5_interest_modifier_applicant
+					multiplier = great_revision_international_loans_tgr_loans_button_4_interest_value
+					months = 120
+				}
+			}
+		}
+	}
+	
+	option = {
+		name = international_loans_event.4.b
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = {
+					scaled_debt > 0
+					scaled_gold_reserves < 0.30
+				}
+				add = -1000
+			}
+		}
+		scope:possible_applicant = {
+			trigger_event = { 
+				id = international_loans_event.6
+				popup = yes 
+			}
+		}
+	}	
+}
+
+#APPLY FOR INTERNATIONAL LOAN - ACCEPT
+international_loans_event.5 = {
+    type = country_event
+	placement = ROOT
+	#hidden = yes
+	
+	title = international_loans_event.5.t
+	desc = international_loans_event.5.d
+	flavor = international_loans_event.5.f
+	
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+	
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	
+	duration = 1
+    
+    trigger = {
+
+    }  
+	
+    immediate = {
+	
+    }
+	
+	option = {
+		name = international_loans_event.5.a
+		default_option = yes
+		scope:possible_issuer = {
+			add_treasury = great_revision_international_loans_tgr_loans_button_4_cash_value_negative
+			add_modifier = {
+				name = tgr_loans_button_5_interest_modifier_issuer
+				multiplier = great_revision_international_loans_tgr_loans_button_4_interest_value
+				months = 120
+			}
+			add_modifier = {
+				name = tgr_loans_button_5_modifier_trigger_expired
+				months = 12
+			}
+		}
+		scope:possible_applicant = {
+			add_treasury = great_revision_international_loans_tgr_loans_button_4_cash_value_positive
+			add_modifier = {
+				name = tgr_loans_button_5_interest_modifier_applicant
+				multiplier = great_revision_international_loans_tgr_loans_button_4_interest_value
+				months = 120
+			}
+		}
+	}
+		
+	option = {
+		name = international_loans_event.5.b
+	}
+}
+
+#APPLY FOR INTERNATIONAL LOAN - REFUSE
+international_loans_event.6 = {
+    type = country_event
+	placement = ROOT
+	#hidden = yes
+	
+	title = international_loans_event.6.t
+	desc = international_loans_event.6.d
+	flavor = international_loans_event.6.f
+	
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+	
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	
+	duration = 1
+    
+    trigger = {
+
+    }  
+	
+    immediate = {
+	
+    }
+	
+	option = {
+		name = international_loans_event.6.a
+		default_option = yes
+	}	
+}

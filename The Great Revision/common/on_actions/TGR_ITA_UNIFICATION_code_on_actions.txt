@@ -1,0 +1,38 @@
+﻿# For on_actions launched by the code itself.
+
+# Root = Country
+on_monthly_pulse_country = {
+	events = {
+		great_revision_italian_unification.6
+	}
+}
+
+on_monthly_pulse_country = {
+	events = {
+		great_revision_italian_unification.17
+	}
+}
+
+on_monthly_pulse_country = {
+	events = {
+		great_revision_italian_unification.18
+	}
+}
+
+on_monthly_pulse_country = {
+	events = {
+		great_revision_italian_unification.19
+	}
+}
+
+on_yearly_pulse_country = {
+	events = {
+		great_revision_italian_unification.13
+	}
+}
+
+on_yearly_pulse_country = {
+	events = {
+		great_revision_italian_unification.14
+	}
+}

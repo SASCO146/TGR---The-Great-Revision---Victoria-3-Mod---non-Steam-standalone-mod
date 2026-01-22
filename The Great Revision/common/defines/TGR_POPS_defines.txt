@@ -1,0 +1,6 @@
+﻿NPops = {
+	
+	MAX_DEMAND_ADJUSTMENT_BASE_AMOUNT = 0.05													#0.01		# Controls how much a pop can change demand of a substituable goods in a single update (base)
+	MAX_DEMAND_ADJUSTMENT_SCALED_AMOUNT = 0.10													#0.09		# Controls how much a pop can change demand of a substituable goods in a single update (scaled)
+	
+}

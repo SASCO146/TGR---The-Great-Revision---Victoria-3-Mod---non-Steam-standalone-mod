@@ -1,0 +1,113 @@
+﻿REPLACE_OR_CREATE:great_revision_usa_manifest_destiny = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_offense_mult = 0.25
+	unit_defense_mult = 0.25
+	unit_recovery_rate_add = 0.25
+	unit_kill_rate_add = 0.25
+	country_diplomatic_play_maneuvers_add = -110
+}
+
+REPLACE_OR_CREATE:great_revision_usa_civil_war_usa = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_offense_mult = 0.50
+	unit_defense_mult = 0.50
+	unit_recovery_rate_add = 0.50
+	unit_kill_rate_add = 0.50
+}
+
+REPLACE_OR_CREATE:great_revision_usa_civil_war_csa = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	unit_offense_mult = -0.50
+	unit_defense_mult = -0.50
+	unit_recovery_rate_add = -0.50
+	unit_kill_rate_add = -0.50
+}
+
+REPLACE_OR_CREATE:great_revision_rsm_indipendence_war = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_offense_mult = 1.0
+	unit_defense_mult = 1.0
+	unit_recovery_rate_add = 1.0
+	unit_kill_rate_add = 1.0
+}
+
+REPLACE_OR_CREATE:great_revision_aus_indipendence_war = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	unit_offense_mult = -1.0
+	unit_defense_mult = -1.0
+	unit_recovery_rate_add = -1.0
+	unit_kill_rate_add = -1.0
+}
+
+REPLACE_OR_CREATE:great_revision_fra_revolution_war_secessionist = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	unit_offense_mult = -0.90
+	unit_defense_mult = -0.90
+	unit_recovery_rate_add = -0.75
+	unit_kill_rate_add = -0.75
+}
+
+REPLACE_OR_CREATE:great_revision_fra_revolution_war_lealist = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_offense_mult = 0.90
+	unit_defense_mult = 0.90
+	unit_recovery_rate_add = 0.75
+	unit_kill_rate_add = 0.75
+}
+
+REPLACE_OR_CREATE:great_revision_chi_revolution_war_secessionist = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	unit_offense_mult = -0.90
+	unit_defense_mult = -0.90
+	unit_recovery_rate_add = -0.75
+	unit_kill_rate_add = -0.75
+}
+
+REPLACE_OR_CREATE:great_revision_chi_revolution_war_lealist = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_offense_mult = 0.90
+	unit_defense_mult = 0.90
+	unit_recovery_rate_add = 0.75
+	unit_kill_rate_add = 0.75
+}
+
+REPLACE_OR_CREATE:great_revision_great_powers_revolution_war_secessionist = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	unit_offense_mult = -0.95
+	unit_defense_mult = -0.95
+	unit_recovery_rate_add = -0.90
+	unit_kill_rate_add = -0.90
+}
+
+REPLACE_OR_CREATE:usa_consolidated_borders = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+}
+
+REPLACE_OR_CREATE:mex_consolidated_borders = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+}
+
+REPLACE_OR_CREATE:tur_consolidated_borders = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+}
+
+REPLACE_OR_CREATE:egy_consolidated_borders = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+}
+
+REPLACE_OR_CREATE:mol_consolidated_borders = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+}
+
+REPLACE_OR_CREATE:great_revision_jap_restauration_interest_group = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	interest_group_pol_str_mult = -2.0
+	interest_group_pop_attraction_mult = -2.0
+}
+
+REPLACE_OR_CREATE:great_revision_jap_restauration = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_legitimacy_headofstate_add = -50
+	country_legitimacy_govt_size_add = 2
+	country_legitimacy_govt_total_clout_add = 100
+}

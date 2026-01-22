@@ -1,0 +1,5 @@
+﻿NAI = {
+
+	UNIFICATION_SUPPORTER_RANK_FACTOR = -50 # Multiplied by rank value delta to supporter default rank
+
+}

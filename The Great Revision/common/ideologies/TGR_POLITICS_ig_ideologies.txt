@@ -1,0 +1,667 @@
+﻿REPLACE_OR_CREATE:ideology_government_armed_forces = {
+	icon = "gfx/interface/icons/ideology_icons/modernizer.dds"
+	
+	lawgroup_economic_incentives_secondary = {
+		economic_incentives_no_focus_secondary = neutral
+		#economic_incentives_extracting_mining = neutral
+		#economic_incentives_extracting_logging = neutral
+		economic_incentives_extracting_oil = approve
+	}
+	
+	lawgroup_economic_incentives_tertiary = {
+		#economic_incentives_no_focus_tertiary = neutral
+		#economic_incentives_industry_manufactoring = approve
+		economic_incentives_industry_light = approve
+		economic_incentives_industry_heavy = approve
+	}
+	
+	lawgroup_economic_incentives_public = {
+		economic_incentives_no_focus_public = neutral
+		#economic_incentives_industry = neutral
+		#economic_incentives_services = neutral
+		#economic_incentives_university = approve
+		economic_incentives_military = strongly_approve
+	}
+	
+	lawgroup_foreign_policy = {
+		foreign_policy_no_focus = neutral
+		#foreign_policy_diplomatic_embassies = neutral			
+		foreign_policy_authoritarian_representation = approve
+		foreign_policy_military_expansionism = strongly_approve
+		#foreign_policy_foreign_investments = neutral
+	}
+	
+	lawgroup_centralization = {
+		law_economic_decentralism = strongly_disapprove
+		law_administrative_decentralism = disapprove			
+		law_local_autonomies = neutral
+		law_administrative_centralism = approve
+		law_economic_centralism = strongly_approve
+	}
+	
+	#lawgroup_separation_of_powers = {
+	#	law_tgr_no_separation = approve
+	#	law_tgr_mixed_separation = neutral			
+	#	law_tgr_total_separation = disapprove
+	#}
+	
+	#lawgroup_election_system = {
+	#	tgr_no_election = approve
+	#	law_landed_voting = approve			
+	#	law_wealth_voting = neutral
+	#	law_census_voting = neutral
+	#	law_universal_suffrage = neutral
+	#	law_single_party_state = strongly_approve		
+	#}
+	
+	#lawgroup_distribution_of_power = {
+	#	law_autocracy = strongly_approve
+	#	law_oligarchy = approve			
+	#	law_tgr_plutocracy = neutral
+	#	law_technocracy = neutral
+	#	law_tgr_administrative_teocracy = neutral
+	#	law_tgr_statist_bureaucracy = neutral
+	#	law_anarchy = disapprove
+	#}
+	
+}
+
+REPLACE_OR_CREATE:ideology_government_devout = {
+	icon = "gfx/interface/icons/ideology_icons/modernizer.dds"
+	
+	lawgroup_economic_incentives_primary = {
+		economic_incentives_no_focus_primary = neutral
+		economic_incentives_agricolture = approve
+	}
+	
+	lawgroup_economic_incentives_public = {
+		economic_incentives_no_focus_public = neutral
+		#economic_incentives_industry = neutral
+		#economic_incentives_services = neutral
+		economic_incentives_university = approve
+		#economic_incentives_military = strongly_approve
+	}
+	
+	lawgroup_labor_rights = {
+		law_no_workers_rights = disapprove
+		law_regulatory_bodies = approve
+		law_worker_protections = disapprove
+	}
+	
+	lawgroup_retirement_age = {
+		law_no_retirement_age = disapprove
+		law_retirement_age_inability_to_work = neutral
+		law_retirement_after_contribution = approve
+		law_retirement_standard_retirement_age = disapprove
+	}
+	
+	lawgroup_social_security = {
+		law_no_pension = disapprove
+		law_minimum_pension = neutral
+		law_medium_pension = approve
+		#law_modern_pension = disapprove
+	}
+	
+	lawgroup_salary_regulation = {
+		law_no_salary_regulation = disapprove
+		law_salary_competitive_economy = neutral
+		law_salary_minimum_safety = approve
+		law_salary_national_contract = disapprove
+	}
+	
+	lawgroup_environment = {
+		law_no_environment_regulations = disapprove			
+		law_minimum_environment_regulations = approve
+		#law_standard_environment_regulations = neutral
+		#law_eco_environment_regulations = neutral	
+	}
+	
+	#lawgroup_separation_of_powers = {
+	#	law_tgr_no_separation = approve
+	#	law_tgr_mixed_separation = approve			
+	#	law_tgr_total_separation = neutral
+	#}
+	
+	#lawgroup_election_system = {
+	#	tgr_no_election = neutral
+	#	law_landed_voting = strongly_approve			
+	#	law_wealth_voting = neutral
+	#	law_census_voting = approve
+	#	law_universal_suffrage = neutral
+	#	law_single_party_state = disapprove		
+	#}
+	
+	#lawgroup_distribution_of_power = {
+	#	law_autocracy = neutral
+	#	law_oligarchy = approve			
+	#	law_tgr_plutocracy = neutral
+	#	law_technocracy = neutral
+	#	law_tgr_administrative_teocracy = strongly_approve
+	#	law_tgr_statist_bureaucracy = neutral
+	#	law_anarchy = disapprove
+	#}
+
+}
+
+REPLACE_OR_CREATE:ideology_government_industrialist = {
+	icon = "gfx/interface/icons/ideology_icons/modernizer.dds"
+	
+	lawgroup_economic_incentives_secondary = {
+		economic_incentives_no_focus_secondary = neutral
+		economic_incentives_extracting_mining = approve
+		economic_incentives_extracting_logging = approve
+		economic_incentives_extracting_oil = strongly_approve
+	}
+	
+	lawgroup_economic_incentives_tertiary = {
+		#economic_incentives_no_focus_tertiary = neutral
+		economic_incentives_industry_manufactoring = approve
+		economic_incentives_industry_light = approve
+		economic_incentives_industry_heavy = neutral
+	}
+	
+	lawgroup_economic_incentives_public = {
+		economic_incentives_no_focus_public = neutral
+		economic_incentives_services = neutral
+		#economic_incentives_university = neutral
+		#economic_incentives_military = neutral
+	}
+	
+	lawgroup_foreign_policy = {
+		foreign_policy_no_focus = disapprove
+		#foreign_policy_diplomatic_embassies = approve	
+		foreign_policy_authoritarian_representation = neutral
+		#foreign_policy_military_expansionism = neutral
+		foreign_policy_foreign_investments = approve
+	}
+	
+	lawgroup_social_security = {
+		law_no_pension = neutral
+		law_minimum_pension = approve
+		law_medium_pension = disapprove
+		law_modern_pension = strongly_disapprove
+	}
+	
+	lawgroup_retirement_age = {
+		law_no_retirement_age = neutral
+		law_retirement_age_inability_to_work = approve
+		law_retirement_after_contribution = disapprove
+		law_retirement_standard_retirement_age = strongly_disapprove
+	}
+	
+	lawgroup_salary_regulation = {
+		law_no_salary_regulation = neutral
+		law_salary_competitive_economy = approve
+		law_salary_minimum_safety = disapprove
+		law_salary_national_contract = strongly_disapprove
+	}
+	
+	lawgroup_working_hours = {
+		law_unregulated_work_time = strongly_approve			
+		law_token_time_regulations = neutral
+		law_limited_work_hours = disapprove
+		law_protected_leisure = strongly_disapprove	
+	}
+	
+	lawgroup_environment = {
+		law_no_environment_regulations = strongly_approve			
+		law_minimum_environment_regulations = neutral
+		law_standard_environment_regulations = disapprove
+		law_eco_environment_regulations = strongly_disapprove	
+	}
+	
+	lawgroup_centralization = {
+		law_economic_decentralism = strongly_approve
+		law_administrative_decentralism = approve			
+		law_local_autonomies = neutral
+		law_administrative_centralism = disapprove
+		law_economic_centralism = strongly_disapprove
+	}
+
+	#lawgroup_separation_of_powers = {
+	#	law_tgr_no_separation = neutral
+	#	law_tgr_mixed_separation = approve			
+	#	law_tgr_total_separation = neutral
+	#}
+	
+	#lawgroup_election_system = {
+	#	tgr_no_election = neutral
+	#	law_landed_voting = approve			
+	#	law_wealth_voting = strongly_approve
+	#	law_census_voting = neutral
+	#	law_universal_suffrage = disapprove
+	#	law_single_party_state = neutral		
+	#}
+	
+	#lawgroup_distribution_of_power = {
+	#	law_autocracy = neutral
+	#	law_oligarchy = approve			
+	#	law_tgr_plutocracy = strongly_approve
+	#	law_technocracy = neutral
+	#	law_tgr_administrative_teocracy = neutral
+	#	law_tgr_statist_bureaucracy = neutral
+	#	law_anarchy = disapprove
+	#}
+	
+}
+
+REPLACE_OR_CREATE:ideology_government_intelligentsia = {
+	icon = "gfx/interface/icons/ideology_icons/modernizer.dds"
+	
+	lawgroup_economic_incentives_tertiary = {
+		economic_incentives_no_focus_tertiary = neutral
+		economic_incentives_industry_manufactoring = approve
+		economic_incentives_industry_light = neutral
+		economic_incentives_industry_heavy = disapprove
+	}
+	
+	lawgroup_economic_incentives_public = {
+		economic_incentives_no_focus_public = neutral
+		economic_incentives_services = approve
+		economic_incentives_university = strongly_approve
+		#economic_incentives_military = neutral
+	}
+	
+	lawgroup_foreign_policy = {
+		#foreign_policy_no_focus = neutral
+		foreign_policy_diplomatic_embassies = strongly_approve			
+		foreign_policy_authoritarian_representation = disapprove
+		#foreign_policy_military_expansionism = neutral
+		foreign_policy_foreign_investments = approve
+	}
+	
+	lawgroup_working_hours = {
+		law_unregulated_work_time = disapprove			
+		law_token_time_regulations = neutral
+		law_limited_work_hours = approve
+		#law_protected_leisure = neutral	
+	}
+	
+	lawgroup_environment = {
+		law_no_environment_regulations = disapprove			
+		law_minimum_environment_regulations = neutral
+		law_standard_environment_regulations = approve
+		#law_eco_environment_regulations = neutral	
+	}
+	
+	lawgroup_centralization = {
+		#law_economic_decentralism = disapprove
+		law_administrative_decentralism = approve			
+		law_local_autonomies = approve
+		law_administrative_centralism = neutral
+		law_economic_centralism = disapprove
+	}
+	
+	#lawgroup_separation_of_powers = {
+	#	law_tgr_no_separation = disapprove
+	#	law_tgr_mixed_separation = approve			
+	#	law_tgr_total_separation = approve
+	#}
+	
+	#lawgroup_election_system = {
+	#	tgr_no_election = disapprove
+	#	law_landed_voting = neutral			
+	#	law_wealth_voting = neutral
+	#	law_census_voting = strongly_approve
+	#	law_universal_suffrage = approve
+	#	law_single_party_state = disapprove		
+	#}
+	
+	#lawgroup_distribution_of_power = {
+	#	law_autocracy = disapprove
+	#	law_oligarchy = disapprove			
+	#	law_tgr_plutocracy = neutral
+	#	law_technocracy = approve
+	#	law_tgr_administrative_teocracy = neutral
+	#	law_tgr_statist_bureaucracy = strongly_approve
+	#	law_anarchy = neutral
+	#}
+}
+
+REPLACE_OR_CREATE:ideology_government_landowners = {
+	icon = "gfx/interface/icons/ideology_icons/modernizer.dds"
+	
+	lawgroup_economic_incentives_primary = {
+		economic_incentives_no_focus_primary = neutral
+		economic_incentives_agricolture = approve
+		economic_incentives_plantation = strongly_approve
+		economic_incentives_fishing = approve
+	}
+	
+	lawgroup_economic_incentives_public = {
+		economic_incentives_no_focus_public = neutral
+		#economic_incentives_services = approve
+		#economic_incentives_university = strongly_approve
+		economic_incentives_military = approve
+	}
+	
+	lawgroup_foreign_policy = {
+		#foreign_policy_no_focus = neutral
+		foreign_policy_diplomatic_embassies = neutral			
+		foreign_policy_authoritarian_representation = strongly_approve
+		foreign_policy_military_expansionism = approve
+		#foreign_policy_foreign_investments = neutral
+	}
+	
+	lawgroup_social_security = {
+		law_no_pension = approve
+		law_minimum_pension = neutral
+		law_medium_pension = disapprove
+		law_modern_pension = disapprove
+	}
+	
+	lawgroup_retirement_age = {
+		law_no_retirement_age = approve
+		law_retirement_age_inability_to_work = neutral
+		law_retirement_after_contribution = disapprove
+		law_retirement_standard_retirement_age = disapprove
+	}
+	
+	lawgroup_salary_regulation = {
+		law_no_salary_regulation = approve
+		law_salary_competitive_economy = neutral
+		law_salary_minimum_safety = disapprove
+		law_salary_national_contract = disapprove
+	}
+	
+	lawgroup_working_hours = {
+		law_unregulated_work_time = approve			
+		law_token_time_regulations = neutral
+		#law_limited_work_hours = approve
+		#law_protected_leisure = neutral	
+	}
+	
+	lawgroup_environment = {
+		law_no_environment_regulations = approve			
+		law_minimum_environment_regulations = neutral
+		#law_standard_environment_regulations = approve
+		#law_eco_environment_regulations = neutral	
+	}
+	
+	lawgroup_centralization = {
+		law_economic_decentralism = neutral
+		law_administrative_decentralism = approve			
+		law_local_autonomies = disapprove
+		law_administrative_centralism = disapprove
+		#law_economic_centralism = strongly_disapprove
+	}
+	
+	#lawgroup_separation_of_powers = {
+	#	law_tgr_no_separation = approve
+	#	law_tgr_mixed_separation = disapprove			
+	#	law_tgr_total_separation = disapprove
+	#}
+	
+	#lawgroup_election_system = {
+	#	tgr_no_election = approve
+	#	law_landed_voting = strongly_approve			
+	#	law_wealth_voting = approve
+	#	law_census_voting = disapprove
+	#	law_universal_suffrage = disapprove
+	#	law_single_party_state = neutral		
+	#}
+	
+	#lawgroup_distribution_of_power = {
+	#	law_autocracy = approve
+	#	law_oligarchy = strongly_approve			
+	#	law_tgr_plutocracy = neutral
+	#	law_technocracy = neutral
+	#	law_tgr_administrative_teocracy = neutral
+	#	law_tgr_statist_bureaucracy = neutral
+	#	law_anarchy = neutral
+	#}
+}
+
+REPLACE_OR_CREATE:ideology_government_petty_bourgeoisie = {
+	icon = "gfx/interface/icons/ideology_icons/modernizer.dds"
+	
+	lawgroup_economic_incentives_primary = {
+		economic_incentives_no_focus_primary = neutral
+		#economic_incentives_agricolture = approve
+		#economic_incentives_plantation = strongly_approve
+		economic_incentives_fishing = approve
+	}
+	
+	lawgroup_economic_incentives_secondary = {
+		economic_incentives_no_focus_secondary = neutral
+		economic_incentives_extracting_mining = strongly_approve
+		economic_incentives_extracting_logging = strongly_approve
+		economic_incentives_extracting_oil = approve
+	}
+	
+	lawgroup_economic_incentives_tertiary = {
+		#economic_incentives_no_focus_tertiary = neutral
+		economic_incentives_industry_manufactoring = strongly_approve
+		economic_incentives_industry_light = approve
+		economic_incentives_industry_heavy = neutral
+	}
+	
+	lawgroup_economic_incentives_public = {
+		economic_incentives_no_focus_public = neutral
+		economic_incentives_services = strongly_approve
+		#economic_incentives_university = strongly_approve
+		economic_incentives_military = approve
+	}
+	
+	lawgroup_foreign_policy = {
+		foreign_policy_no_focus = disapprove
+		foreign_policy_diplomatic_embassies = approve			
+		foreign_policy_authoritarian_representation = approve
+		foreign_policy_military_expansionism = neutral
+		#foreign_policy_foreign_investments = neutral
+	}
+	
+	lawgroup_centralization = {
+		#law_economic_decentralism = neutral
+		law_administrative_decentralism = disapprove			
+		law_local_autonomies = neutral
+		law_administrative_centralism = approve
+		#law_economic_centralism = strongly_disapprove
+	}
+	
+	#lawgroup_separation_of_powers = {
+	#	law_tgr_no_separation = disapprove
+	#	law_tgr_mixed_separation = approve			
+	#	law_tgr_total_separation = neutral
+	#}
+	
+	#lawgroup_election_system = {
+	#	tgr_no_election = disapprove
+	#	law_landed_voting = disapprove			
+	#	law_wealth_voting = neutral
+	#	law_census_voting = strongly_approve
+	#	law_universal_suffrage = disapprove
+	#	law_single_party_state = approve		
+	#}
+	
+	#lawgroup_distribution_of_power = {
+	#	law_autocracy = disapprove
+	#	law_oligarchy = disapprove			
+	#	law_tgr_plutocracy = neutral
+	#	law_technocracy = approve
+	#	law_tgr_administrative_teocracy = neutral
+	#	law_tgr_statist_bureaucracy = approve
+	#	law_anarchy = disapprove
+	#}
+}
+
+REPLACE_OR_CREATE:ideology_government_rural_folk = {
+	icon = "gfx/interface/icons/ideology_icons/modernizer.dds"
+	
+	lawgroup_economic_incentives_primary = {
+		economic_incentives_no_focus_primary = neutral
+		economic_incentives_agricolture = strongly_approve
+		economic_incentives_plantation = approve
+		economic_incentives_fishing = approve
+	}
+	
+	lawgroup_economic_incentives_secondary = {
+		economic_incentives_no_focus_secondary = approve
+		economic_incentives_extracting_mining = disapprove
+		economic_incentives_extracting_logging = disapprove
+		economic_incentives_extracting_oil = disapprove
+	}
+	
+	lawgroup_economic_incentives_tertiary = {
+		economic_incentives_no_focus_tertiary = approve
+		economic_incentives_industry_manufactoring = neutral
+		economic_incentives_industry_light = disapprove
+		economic_incentives_industry_heavy = disapprove
+	}
+	
+	lawgroup_foreign_policy = {
+		foreign_policy_no_focus = approve
+		foreign_policy_diplomatic_embassies = neutral		
+		foreign_policy_authoritarian_representation = disapprove
+		#foreign_policy_military_expansionism = neutral
+		#foreign_policy_foreign_investments = neutral
+	}
+	
+	lawgroup_environment = {
+		law_no_environment_regulations = strongly_disapprove			
+		law_minimum_environment_regulations = neutral
+		law_standard_environment_regulations = approve
+		law_eco_environment_regulations = strongly_approve	
+	}
+	
+	lawgroup_centralization = {
+		#law_economic_decentralism = neutral
+		law_administrative_decentralism = approve			
+		law_local_autonomies = approve
+		law_administrative_centralism = disapprove
+		#law_economic_centralism = strongly_disapprove
+	}
+	
+	#lawgroup_separation_of_powers = {
+	#	law_tgr_no_separation = neutral
+	#	law_tgr_mixed_separation = neutral			
+	#	law_tgr_total_separation = neutral
+	#}
+	
+	#lawgroup_election_system = {
+	#	tgr_no_election = neutral
+	#	law_landed_voting = approve			
+	#	law_wealth_voting = neutral
+	#	law_census_voting = neutral
+	#	law_universal_suffrage = neutral
+	#	law_single_party_state = disapprove		
+	#}
+	
+	#lawgroup_distribution_of_power = {
+	#	law_autocracy = disapprove
+	#	law_oligarchy = disapprove			
+	#	law_tgr_plutocracy = neutral
+	#	law_technocracy = neutral
+	#	law_tgr_administrative_teocracy = neutral
+	#	law_tgr_statist_bureaucracy = neutral
+	#	law_anarchy = approve
+	#}
+}
+
+REPLACE_OR_CREATE:ideology_government_trade_unions = {
+	icon = "gfx/interface/icons/ideology_icons/modernizer.dds"
+	
+	lawgroup_economic_incentives_primary = {
+		economic_incentives_no_focus_primary = approve
+		economic_incentives_agricolture = neutral
+		#economic_incentives_plantation = approve
+		#economic_incentives_fishing = approve
+	}
+	
+	lawgroup_economic_incentives_secondary = {
+		economic_incentives_no_focus_secondary = approve
+		economic_incentives_extracting_mining = neutral
+		economic_incentives_extracting_logging = neutral
+		economic_incentives_extracting_oil = neutral
+	}
+	
+	lawgroup_economic_incentives_tertiary = {
+		economic_incentives_no_focus_tertiary = approve
+		economic_incentives_industry_manufactoring = strongly_approve
+		economic_incentives_industry_light = neutral
+		economic_incentives_industry_heavy = disapprove
+	}
+	
+	lawgroup_economic_incentives_public = {
+		economic_incentives_no_focus_public = neutral
+		economic_incentives_services = approve
+		economic_incentives_university = strongly_approve
+		#economic_incentives_military = approve
+	}
+	
+	lawgroup_foreign_policy = {
+		foreign_policy_no_focus = approve
+		foreign_policy_diplomatic_embassies = neutral		
+		#foreign_policy_authoritarian_representation = neutral
+		foreign_policy_military_expansionism = disapprove
+		foreign_policy_foreign_investments = disapprove
+	}
+	
+	lawgroup_social_security = {
+		law_no_pension = disapprove
+		law_minimum_pension = neutral
+		law_medium_pension = approve
+		law_modern_pension = strongly_approve
+	}
+	
+	lawgroup_retirement_age = {
+		law_no_retirement_age = disapprove
+		law_retirement_age_inability_to_work = neutral
+		law_retirement_after_contribution = approve
+		law_retirement_standard_retirement_age = strongly_approve
+	}
+	
+	lawgroup_salary_regulation = {
+		law_no_salary_regulation = disapprove
+		law_salary_competitive_economy = neutral
+		law_salary_minimum_safety = approve
+		law_salary_national_contract = strongly_approve
+	}
+	
+	lawgroup_working_hours = {
+		law_unregulated_work_time = strongly_disapprove			
+		law_token_time_regulations = disapprove
+		law_limited_work_hours = approve
+		law_protected_leisure = strongly_approve	
+	}
+	
+	lawgroup_environment = {
+		law_no_environment_regulations = disapprove			
+		#law_minimum_environment_regulations = neutral
+		law_standard_environment_regulations = neutral
+		law_eco_environment_regulations = approve	
+	}
+	
+	lawgroup_centralization = {
+		#law_economic_decentralism = disapprove
+		law_administrative_decentralism = disapprove			
+		law_local_autonomies = neutral
+		law_administrative_centralism = strongly_approve
+		law_economic_centralism = approve
+	}
+	
+	#lawgroup_separation_of_powers = {
+	#	law_tgr_no_separation = disapprove
+	#	law_tgr_mixed_separation = approve			
+	#	law_tgr_total_separation = approve
+	#}
+	
+	#lawgroup_election_system = {
+	#	tgr_no_election = disapprove
+	#	law_landed_voting = disapprove			
+	#	law_wealth_voting = disapprove
+	#	law_census_voting = approve
+	#	law_universal_suffrage = strongly_approve
+	#	law_single_party_state = neutral		
+	#}
+	
+	#lawgroup_distribution_of_power = {
+	#	law_autocracy = neutral
+	#	law_oligarchy = disapprove			
+	#	law_tgr_plutocracy = disapprove
+	#	law_technocracy = disapprove
+	#	law_tgr_administrative_teocracy = disapprove
+	#	law_tgr_statist_bureaucracy = approve
+	#	law_anarchy = strongly_approve
+	#}
+}

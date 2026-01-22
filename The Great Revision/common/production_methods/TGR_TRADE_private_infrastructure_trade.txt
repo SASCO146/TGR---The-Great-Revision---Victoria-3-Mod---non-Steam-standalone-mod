@@ -1,0 +1,125 @@
+﻿REPLACE_OR_CREATE:pm_trade_center = {
+	texture = "gfx/interface/icons/production_method_icons/trade_center.dds"
+	replacement_if_valid = pm_trade_center_principle_external_trade_2
+	is_hidden_when_unavailable = yes
+
+	building_modifiers = {
+		unscaled = {
+			building_employment_clerks_add = 1500																			#TGR ADJUSTMENT	#800
+			building_employment_shopkeepers_add = 500																		#TGR ADJUSTMENT	#200
+		}
+	}
+	state_modifiers = {
+		level_scaled = {				
+			state_weekly_trades_add = 10
+			state_trade_capacity_add = 40																				
+		}
+		workforce_scaled = {		
+			state_trade_capacity_add = 10																					
+		}
+	}
+}
+
+REPLACE_OR_CREATE:pm_trade_center_principle_external_trade_2 = {
+	texture = "gfx/interface/icons/production_method_icons/trade_center.dds"
+	is_hidden_when_unavailable = yes
+
+	unlocking_principles = {
+		principle_external_trade_2
+		principle_external_trade_3
+	}
+
+	country_modifiers = {
+		workforce_scaled = {
+			country_influence_add = 0.5
+		}
+	}
+
+	building_modifiers = {
+		unscaled = {
+			building_employment_clerks_add = 1500																			#TGR ADJUSTMENT	#800
+			building_employment_shopkeepers_add = 500																		#TGR ADJUSTMENT	#200
+		}
+	}
+	state_modifiers = {
+		level_scaled = {				
+			state_weekly_trades_add = 10
+			state_trade_capacity_add = 40																				
+		}
+		workforce_scaled = {		
+			state_trade_capacity_add = 10																					
+		}
+	}
+}
+
+REPLACE_OR_CREATE:pm_trade_center_trade_quantity_limited = {
+	texture = "gfx/interface/icons/production_method_icons/trade_quantity_1.dds"
+	replacement_if_valid = pm_trade_center_principle_external_trade_2
+	is_hidden_when_unavailable = yes
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_merchant_marine_add = 1																				#TGR ADJUSTMENT #3
+		}
+	}
+	state_modifiers = {
+		#unscaled = {																										#TGR ADJUSTMENT #TO OPTIMIZE THE EFFICIENCY OF EACH SINGLE TRADE LEVEL WE REMOVE THIS MODIFIER, ADDING INSTEAD FURTHER TRADE CAPACITY
+		#	state_trade_quantity_mult = -0.5
+		#}
+		workforce_scaled = {																								
+			state_trade_capacity_add = -50																					#TGR ADJUSTMENT #10
+		}
+	}
+}
+
+REPLACE_OR_CREATE:pm_trade_center_trade_quantity_normal = {
+	texture = "gfx/interface/icons/production_method_icons/trade_quantity_2.dds"
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_merchant_marine_add = 2																				#TGR ADJUSTMENT #4
+		}
+	}
+}
+
+REPLACE_OR_CREATE:pm_trade_center_trade_quantity_high = {
+	texture = "gfx/interface/icons/production_method_icons/trade_quantity_3.dds"
+
+	unlocking_technologies = { hydraulic_cranes }
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_merchant_marine_add = 3																				#TGR ADJUSTMENT #5
+		}
+	}
+	state_modifiers = {
+		level_scaled = {				
+			state_weekly_trades_add = 10
+			state_trade_capacity_add = 40																				
+		}
+		workforce_scaled = {		
+			state_trade_capacity_add = 10																					
+		}
+	}
+}
+
+REPLACE_OR_CREATE:pm_trade_center_trade_quantity_very_high = {
+	texture = "gfx/interface/icons/production_method_icons/trade_quantity_4.dds"
+
+	unlocking_technologies = { floating_harbor }
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_merchant_marine_add = 4																				#TGR ADJUSTMENT #6
+		}
+	}
+	state_modifiers = {
+		level_scaled = {				
+			state_weekly_trades_add = 25
+			state_trade_capacity_add = 75																				
+		}
+		workforce_scaled = {		
+			state_trade_capacity_add = 25																					
+		}
+	}
+}

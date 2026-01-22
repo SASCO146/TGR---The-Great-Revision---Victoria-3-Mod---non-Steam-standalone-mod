@@ -1,0 +1,8 @@
+﻿# For on_actions launched by the code itself.
+
+# Root = Country
+on_yearly_pulse_country = {
+	events = {
+		gain_ideology_pol.1
+	}
+}

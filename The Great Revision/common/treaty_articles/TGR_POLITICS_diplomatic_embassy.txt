@@ -1,0 +1,204 @@
+﻿REPLACE_OR_CREATE:diplomatic_embassy = {
+	kind = directed
+	cost = 25
+
+	relations_progress_per_day = 0.5
+	relations_improvement_max = 80
+
+	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/offer_embassy.dds"
+
+	flags = {
+		can_be_renegotiated
+		friendly
+	}
+	
+	maintenance_paid_by = source_country
+
+	usage_limit = once_per_side
+
+	unlocked_by_technologies = {
+		international_relations
+	}
+
+	mutual_modifier = {
+		country_treaty_leverage_generation_add = 100
+	}
+
+	visible = {
+		OR = {
+			has_dlc_feature = foreign_investment
+			has_dlc_feature = mp1_treaties
+		}
+	}
+
+	possible = {
+		NOT = { has_law = law_type:law_isolationism }
+		country_rank >= rank_value:insignificant_power
+		scope:other_country = {
+			NOT = { has_law = law_type:law_isolationism }
+			country_rank >= rank_value:insignificant_power
+		}
+	}
+
+	can_ratify = {
+	
+		custom_tooltip = {
+            text = DUPLICATE_ARTICLE_SAME_INPUTS_TREATY
+			NOT = {
+				scope:source_country = {
+					any_scope_treaty = {
+						binds = scope:target_country
+						hidden_trigger = {
+							OR = {
+								scope:treaty = {
+									is_renegotiation = no
+								}
+								scope:treaty.amended_treaty != this
+							}
+						}
+						any_scope_article = {
+							has_type = diplomatic_embassy
+							source_country = scope:source_country
+						}
+					}
+				}
+			}
+        }
+		
+	}
+
+
+	on_entry_into_force = {}
+	
+	on_withdrawal = {
+		scope:withdrawing_country = {
+			change_relations = { country = scope:non_withdrawing_country value = -10 }
+		}
+	}
+	
+	on_break = {
+		scope:withdrawing_country = {
+			change_relations = { country = scope:non_withdrawing_country value = -10 }
+		}
+	}
+
+	ai = {
+
+		treaty_categories = {
+			trade
+		}
+
+		evaluation_chance = {
+			value = 0.50
+		}
+
+		article_ai_usage = {
+			offer
+		}
+
+		inherent_accept_score = {
+			value = 0
+
+			# We are doing this to be able to reuse loc across treaties and diplomatic actions
+			save_temporary_scope_as = target
+			scope:other_country = {
+				save_temporary_scope_as = actor
+			}
+
+			add = {
+				desc = "DIPLOMATIC_ACCEPTANCE_BASE_ADDITIONAL"
+				value = 0
+			}
+
+			if = {
+				limit = {
+					has_strategic_adjacency = scope:other_country
+				}
+				add = {
+					desc = "DIPLOMATIC_ACCEPTANCE_NEIGHBORS"
+					value = 10
+				}
+			}
+			
+			add = {
+				desc = "DIPLOMATIC_ACCEPTANCE_ATTITUDE"
+				if = {
+					limit = {
+						OR = {
+							has_attitude = {
+								who = scope:other_country
+								attitude = antagonistic
+							}
+							has_attitude = {
+								who = scope:other_country
+								attitude = domineering
+							}
+							has_attitude = {
+								who = scope:other_country
+								attitude = belligerent
+							}
+							has_attitude = {
+								who = scope:other_country
+								attitude = rebellious
+							}
+						}
+					}
+					value = -1000
+				}
+				#if = {
+				#	limit = {
+				#		OR = {
+				#			has_attitude = {
+				#				who = scope:other_country
+				#				attitude = genial
+				#			}
+				#			has_attitude = {
+				#				who = scope:other_country
+				#				attitude = protective
+				#			}
+				#			has_attitude = {
+				#				who = scope:other_country
+				#				attitude = cooperative
+				#			}
+				#			has_attitude = {
+				#				who = scope:other_country
+				#				attitude = conciliatory
+				#			}
+				#		}
+				#	}
+				#	value = 25
+				#}
+				#else_if = {
+				#	limit = {
+				#		OR = {
+				#			has_attitude = {
+				#				who = scope:other_country
+				#				attitude = wary
+				#			}
+				#			has_attitude = {
+				#				who = scope:other_country
+				#				attitude = disinterested
+				#			}
+				#		}
+				#	}
+				#	value = -50
+				#}
+				#else_if = {
+				#	limit = {
+				#		has_attitude = {
+				#			who = scope:other_country
+				#			attitude = cautious
+				#		}
+				#	}
+				#	value = 20
+				#}
+			}
+		}
+
+		contextual_accept_score = {
+		
+			value = 0
+			
+		}
+	}
+}

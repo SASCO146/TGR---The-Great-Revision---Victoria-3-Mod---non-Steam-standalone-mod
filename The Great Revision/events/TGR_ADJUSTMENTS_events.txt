@@ -1,0 +1,1483 @@
+namespace = great_revision_events
+
+#AMERICAN CIVIL WAR: EVENT TO MAKE USA WIN AGAINST CONFEDERATES
+great_revision_events.1 = {
+	type = country_event
+	placement = ROOT
+	hidden = yes
+
+	#title = great_revision_events.1.t
+	#desc = great_revision_events.1.d
+	#flavor = great_revision_events.1.f
+
+	event_image = {
+		video = "europenorthamerica_before_the_battle"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+
+	trigger = {
+		exists = c:CSA
+		NOT = { has_modifier = great_revision_usa_civil_war_csa }
+		any_diplomatic_play = {
+			initiator = root
+			target = c:USA
+		}
+	}
+	
+	immediate = {
+		add_modifier = {
+			name = great_revision_usa_civil_war_csa
+			months = 18
+		}
+		c:USA = {
+			add_modifier = {
+			name = great_revision_usa_civil_war_usa
+			months = 18
+			}
+		}
+	}		
+	
+}
+
+#ITALIAN INDIPENDENCE WARS: EVENT TO GIVE BUFF TO REPUBLIC OF SAN MARCO
+great_revision_events.2 = {
+	type = country_event
+	placement = ROOT
+	hidden = yes
+
+	#title = great_revision_events.2.t
+	#desc = great_revision_events.2.d
+	#flavor = great_revision_events.2.f
+
+	event_image = {
+		video = "europenorthamerica_before_the_battle"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+
+	trigger = {
+		exists = c:RSM
+		NOT = { has_modifier = great_revision_rsm_indipendence_war }
+		any_diplomatic_play = {
+			initiator = root
+			target = c:AUS
+		}
+	}
+	
+	immediate = {
+		add_modifier = {
+			name = great_revision_rsm_indipendence_war
+			months = 24
+		}
+		c:AUS = {
+			add_modifier = {
+			name = great_revision_aus_indipendence_war
+			months = 12
+			}
+		}
+	}		
+}
+
+#ITALIAN INDIPENDENCE WARS: EVENT TO MAKE SARDINIA-PIEDMONT ANNEX REPUBLIC OF SAN MARCO AFTER WAR FINISH
+great_revision_events.3 = {
+	type = country_event
+	placement = ROOT
+	hidden = yes
+
+	#title = great_revision_events.3.t
+	#desc = great_revision_events.3.d
+	#flavor = great_revision_events.3.f
+
+	event_image = {
+		video = "europenorthamerica_before_the_battle"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+
+	trigger = {
+		exists = c:RSM
+		exists = c:SAR
+		this = c:SAR
+		any_country = {
+			this = c:RSM
+			NOT = { has_war_with = c:AUS }
+			NOT = { is_active_in_diplomatic_play = yes }
+		}
+	}
+	
+	immediate = {
+		if = {
+			limit = {
+				exists = c:RSM
+			}
+			annex_with_incorporation = c:RSM
+		}
+	}		
+}
+
+#FRENCH REVOLUTION: EVENT TO GIVE TO FRANCE BUFF AGAINST REVOLUTIONARY (FRANCE IS ON OF THE COUNTRY WHICH TRIGGERS MORE THE REVOLUTION, DUE OF HIS MODIFIERS, AND THIS BREAK HIS SPECIALIZATION. THIS EVENT PREVENT THIS HAPPEN)
+great_revision_events.4 = {
+	type = country_event
+	placement = ROOT
+	hidden = yes
+
+	#title = great_revision_events.4.t
+	#desc = great_revision_events.4.d
+	#flavor = great_revision_events.4.f
+
+	event_image = {
+		video = "europenorthamerica_before_the_battle"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+	
+	trigger = {
+		OR = {
+			is_revolutionary = yes
+			is_secessionist = yes
+		}
+		NOT = { has_modifier = great_revision_fra_revolution_war_secessionist }
+		any_diplomatic_play = {
+			initiator = root
+			target = c:FRA
+			is_diplomatic_play_type = dp_revolution
+		}
+	}
+	
+	immediate = {
+		add_modifier = {
+			name = great_revision_fra_revolution_war_secessionist
+			months = 18
+		}
+		c:FRA = {
+			add_modifier = {
+			name = great_revision_fra_revolution_war_lealist
+			months = 18
+			}
+		}
+	}		
+}
+
+#MEXICAN-AMERICAN WAR: EVENT TO FORCE USA TO DECLARE WAR TO MEXICO AND CONQUER ONLY THE HISTORICAL TERRITORIES
+great_revision_events.5 = {
+	type = country_event
+	placement = ROOT
+	#hidden = yes
+
+	title = great_revision_events.5.t
+	desc = great_revision_events.5.d
+	flavor = great_revision_events.5.f
+
+	event_image = {
+		video = "europenorthamerica_before_the_battle"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+	
+	trigger = {
+
+	}
+	
+	immediate = {
+
+	}		
+	
+	option = {
+		name = great_revision_events.5.a
+		default_option = yes
+		create_diplomatic_play = {
+			name = return_state
+			type = dp_return_state
+			#escalation = 80
+			target_state = s:STATE_CALIFORNIA.region_state:MEX
+			add_war_goal = {
+				holder = c:USA
+				type = return_state
+				target_state = s:STATE_NEVADA.region_state:MEX
+			}
+			add_war_goal = {
+				holder = c:USA
+				type = return_state
+				target_state = s:STATE_UTAH.region_state:MEX
+			}
+			add_war_goal = {
+				holder = c:USA
+				type = return_state
+				target_state = s:STATE_ARIZONA.region_state:MEX
+			}
+			add_war_goal = {
+				holder = c:USA
+				type = return_state
+				target_state = s:STATE_NEW_MEXICO.region_state:MEX
+			}
+			add_war_goal = {
+				holder = c:USA
+				type = return_state
+				target_state = s:STATE_OKLAHOMA.region_state:MEX
+			}
+			add_war_goal = {
+				holder = c:USA
+				type = return_state
+				target_state = s:STATE_MONTANA.region_state:MEX
+			}
+			add_war_goal = {
+				holder = c:USA
+				type = return_state
+				target_state = s:STATE_WYOMING.region_state:MEX
+			}
+			add_war_goal = {
+				holder = c:USA
+				type = return_state
+				target_state = s:STATE_COLORADO.region_state:MEX
+			}
+			add_war_goal = {
+				holder = c:USA
+				type = return_state
+				target_state = s:STATE_NORTH_DAKOTA.region_state:MEX
+			}
+			add_war_goal = {
+				holder = c:USA
+				type = return_state
+				target_state = s:STATE_SOUTH_DAKOTA.region_state:MEX
+			}
+			add_war_goal = {
+				holder = c:USA
+				type = return_state
+				target_state = s:STATE_TEXAS.region_state:MEX
+			}
+		}
+	}
+}
+
+#USA BORDER ADJUSTMENTS: EVENT TO MAKE USA ANNEX ITS HISTORICAL TERRITORIES AFTER 1853. THIS EVENT IS TO REMOVE SOME BORDER GORE DUE OF STUPIDITY OF AI
+great_revision_events.10 = {
+	type = country_event
+	placement = ROOT
+
+	title = great_revision_events.10.t
+	desc = great_revision_events.10.d
+	flavor = great_revision_events.10.f
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+	
+	trigger = {
+
+	}
+	
+	immediate = {
+
+	}		
+	
+	option = {
+		name = great_revision_events.10.a
+		default_option = yes
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_CALIFORNIA
+			}
+			set_state_owner = c:USA
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_NEVADA
+			}
+			set_state_owner = c:USA
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_UTAH
+			}
+			set_state_owner = c:USA
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_ARIZONA
+			}
+			set_state_owner = c:USA
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_NEW_MEXICO
+			}
+			set_state_owner = c:USA
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_OKLAHOMA
+			}
+			set_state_owner = c:USA
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_MONTANA
+			}
+			set_state_owner = c:USA
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_WYOMING
+			}
+			set_state_owner = c:USA
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_COLORADO
+			}
+			set_state_owner = c:USA
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_NORTH_DAKOTA
+			}
+			set_state_owner = c:USA
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_SOUTH_DAKOTA
+			}
+			set_state_owner = c:USA
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_TEXAS
+			}
+			set_state_owner = c:USA
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_WASHINGTON
+			}
+			set_state_owner = c:USA
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_IDAHO
+			}
+			set_state_owner = c:USA
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_OREGON
+			}
+			set_state_owner = c:USA
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_ALASKA
+			}
+			set_state_owner = c:USA
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_LOUISIANA
+			}
+			set_state_owner = c:USA
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_MISSISSIPPI
+			}
+			set_state_owner = c:USA
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_ALABAMA
+			}
+			set_state_owner = c:USA
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_FLORIDA
+			}
+			set_state_owner = c:USA
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_GEORGIA
+			}
+			set_state_owner = c:USA
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_SOUTH_CAROLINA
+			}
+			set_state_owner = c:USA
+		}
+	}
+}
+
+#MEXICO BORDER ADJUSTMENTS: EVENT TO MAKE MEXICO ANNEX ITS HISTORICAL TERRITORIES AFTER 1853. THIS EVENT IS TO REMOVE SOME BORDER GORE DUE OF STUPIDITY OF AI
+great_revision_events.11 = {
+	type = country_event
+	placement = ROOT
+
+	title = great_revision_events.11.t
+	desc = great_revision_events.11.d
+	flavor = great_revision_events.11.f
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+	
+	trigger = {
+
+	}
+	
+	immediate = {
+
+	}		
+	
+	option = {
+		name = great_revision_events.11.a
+		default_option = yes
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_SONORA
+			}
+			set_state_owner = c:MEX
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_BAJA_CALIFORNIA
+			}
+			set_state_owner = c:MEX
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_RIO_GRANDE
+			}
+			set_state_owner = c:MEX
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_DURANGO
+			}
+			set_state_owner = c:MEX
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_CHIHUAHUA
+			}
+			set_state_owner = c:MEX
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_SINALOA
+			}
+			set_state_owner = c:MEX
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_ZACATECAS
+			}
+			set_state_owner = c:MEX
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_BAJIO
+			}
+			set_state_owner = c:MEX
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_YUCATAN
+			}
+			set_state_owner = c:MEX
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_MEXICO
+			}
+			set_state_owner = c:MEX
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_VERACRUZ
+			}
+			set_state_owner = c:MEX
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_GUERRERO
+			}
+			set_state_owner = c:MEX
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_OAXACA
+			}
+			set_state_owner = c:MEX
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_JALISCO
+			}
+			set_state_owner = c:MEX
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_YUKON_TERRITORY
+			}
+			set_state_owner = c:CAN
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_BRITISH_COLUMBIA
+			}
+			set_state_owner = c:CAN
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_ALBERTA
+			}
+			set_state_owner = c:CAN
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_SASKATCHEWAN
+			}
+			set_state_owner = c:CAN
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_MANITOBA
+			}
+			set_state_owner = c:CAN
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_ONTARIO
+			}
+			set_state_owner = c:CAN
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_QUEBEC
+			}
+			set_state_owner = c:CAN
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_NEW_BRUNSWICK
+			}
+			set_state_owner = c:CAN
+		}
+	}
+}
+
+#FORMATION OF AUSTRIA-HUNGERY: EVENT TO MAKE AUSTRIA PASS MULTICULTURALISM LAW IN CASE OF AI CANNOT DO ITSELF
+great_revision_events.7 = {
+	type = country_event
+	placement = ROOT
+	hidden = yes
+
+	#title = great_revision_events.7.t
+	#desc = great_revision_events.7.d
+	#flavor = great_revision_events.7.f
+
+	event_image = {
+		video = "europenorthamerica_before_the_battle"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+	
+	trigger = {
+		exists = c:AUS
+		this = c:AUS
+		game_date > 1867.1.1
+		game_date < 1877.1.1
+	}
+	
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_law = law_type:law_multicultural }
+			}
+			activate_law = law_type:law_multicultural
+		}
+	}		
+}
+
+#OTTOMANS BORDER ADJUSTMENTS: EVENT TO MAKE SOME BORDERS ADJUSTMENTS ONCE PER GAME FOR OTTOMANS
+great_revision_events.8 = {
+	type = country_event
+	placement = ROOT
+	hidden = yes
+
+	#title = great_revision_events.8.t
+	#desc = great_revision_events.8.d
+	#flavor = great_revision_events.8.f
+
+	event_image = {
+		video = "europenorthamerica_before_the_battle"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+	
+	trigger = {
+		game_date > 1870.1.1
+		exists = c:TUR
+		exists = c:EGY
+		any_country = {
+			this = c:TUR
+			NOT = { has_modifier = tur_consolidated_borders }
+		}
+		any_country = {
+			this = c:EGY
+			NOT = { has_modifier = egy_consolidated_borders }
+		}
+	}
+	
+	immediate = {
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_EASTERN_THRACE
+			}
+			set_state_owner = c:TUR
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_ANKARA
+			}
+			set_state_owner = c:TUR
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_EAST_AEGEAN_ISLANDS
+			}
+			set_state_owner = c:TUR
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_ERZURUM
+			}
+			set_state_owner = c:TUR
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_TRABZON
+			}
+			set_state_owner = c:TUR
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_KASTAMONU
+			}
+			set_state_owner = c:TUR
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_HUDAVENDIGAR
+			}
+			set_state_owner = c:TUR
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_AYDIN
+			}
+			set_state_owner = c:TUR
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_KONYA
+			}
+			set_state_owner = c:TUR
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_DIYARBAKIR
+			}
+			set_state_owner = c:TUR
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_ADANA
+			}
+			set_state_owner = c:TUR
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_LOWER_EGYPT
+			}
+			set_state_owner = c:EGY
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_MIDDLE_EGYPT
+			}
+			set_state_owner = c:EGY
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_UPPER_EGYPT
+			}
+			set_state_owner = c:EGY
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_EGYPTIAN_DESERT
+			}
+			set_state_owner = c:EGY
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_MATRUH
+			}
+			set_state_owner = c:EGY
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_BESSARABIA
+			}
+			set_state_owner = c:MOL
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_DOBRUDJA
+			}
+			set_state_owner = c:MOL
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_WALLACHIA
+			}
+			set_state_owner = c:MOL
+		}
+		trigger_event = { 
+			id = great_revision_events.88 
+			days = 380
+		}
+	}		
+}
+
+#OTTOMANS BORDER ADJUSTMENTS: EVENT TO MAKE SOME BORDERS ADJUSTMENTS ONCE PER GAME FOR OTTOMANS
+great_revision_events.88 = {
+	type = country_event
+	placement = ROOT
+	hidden = yes
+
+	#title = great_revision_events.88.t
+	#desc = great_revision_events.88.d
+	#flavor = great_revision_events.88.f
+
+	event_image = {
+		video = "europenorthamerica_before_the_battle"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+	
+	trigger = {
+
+	}
+	
+	immediate = {
+		c:TUR = {
+			if = {
+				limit = {
+					NOT = { has_modifier = tur_consolidated_borders }
+				}
+				add_modifier = {
+					name = tur_consolidated_borders
+				}
+			}
+		}
+		c:EGY = {
+			if = {
+				limit = {
+					NOT = { has_modifier = egy_consolidated_borders }
+				}
+				add_modifier = {
+					name = egy_consolidated_borders
+				}
+			}
+		}
+		c:MOL = {
+			if = {
+				limit = {
+					NOT = { has_modifier = mol_consolidated_borders }
+				}
+				add_modifier = {
+					name = mol_consolidated_borders
+				}
+			}
+		}
+	}		
+}
+
+#EVENT TO FORCE JAPAN AND CHINA TO OPEN THEIR MARKET AND STARTING TO INDUSTRIALIZE IF UK/USA DO NOT DO IT
+great_revision_events.12 = {
+	type = country_event
+	placement = ROOT
+	hidden = yes
+
+	#title = great_revision_events.12.t
+	#desc = great_revision_events.12.d
+	#flavor = great_revision_events.12.f
+
+	event_image = {
+		video = "europenorthamerica_before_the_battle"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+	
+	trigger = {
+		game_date > 1840.1.1
+		game_date < 1845.1.1
+		is_player = no
+		OR = {
+			this = c:JAP
+			this = c:CHI
+		}
+	}
+	
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_law = law_type:law_free_trade }
+			}
+			activate_law = law_type:law_free_trade
+		}
+		if = {
+			limit = {
+				NOT = { has_law = law_type:law_interventionism }
+			}
+			activate_law = law_type:law_interventionism
+		}
+		if = {
+			limit = {
+				NOT = { has_law = law_type:law_tenant_farmers }
+			}
+			activate_law = law_type:law_tenant_farmers
+		}
+		if = {
+			limit = {
+				NOT = { has_law = law_type:law_migration_controls }
+			}
+			activate_law = law_type:law_migration_controls
+		}
+	}		
+}
+
+#EVENT TO FORCE JAPAN AND CHINA TO ADOPT TECHNOLOGIES FOR RAILWAYS
+great_revision_events.13 = {
+	type = country_event
+	placement = ROOT
+	hidden = yes
+
+	#title = great_revision_events.13.t
+	#desc = great_revision_events.13.d
+	#flavor = great_revision_events.13.f
+
+	event_image = {
+		video = "europenorthamerica_before_the_battle"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+	
+	trigger = {
+		game_date > 1846.1.1
+		game_date < 1850.1.1
+		is_player = no
+		OR = {
+			this = c:JAP
+			this = c:CHI
+		}
+	}
+	
+	immediate = {
+		if = {
+			limit = {
+				NOT = {
+					has_technology_researched = cotton_gin
+				}
+			}
+			add_technology_progress = {
+				progress = 15000
+				technology = cotton_gin
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_technology_researched = lathe
+				}
+			}
+			add_technology_progress = {
+				progress = 15000
+				technology = lathe
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_technology_researched = mechanical_tools
+				}
+			}
+			add_technology_progress = {
+				progress = 15000
+				technology = mechanical_tools
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_technology_researched = atmospheric_engine
+				}
+			}
+			add_technology_progress = {
+				progress = 15000
+				technology = atmospheric_engine
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_technology_researched = railways
+				}
+			}
+			add_technology_progress = {
+				progress = 15000
+				technology = railways
+			}
+		}
+	}		
+}
+
+#EVENT TO TRIGGER THE MAJOR NATION TO ADOPT MORE SMALL PROGRESSIVE LAWS IN MID GAME
+great_revision_events.6 = {
+	type = country_event
+	placement = ROOT
+	hidden = yes
+
+	#title = great_revision_events.6.t
+	#desc = great_revision_events.6.d
+	#flavor = great_revision_events.6.f
+
+	event_image = {
+		video = "europenorthamerica_before_the_battle"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+	
+	trigger = {
+		game_date > 1865.1.1
+		game_date < 1875.1.1
+		is_player = no
+		OR = {
+			this = c:GBR
+			this = c:FRA
+			this = c:USA
+			this = c:GER
+			this = c:NGF
+			this = c:SPA
+			this = c:ITA
+			this = c:AUS
+			this = c:TUR
+			this = c:RUS
+			this = c:SWE
+			this = c:BRZ
+			this = c:NET
+			this = c:BEL
+			this = c:POR
+			this = c:ARG
+			this = c:MEX
+			this = c:JAP
+		}
+	}
+	
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_law = law_type:law_proportional_taxation }
+			}
+			activate_law = law_type:law_proportional_taxation
+		}
+		if = {
+			limit = {
+				NOT = { has_law = law_type:law_women_own_property }
+			}
+			activate_law = law_type:law_women_own_property
+		}
+		#if = {
+		#	limit = {
+		#		NOT = { has_law = law_type:law_tgr_statist_bureaucracy }
+		#	}
+		#	activate_law = law_type:law_tgr_statist_bureaucracy
+		#}
+		if = {
+			limit = {
+				NOT = { has_law = law_type:law_poor_laws }
+			}
+			activate_law = law_type:law_poor_laws
+		}
+		if = {
+			limit = {
+				NOT = { has_law = law_type:law_regulatory_bodies }
+			}
+			activate_law = law_type:law_regulatory_bodies
+		}
+		if = {
+			limit = {
+				NOT = { has_law = law_type:law_retirement_age_inability_to_work }
+			}
+			activate_law = law_type:law_retirement_age_inability_to_work
+		}
+		if = {
+			limit = {
+				NOT = { has_law = law_type:law_protectionism }
+			}
+			activate_law = law_type:law_protectionism
+		}
+	}		
+}
+
+#EVENT TO TRIGGER THE MAJOR NATION TO ADOPT MORE PROGRESSIVE LAWS IN LATE GAME
+great_revision_events.14 = {
+	type = country_event
+	placement = ROOT
+	hidden = yes
+
+	#title = great_revision_events.14.t
+	#desc = great_revision_events.14.d
+	#flavor = great_revision_events.14.f
+
+	event_image = {
+		video = "europenorthamerica_before_the_battle"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+	
+	trigger = {
+		game_date > 1895.1.1
+		game_date < 1935.1.1
+		is_player = no
+		OR = {
+			this = c:GBR
+			this = c:FRA
+			this = c:USA
+			this = c:GER
+			this = c:SPA
+			this = c:ITA
+			this = c:AUS
+			this = c:TUR	
+			this = c:RUS
+			this = c:SWE
+			this = c:BRZ
+			this = c:NET
+			this = c:BEL
+			this = c:POR
+			this = c:ARG
+			this = c:MEX
+			this = c:JAP
+		}
+	}
+	
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_law = law_type:law_graduated_taxation }
+			}
+			activate_law = law_type:law_graduated_taxation
+		}
+		if = {
+			limit = {
+				NOT = {
+					this = c:RUS
+					this = c:TUR
+					this = c:JAP
+				}
+				NOT = { has_law = law_type:law_women_in_the_workplace }
+			}
+			activate_law = law_type:law_women_in_the_workplace
+		}
+		#if = {
+		#	limit = {
+		#		NOT = {
+		#			this = c:GER
+		#			this = c:AUS
+		#			this = c:RUS
+		#			this = c:TUR
+		#			this = c:JAP
+		#		}
+		#		NOT = { has_law = law_type:law_tgr_total_separation }
+		#	}
+		#	activate_law = law_type:law_tgr_total_separation
+		#}
+		if = {
+			limit = {
+				NOT = {
+					this = c:FRA
+					this = c:USA
+					this = c:BRZ
+					this = c:ARG
+					this = c:MEX
+				}
+				NOT = { has_law = law_type:law_monarchy }
+			}
+			activate_law = law_type:law_monarchy
+		}
+		if = {
+			limit = {
+				NOT = {
+					this = c:GBR
+					this = c:FRA
+					this = c:GER
+					this = c:SPA
+					this = c:ITA
+					this = c:AUS
+					this = c:TUR	
+					this = c:RUS
+					this = c:SWE
+					this = c:NET
+					this = c:BEL
+					this = c:POR
+					this = c:JAP
+				}
+				NOT = { has_law = law_type:law_presidential_republic }
+			}
+			activate_law = law_type:law_presidential_republic
+		}
+		if = {
+			limit = {
+				NOT = {
+					this = c:GBR
+					this = c:USA
+					this = c:GER
+					this = c:SPA
+					this = c:ITA
+					this = c:AUS
+					this = c:TUR	
+					this = c:RUS
+					this = c:SWE
+					this = c:BRZ
+					this = c:NET
+					this = c:BEL
+					this = c:POR
+					this = c:ARG
+					this = c:MEX
+					this = c:JAP
+				}
+				NOT = { has_law = law_type:law_parliamentary_republic }
+			}
+			activate_law = law_type:law_parliamentary_republic
+		}
+		if = {
+			limit = {
+				NOT = {
+					this = c:GER
+					this = c:AUS
+					this = c:RUS
+					this = c:TUR
+					this = c:JAP
+					this = c:MEX
+					this = c:ARG
+					this = c:BRZ
+				}
+				NOT = { has_law = law_type:law_universal_suffrage }
+			}
+			activate_law = law_type:law_universal_suffrage
+		}
+		if = {
+			limit = {
+				NOT = {
+					this = c:GBR
+					this = c:FRA
+					this = c:USA
+					this = c:RUS
+					this = c:SPA
+					this = c:ITA
+					this = c:SWE
+					this = c:BRZ
+					this = c:NET
+					this = c:BEL
+					this = c:POR
+					this = c:ARG
+					this = c:MEX
+				}
+				NOT = { has_law = law_type:law_autocracy }
+			}
+			activate_law = law_type:law_autocracy
+		}
+		if = {
+			limit = {
+				NOT = {
+					this = c:GBR
+					this = c:FRA
+					this = c:USA
+					this = c:GER
+					this = c:SPA
+					this = c:ITA
+					this = c:AUS
+					this = c:TUR
+					this = c:SWE
+					this = c:NET
+					this = c:BEL
+					this = c:POR
+					this = c:JAP
+				}
+				NOT = { has_law = law_type:law_oligarchy }
+			}
+			activate_law = law_type:law_oligarchy
+		}
+		#if = {
+		#	limit = {
+		#		NOT = { has_law = law_type:law_tgr_statist_bureaucracy }
+		#	}
+		#	activate_law = law_type:law_tgr_statist_bureaucracy
+		#}
+		if = {
+			limit = {
+				NOT = { has_law = law_type:law_wage_subsidies }
+			}
+			activate_law = law_type:law_wage_subsidies
+		}
+		if = {
+			limit = {
+				NOT = { has_law = law_type:law_worker_protections }
+			}
+			activate_law = law_type:law_worker_protections
+		}
+		if = {
+			limit = {
+				NOT = { has_law = law_type:law_retirement_after_contribution }
+			}
+			activate_law = law_type:law_retirement_after_contribution
+		}
+		if = {
+			limit = {
+				NOT = { has_law = law_type:law_protectionism }
+			}
+			activate_law = law_type:law_protectionism
+		}
+	}		
+}
+
+#QING REVOLUTION: EVENT TO GIVE TO QING BUFF AGAINST REVOLUTIONARY (IF QING BREAK THE SPECIALIZATION, WORLD WILL NOT HAVE ANYMORE GRAIN IN THE GLOBAL MARKET)
+great_revision_events.15 = {
+	type = country_event
+	placement = ROOT
+	hidden = yes
+
+	#title = great_revision_events.15.t
+	#desc = great_revision_events.15.d
+	#flavor = great_revision_events.15.f
+
+	event_image = {
+		video = "europenorthamerica_before_the_battle"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+	
+	trigger = {
+		exists = c:TPG
+		this = c:TPG
+		NOT = { has_modifier = great_revision_chi_revolution_war_secessionist }
+		any_diplomatic_play = {
+			initiator = root
+			target = c:CHI
+			OR = {
+				is_diplomatic_play_type = dp_revolution
+				is_diplomatic_play_type = dp_secession
+				is_diplomatic_play_type = dp_taiping_rebellion
+			}
+		}
+	}
+	
+	immediate = {
+		add_modifier = {
+			name = great_revision_chi_revolution_war_secessionist
+			months = 18
+		}
+		c:CHI = {
+			add_modifier = {
+			name = great_revision_chi_revolution_war_lealist
+			months = 18
+			}
+		}
+	}		
+}
+
+#EVENT FOR AI TO FORCE SHOGUNATE TO START THE HONORABLE RESTAURATION
+great_revision_events.16 = {
+	type = country_event
+	placement = ROOT
+	#hidden = yes
+
+	#title = great_revision_events.16.t
+	#desc = great_revision_events.16.d
+	#flavor = great_revision_events.16.f
+
+	event_image = {
+		video = "europenorthamerica_before_the_battle"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+	
+	trigger = {
+		game_date > 1860.1.1
+		game_date < 1871.1.1
+		is_player = no
+		NOT = { has_modifier = great_revision_jap_restauration }
+		OR = {
+			this = c:JAP
+		}
+	}
+	
+	immediate = {
+	}	
+
+	option = {
+		name = great_revision_events.16.a
+		default_option = yes
+		ig:ig_landowners = {
+			add_modifier = {
+				name = great_revision_jap_restauration_interest_group
+				months = 240
+			}
+		}
+		add_modifier = {
+			name = great_revision_jap_restauration
+			months = 240
+		}
+	}
+}
+
+#GREAT POWERS REVOLUTION: EVENT TO GIVE TO GREAT POWERS BUFF AGAINST REVOLUTIONARY AND DO NOT BREAK SPECIALIZATION
+great_revision_events.17 = {
+	type = country_event
+	placement = ROOT
+	hidden = yes
+
+	#title = great_revision_events.17.t
+	#desc = great_revision_events.17.d
+	#flavor = great_revision_events.17.f
+
+	event_image = {
+		video = "europenorthamerica_before_the_battle"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+	
+	trigger = {
+		OR = {
+			is_revolutionary = yes
+			is_secessionist = yes
+		}
+		OR = {
+			exists = c:SAR
+			exists = c:ITA
+			exists = c:PRU
+			exists = c:NGF
+			exists = c:GER
+		}	
+		NOT = { has_modifier = great_revision_great_powers_revolution_war_secessionist }
+		any_diplomatic_play = {
+			initiator = root
+			target = {
+				OR = {
+					this = c:GBR
+					this = c:SAR
+					this = c:ITA
+					this = c:AUS
+					this = c:RUS
+					this = c:JAP
+					this = c:BRZ
+					this = c:SWE
+					this = c:PRU
+					this = c:NGF
+					this = c:GER
+					this = c:SPA
+					this = c:USA
+				}
+			}
+			OR = {
+				is_diplomatic_play_type = dp_revolution
+				is_diplomatic_play_type = dp_secession
+				is_diplomatic_play_type = dp_independence
+				is_diplomatic_play_type = dp_hungarian_revolution
+			}
+		}
+	}
+	
+	immediate = {
+		add_modifier = {
+			name = great_revision_great_powers_revolution_war_secessionist
+			months = 18
+		}
+	}		
+}

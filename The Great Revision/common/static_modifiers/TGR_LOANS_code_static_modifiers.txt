@@ -1,0 +1,9 @@
+﻿# All global modifiers are here.  They are applied from certain game-features.
+#
+# Effects are fully scriptable here.
+#these names can NOT be removed or changed, as the code uses them....
+
+# Global Static Modifiers
+INJECT:base_values = {
+	country_loan_interest_rate_add = -0.2												#0.2	#TGR ADJUSTMENT, NOW THERE IS A NEW MECHANIC FOR LOANS
+}

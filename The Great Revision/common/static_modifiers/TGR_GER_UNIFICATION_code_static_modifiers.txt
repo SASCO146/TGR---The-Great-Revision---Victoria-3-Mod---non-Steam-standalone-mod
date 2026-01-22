@@ -1,0 +1,30 @@
+﻿REPLACE_OR_CREATE:great_revision_german_unification_brother_war = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_offense_mult = 0.25
+	unit_defense_mult = 0.25
+}
+
+REPLACE_OR_CREATE:great_revision_german_unification_german_empire = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_offense_mult = 0.25
+	unit_defense_mult = 0.25
+	country_diplomatic_play_maneuvers_add = -120
+}
+
+REPLACE_OR_CREATE:great_revision_german_unification_denmark_invasion = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_prestige_mult = 0.10
+}
+
+REPLACE_OR_CREATE:great_revision_german_unification_stallmate = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_prestige_mult = 0.10
+}
+
+REPLACE_OR_CREATE:great_revision_german_unification_war_france = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+}
+
+REPLACE_OR_CREATE:great_revision_german_unification_southern_states = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+}

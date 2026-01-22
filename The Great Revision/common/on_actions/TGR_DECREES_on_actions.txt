@@ -1,0 +1,11 @@
+﻿on_half_yearly_pulse_country = {
+	events = {
+		greener_grass_campaign_events.1
+	}
+}
+
+on_half_yearly_pulse_country = {
+	events = {
+		greener_grass_campaign_events.2
+	}
+}

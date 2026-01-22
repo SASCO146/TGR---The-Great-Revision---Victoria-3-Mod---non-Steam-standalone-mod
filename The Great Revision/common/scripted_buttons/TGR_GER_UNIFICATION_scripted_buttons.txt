@@ -1,0 +1,167 @@
+﻿REPLACE_OR_CREATE:je_puppet_mecleburg_button = {
+	name = "je_puppet_mecleburg_button"
+	desc = "je_puppet_mecleburg_button_desc"
+
+	visible = { 
+		NOT = {
+			is_subject = yes
+		}
+	}
+
+	possible = {
+		this = c:PRU
+		has_technology_researched = nationalism
+		game_date > 1840.5.28		
+		any_country = {
+			exists = c:MEC
+			this = c:MEC
+			relations:root >= 20
+			is_subject = no
+		}
+	}
+	
+	ai_chance = {
+		value = 9999
+	}
+
+	effect = {
+		trigger_event = {
+			id = great_revision_german_unification.1
+			popup = yes
+		}
+	}
+}
+
+REPLACE_OR_CREATE:je_war_denmark_button = {
+	name = "je_war_denmark_button"
+	desc = "je_war_denmark_button_desc"
+
+	visible = { 
+		NOT = {
+			is_subject = yes
+		}
+	}
+
+	possible = {
+		this = c:PRU
+		has_technology_researched = nationalism	
+		NOT = { has_modifier = great_revision_german_unification_denmark_invasion }
+		game_date > 1848.3.27
+	}
+	
+	ai_chance = {
+		value = 9999
+	}
+
+	effect = {
+		trigger_event = {
+			id = great_revision_german_unification.2
+			popup = yes
+		}
+	}
+}
+
+REPLACE_OR_CREATE:je_badem_baviera_button = {
+	name = "je_badem_baviera_button"
+	desc = "je_badem_baviera_button_desc"
+
+	visible = { 
+		NOT = {
+			is_subject = yes
+		}
+	}
+
+	possible = {
+		this = c:NGF
+		exists = c:BAV
+		exists = c:BAD
+		has_technology_researched = nationalism
+		game_date > 1867.6.15
+		NOT = { has_modifier = great_revision_german_unification_southern_states }
+		OR = {
+			any_country = {
+				this = c:BAV
+				relations:root >= 50
+			}
+			any_country = {
+				this = c:BAD
+				relations:root >= 50
+			}
+			game_date > 1867.7.30
+		}
+	}
+	
+	ai_chance = {
+		value = 9999
+	}
+
+	effect = {
+		trigger_event = {
+			id = great_revision_german_unification.8
+			popup = yes
+		}
+		add_modifier = {
+			name = great_revision_german_unification_southern_states
+			months = 12
+		}
+		hidden_effect = {
+			every_country = {
+				if = {
+					limit = {
+						is_player = no
+					} 
+					trigger_event = { 
+						id = great_revision_german_unification.88
+						popup = yes 
+					}
+				}
+			}
+		}
+	}
+}
+
+REPLACE_OR_CREATE:je_war_france_button = {
+	name = "je_war_france_button"
+	desc = "je_war_france_button_desc"
+
+	visible = { 
+		NOT = {
+			is_subject = yes
+		}
+	}
+
+	possible = {
+		this = c:NGF
+		has_technology_researched = nationalism	
+		game_date > 1870.6.15	
+		NOT = { has_modifier = great_revision_german_unification_war_france }	
+	}
+	
+	ai_chance = {
+		value = 9999
+	}
+
+	effect = {
+		trigger_event = {
+			id = great_revision_german_unification.7
+			popup = yes
+		}
+		hidden_effect = {
+			every_country = { 
+				trigger_event = { 
+				id = great_revision_german_unification.9
+				popup = yes 
+				months = 1
+				} 
+			}
+		}
+		add_modifier = {
+			name = great_revision_german_unification_war_france
+			months = 36
+		}
+		add_modifier = {
+			name = great_revision_german_unification_german_empire
+			months = 18
+		}
+	}
+}

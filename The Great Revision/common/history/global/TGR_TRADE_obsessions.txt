@@ -1,0 +1,16 @@
+﻿GLOBAL = {
+	#FISH OBSESSION
+	cu:north_italian = { add_cultural_obsession = fish }
+	cu:south_italian = { add_cultural_obsession = fish }
+	cu:spanish = { add_cultural_obsession = fish }
+	cu:portuguese = { add_cultural_obsession = fish }
+	cu:brazilian = { add_cultural_obsession = fish }
+	cu:afro_brazilian = { add_cultural_obsession = fish }
+	cu:nordestino = { add_cultural_obsession = fish }
+	
+	#MEAT OBSESSION
+	cu:north_german = { add_cultural_obsession = meat }
+	cu:south_german = { add_cultural_obsession = meat }
+	cu:yankee = { add_cultural_obsession = meat }
+	cu:dixie = { add_cultural_obsession = meat }
+}

@@ -1,0 +1,65 @@
+﻿﻿REPLACE_OR_CREATE:modernize_russia_je = {
+
+	icon = "gfx/interface/icons/law_icons/flag.dds"
+	group = je_group_historical_content
+
+	weight = 99999
+	should_be_pinned_by_default = yes
+	
+	is_shown_when_inactive = {
+		exists = c:RUS
+		this = c:RUS
+		NOT = { has_law = law_type:law_interventionism }
+	}
+	
+	scripted_button = modernize_russia_button
+	
+	possible = {
+		exists = c:RUS
+		this = c:RUS
+		game_date > 1856.2.15
+		NOT = { has_law = law_type:law_interventionism }
+	}
+	
+	visible = { 
+		this = c:RUS
+	}
+
+	complete = {
+		has_law = law_type:law_interventionism
+	}
+
+}
+
+REPLACE_OR_CREATE:modernize_ottoman_empire_je = {
+
+	icon = "gfx/interface/icons/law_icons/flag.dds"
+	group = je_group_historical_content
+
+	weight = 99999
+	should_be_pinned_by_default = yes
+	
+	is_shown_when_inactive = {
+		exists = c:TUR
+		this = c:TUR
+		NOT = { has_law = law_type:law_interventionism }
+	}
+	
+	scripted_button = modernize_ottoman_empire_button
+	
+	possible = {
+		exists = c:TUR
+		this = c:TUR
+		game_date > 1856.2.15
+		NOT = { has_law = law_type:law_interventionism }
+	}
+	
+	visible = { 
+		this = c:TUR
+	}
+
+	complete = {
+		has_law = law_type:law_interventionism
+	}
+
+}

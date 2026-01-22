@@ -1,0 +1,277 @@
+﻿#Scope: Country
+set_max_and_min_tax_levels = {
+    
+}
+
+#Scope: Country
+tgr_set_taxation_effect = {
+    set_variable = {
+        name = tgr_land_tax
+        value = tgr_calculate_land_tax_from_current_law
+    }
+    set_variable = {
+        name = tgr_per_capita_tax
+        value = tgr_calculate_per_capita_tax_from_current_law
+    }
+    set_variable = {
+        name = tgr_consumption_tax
+        value = tgr_calculate_consumption_tax_from_current_law
+    }
+    set_variable = {
+        name = tgr_income_tax
+        value = tgr_calculate_income_tax_from_current_law
+    }
+    set_variable = {
+        name = tgr_dividends_tax
+        value = tgr_calculate_dividends_tax_from_current_law
+    }
+    
+    set_local_variable = {
+        name = tgr_land_tax_temp
+        value = var:tgr_land_tax
+    }
+
+    if = {
+        limit = {
+			is_player = no
+            NOT = { has_modifier = tgr_land_tax }
+        }
+        add_modifier = {
+			name = tgr_land_tax
+			days = 60
+			multiplier = local_var:tgr_land_tax_temp
+		}
+    }
+	if = {
+        limit = {
+			is_player = yes
+            has_modifier = tgr_land_tax
+        }
+        remove_modifier = tgr_land_tax
+		add_modifier = {
+			name = tgr_land_tax
+			multiplier = local_var:tgr_land_tax_temp
+		}
+    }
+	
+    
+    set_local_variable = {
+        name = tgr_per_capita_tax_temp
+        value = var:tgr_per_capita_tax
+    }
+	
+	if = {
+        limit = {
+			is_player = no
+            NOT = { has_modifier = tgr_per_capita_tax }
+        }
+        add_modifier = {
+			name = tgr_per_capita_tax
+			days = 60
+			multiplier = local_var:tgr_per_capita_tax_temp
+		}
+    }
+	if = {
+        limit = {
+			is_player = yes
+            has_modifier = tgr_per_capita_tax
+        }
+        remove_modifier = tgr_per_capita_tax
+		add_modifier = {
+			name = tgr_per_capita_tax
+			multiplier = local_var:tgr_per_capita_tax_temp
+		}
+    }
+    
+    
+    set_local_variable = {
+        name = tgr_consumption_tax_temp
+        value = var:tgr_consumption_tax
+    }
+	
+	if = {
+        limit = {
+			is_player = no
+            NOT = { has_modifier = tgr_consumption_tax }
+        }
+        add_modifier = {
+			name = tgr_consumption_tax
+			days = 60
+			multiplier = local_var:tgr_consumption_tax_temp
+		}
+    }
+	if = {
+        limit = {
+			is_player = yes
+            has_modifier = tgr_consumption_tax
+        }
+        remove_modifier = tgr_consumption_tax
+		add_modifier = {
+			name = tgr_consumption_tax
+			multiplier = local_var:tgr_consumption_tax_temp
+		}
+    }
+    
+    
+    set_local_variable = {
+        name = tgr_income_tax_temp
+        value = var:tgr_income_tax
+    }
+	
+	if = {
+        limit = {
+			is_player = no
+            NOT = { has_modifier = tgr_income_tax }
+        }
+        add_modifier = {
+			name = tgr_income_tax
+			days = 60
+			multiplier = local_var:tgr_income_tax_temp
+		}
+    }
+	if = {
+        limit = {
+			is_player = yes
+            has_modifier = tgr_income_tax
+        }
+        remove_modifier = tgr_income_tax
+		add_modifier = {
+			name = tgr_income_tax
+			multiplier = local_var:tgr_income_tax_temp
+		}
+    }
+    
+    
+    set_local_variable = {
+        name = tgr_dividends_tax_temp
+        value = var:tgr_dividends_tax
+    }
+	
+	if = {
+        limit = {
+			is_player = no
+            NOT = { has_modifier = tgr_dividends_tax }
+        }
+        add_modifier = {
+			name = tgr_dividends_tax
+			days = 60
+			multiplier = local_var:tgr_dividends_tax_temp
+		}
+    }
+	if = {
+        limit = {
+			is_player = yes
+            has_modifier = tgr_dividends_tax
+        }
+        remove_modifier = tgr_dividends_tax
+		add_modifier = {
+			name = tgr_dividends_tax
+			multiplier = local_var:tgr_dividends_tax_temp
+		}
+    }
+    
+}
+
+#Scope: Country
+tgr_set_max_taxation_effect = {
+    change_variable = {
+        name = tgr_land_tax
+        min = calculate_max_land_tax_level
+    }
+    change_variable = {
+        name = tgr_per_capita_tax
+        min = calculate_max_per_capita_tax_level
+    }
+    change_variable = {
+        name = tgr_consumption_tax
+        min = calculate_max_consumption_tax_level
+    }
+    change_variable = {
+        name = tgr_income_tax
+        min = calculate_max_income_tax_level
+    }
+    change_variable = {
+        name = tgr_dividends_tax
+        min = calculate_max_dividends_tax_level
+    }
+    
+    set_local_variable = {
+        name = tgr_land_tax_temp
+        value = var:tgr_land_tax
+    }
+
+    if = {
+        limit = {
+            has_modifier = tgr_land_tax
+        }
+        remove_modifier = tgr_land_tax
+    }
+    add_modifier = {
+        name = tgr_land_tax
+        multiplier = local_var:tgr_land_tax_temp
+    }
+    
+    set_local_variable = {
+        name = tgr_per_capita_tax_temp
+        value = var:tgr_per_capita_tax
+    }
+
+    if = {
+        limit = {
+            has_modifier = tgr_per_capita_tax
+        }
+        remove_modifier = tgr_per_capita_tax
+    }
+    add_modifier = {
+        name = tgr_per_capita_tax
+        multiplier = local_var:tgr_per_capita_tax_temp
+    }
+    
+    set_local_variable = {
+        name = tgr_consumption_tax_temp
+        value = var:tgr_consumption_tax
+    }
+
+    if = {
+        limit = {
+            has_modifier = tgr_consumption_tax
+        }
+        remove_modifier = tgr_consumption_tax
+    }
+    add_modifier = {
+        name = tgr_consumption_tax
+        multiplier = local_var:tgr_consumption_tax_temp
+    }
+    
+    set_local_variable = {
+        name = tgr_income_tax_temp
+        value = var:tgr_income_tax
+    }
+
+    if = {
+        limit = {
+            has_modifier = tgr_income_tax
+        }
+        remove_modifier = tgr_income_tax
+    }
+    add_modifier = {
+        name = tgr_income_tax
+        multiplier = local_var:tgr_income_tax_temp
+    }
+    
+    set_local_variable = {
+        name = tgr_dividends_tax_temp
+        value = var:tgr_dividends_tax
+    }
+
+    if = {
+        limit = {
+            has_modifier = tgr_dividends_tax
+        }
+        remove_modifier = tgr_dividends_tax
+    }
+    add_modifier = {
+        name = tgr_dividends_tax
+        multiplier = local_var:tgr_dividends_tax_temp
+    }
+}

@@ -1,0 +1,179 @@
+﻿namespace = greener_grass_campaign_events
+
+#Incentinve pops of primary culture to migrate to an unincorporated state
+greener_grass_campaign_events.1 = {
+    type = country_event
+	placement = ROOT
+	#hidden = yes
+	
+	title = greener_grass_campaign_events.1.t
+	desc = greener_grass_campaign_events.1.d
+	flavor = greener_grass_campaign_events.1.f
+	
+	event_image = {
+		video = "votp_realist_household"
+	}
+	
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	
+	duration = 1
+    
+    trigger = {
+		is_player = yes
+        any_scope_state = {
+            NOT = {is_homeland_of_country_cultures = ROOT}
+			AND = {
+				is_incorporated = no
+				OR = {
+					has_decree = decree_greener_grass_campaign_great_revision
+				}
+			}
+            #NOT = {
+            #    any_scope_culture = {
+            #        is_primary_culture_of = ROOT # No primary culture exists here
+            #    }
+            #}
+        }
+    }  
+    immediate = {
+        random_scope_state = {
+            limit = {
+				owner = ROOT
+				NOT = {is_homeland_of_country_cultures = ROOT}
+				AND = {
+					is_incorporated = no
+					is_isolated_from_market = no
+					OR = {
+						has_decree = decree_greener_grass_campaign_great_revision
+					}
+				}
+                owner = ROOT
+            }
+            save_scope_as = move_to_state
+        }
+    }
+	
+	option = {
+		custom_tooltip = greener_grass_campaign_events_1_tt
+		custom_tooltip = greener_grass_campaign_events_2_tt
+		name = greener_grass_campaign_events.1.a		
+		random_scope_state = {
+			limit = {
+				is_incorporated = yes
+				owner = ROOT
+				state_population > 200000
+				any_scope_culture = { is_primary_culture_of = ROOT }
+			}
+
+			ordered_scope_pop = {
+				order_by = total_size
+				move_partial_pop = {
+					state = scope:move_to_state
+					population_ratio = { value = 0.05 }
+				}
+			}
+		}
+	}
+}
+
+greener_grass_campaign_events.2 = {
+    type = country_event
+	placement = ROOT
+	#hidden = yes
+	
+	title = greener_grass_campaign_events.2.t
+	desc = greener_grass_campaign_events.2.d
+	flavor = greener_grass_campaign_events.2.f
+	
+	event_image = {
+		video = "africa_soldiers_breaking_protest"
+	}
+	
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	
+	duration = 1
+    
+    trigger = {
+		is_player = yes
+        any_scope_state = {
+			AND = {
+				is_incorporated = no
+				has_decree = decree_population_replacement_great_revision
+			}
+        }
+    }  
+	
+    immediate = {
+        random_scope_state = {
+            limit = {
+				owner = ROOT
+				AND = {
+					is_incorporated = no
+					has_decree = decree_population_replacement_great_revision
+				}
+            }
+            save_scope_as = state_pop_replacement
+			random_scope_culture = {
+				limit = {
+					NOT = { is_primary_culture_of = root }
+				}
+				save_scope_as = state_pop_to_kill_1
+			}
+			random_scope_culture = {
+				limit = {
+					NOT = { is_primary_culture_of = root }
+				}
+				save_scope_as = state_pop_to_kill_2
+			}
+			random_scope_culture = {
+				limit = {
+					NOT = { is_primary_culture_of = root }
+				}
+				save_scope_as = state_pop_to_kill_3
+			}
+			random_scope_culture = {
+				limit = {
+					NOT = { is_primary_culture_of = root }
+				}
+				save_scope_as = state_pop_to_kill_4
+			}
+			random_scope_culture = {
+				limit = {
+					NOT = { is_primary_culture_of = root }
+				}
+				save_scope_as = state_pop_to_kill_5
+			}
+        }
+    }
+	
+	option = {
+		custom_tooltip = greener_grass_campaign_events_3_tt
+		name = greener_grass_campaign_events.2.a
+		scope:state_pop_replacement = {
+			kill_population_percent_in_state = {
+				culture = scope:state_pop_to_kill_1
+				percent = 0.15
+			}
+			kill_population_percent_in_state = {
+				culture = scope:state_pop_to_kill_2
+				percent = 0.15
+			}
+			kill_population_percent_in_state = {
+				culture = scope:state_pop_to_kill_3
+				percent = 0.15
+			}
+			kill_population_percent_in_state = {
+				culture = scope:state_pop_to_kill_4
+				percent = 0.15
+			}
+			kill_population_percent_in_state = {
+				culture = scope:state_pop_to_kill_5
+				percent = 0.15
+			}
+		}
+	}
+}

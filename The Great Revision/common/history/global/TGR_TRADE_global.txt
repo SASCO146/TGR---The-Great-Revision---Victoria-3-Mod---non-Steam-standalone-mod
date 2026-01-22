@@ -1,0 +1,100 @@
+﻿# This is executed last among all history  
+GLOBAL = {
+
+	every_country = {
+		trigger_event = {
+			id = ai_production_event.1
+		}
+	}
+	
+	every_country = {
+		if = {
+			limit = {
+				OR = {
+					c:GBR = this	#SPECIALISATION IMPLEMENTED
+					c:FRA = this 	#SPECIALISATION IMPLEMENTED
+					c:SPA = this	#SPECIALISATION IMPLEMENTED
+					c:PRU = this	#SPECIALISATION IMPLEMENTED
+					c:AUS = this	#SPECIALISATION IMPLEMENTED
+					c:TUR = this	#SPECIALISATION IMPLEMENTED
+					c:RUS = this	#SPECIALISATION IMPLEMENTED
+					c:USA = this	#SPECIALISATION IMPLEMENTED
+					c:SAR = this	#SPECIALISATION IMPLEMENTED
+					c:SIC = this	#SPECIALISATION IMPLEMENTED
+					c:SWE = this	#SPECIALISATION IMPLEMENTED
+					c:BRZ = this	#SPECIALISATION IMPLEMENTED
+					c:NET = this	#SPECIALISATION IMPLEMENTED
+				}
+			}
+			
+			add_technology_researched = corporate_charters
+			add_technology_researched = stock_exchange
+			add_technology_researched = atmospheric_engine
+			add_technology_researched = railways
+			add_technology_researched = mechanical_tools
+			add_technology_researched = lathe
+			
+		}
+	}
+	
+	every_country = {
+		if = {
+			limit = {
+				OR = {
+					c:CHI = this	#SPECIALISATION IMPLEMENTED
+					c:JAP = this	#SPECIALISATION IMPLEMENTED
+					c:PER = this	#SPECIALISATION IMPLEMENTED
+					c:ARG = this	#SPECIALISATION IMPLEMENTED
+					c:MEX = this	#SPECIALISATION IMPLEMENTED
+				}
+			}
+			
+			add_technology_researched = corporate_charters
+			add_technology_researched = stock_exchange
+			
+		}
+	}
+	
+	every_country = {
+		if = {
+			limit = {
+				OR = {
+					c:GBR = this
+				}
+			}
+			
+			add_modifier = {
+				name = great_revision_uk_start_company
+			}
+			
+		}
+	}
+	
+	every_country = {
+		if = {
+			limit = {
+				OR = {
+					c:SIA = this
+				}
+			}
+			
+			activate_law = law_type:law_mercantilism
+			
+		}
+	}
+	
+	every_country = {
+		if = {
+			limit = {
+				OR = {
+					c:SPA = this
+					c:AUS = this
+				}
+			}
+			
+			activate_law = law_type:law_per_capita_based_taxation
+			
+		}
+	}
+	
+}

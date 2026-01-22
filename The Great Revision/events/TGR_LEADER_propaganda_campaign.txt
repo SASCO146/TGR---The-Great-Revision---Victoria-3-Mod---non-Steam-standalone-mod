@@ -1,0 +1,1120 @@
+﻿namespace = politician_progaganda_campaign
+
+#EVENT TO INCREASE CHARACTER POPULARITY
+politician_progaganda_campaign.1 = {
+	type = country_event
+	placement = root
+
+	title = politician_progaganda_campaign.1.t
+	desc = politician_progaganda_campaign.1.d
+	flavor = politician_progaganda_campaign.1.f
+
+	event_image = {
+		video = "southamerica_election"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 1
+
+	trigger = {
+	}
+
+	immediate = {
+
+	}		
+	
+	option = {
+		name = politician_progaganda_campaign.1.a
+		scope:great_revision_propaganda_leader = {
+			add_modifier = {
+				name = great_revision_politician_progaganda_campaign_pro_success_1
+				months = 60
+			}
+			interest_group = {
+				add_modifier = {
+					name = great_revision_politician_progaganda_campaign_pro_success_interest_group_1
+					months = 60
+				}
+			}
+		}
+		owner = {
+			add_modifier = {
+				name = great_revision_politician_progaganda_campaign_pro_alert
+				months = 12
+			}
+		}		
+	}
+	
+	option = {
+		name = politician_progaganda_campaign.1.b
+		default_option = yes
+		scope:great_revision_propaganda_leader = {
+			add_modifier = {
+				name = great_revision_politician_progaganda_campaign_pro_success_2
+				months = 60
+			}
+			interest_group = {
+				add_modifier = {
+					name = great_revision_politician_progaganda_campaign_pro_success_interest_group_2
+					months = 60
+				}
+			}
+		}
+		owner = {
+			add_modifier = {
+				name = great_revision_politician_progaganda_campaign_pro_alert
+				months = 12
+			}
+		}
+	}
+	
+	option = {
+		name = politician_progaganda_campaign.1.c
+		scope:great_revision_propaganda_leader = {
+			add_modifier = {
+				name = great_revision_politician_progaganda_campaign_pro_success_3
+				months = 60
+			}
+			interest_group = {
+				add_modifier = {
+					name = great_revision_politician_progaganda_campaign_pro_success_interest_group_3
+					months = 60
+				}
+			}
+		}
+		owner = {
+			add_modifier = {
+				name = great_revision_politician_progaganda_campaign_pro_success_legittimacy
+				months = 60
+			}
+		}
+		owner = {
+			add_modifier = {
+				name = great_revision_politician_progaganda_campaign_pro_alert
+				months = 12
+			}
+		}
+	}
+}
+
+#EVENT TO DECREASE CHARACTER POPULARITY
+politician_progaganda_campaign.2 = {
+	type = country_event
+	placement = root
+
+	title = politician_progaganda_campaign.2.t
+	desc = politician_progaganda_campaign.2.d
+	flavor = politician_progaganda_campaign.2.f
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 1
+
+	trigger = {
+	}
+
+	immediate = {
+
+	}		
+	
+	option = {
+		name = politician_progaganda_campaign.2.a
+		default_option = yes
+		scope:great_revision_propaganda_leader = {
+			add_modifier = {
+				name = great_revision_politician_progaganda_campaign_against_success_1
+				months = 60
+			}
+			interest_group = {
+				add_modifier = {
+					name = great_revision_politician_progaganda_campaign_against_success_interest_group_1
+					months = 60
+				}
+			}
+			owner = {
+				add_modifier = {
+					name = great_revision_politician_progaganda_campaign_against_alert
+					months = 12
+				}
+			}
+		}	
+	}
+	
+	option = {
+		name = politician_progaganda_campaign.2.b
+		scope:great_revision_propaganda_leader = {
+			add_modifier = {
+				name = great_revision_politician_progaganda_campaign_against_success_2
+				months = 60
+			}
+			interest_group = {
+				add_modifier = {
+					name = great_revision_politician_progaganda_campaign_against_success_interest_group_2
+					months = 60
+				}
+			}
+			owner = {
+				add_modifier = {
+					name = great_revision_politician_progaganda_campaign_against_alert
+					months = 12
+				}
+			}
+		}
+	}
+}
+
+
+#EVENT TO INCREASE ACTIVISM FOR POLITICAL MOVEMENT
+politician_progaganda_campaign.3 = {
+	type = country_event
+	placement = root
+
+	title = politician_progaganda_campaign.3.t
+	desc = politician_progaganda_campaign.3.d
+	flavor = politician_progaganda_campaign.3.f
+
+	event_image = {
+		video = "votp_agitator_speaking"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 1
+
+	trigger = {
+	}
+
+	immediate = {
+
+	}		
+	
+	option = {
+		name = politician_progaganda_campaign.3.a
+		default_option = yes
+		scope:great_revision_propaganda_leader = {
+			add_modifier = {
+				name = great_revision_politician_progaganda_campaign_agitator_activism
+				months = 60
+			}
+			political_movement ?= {
+				add_modifier = {
+				name = great_revision_politician_progaganda_campaign_political_movement_activism_1
+				months = 60
+				}
+			}
+		}	
+	}
+	
+	option = {
+		name = politician_progaganda_campaign.3.b
+		scope:great_revision_propaganda_leader = {
+			add_modifier = {
+				name = great_revision_politician_progaganda_campaign_agitator_activism
+				months = 60
+			}
+			political_movement ?= {
+				add_modifier = {
+				name = great_revision_politician_progaganda_campaign_political_movement_activism_2
+				months = 60
+				}
+			}
+		}
+	}
+}
+
+#EVENT TO CHOOSE THE NEXT IG LEADER
+politician_progaganda_campaign.5 = {
+	type = country_event
+	placement = root
+
+	title = politician_progaganda_campaign.5.t
+	desc = politician_progaganda_campaign.5.d
+	flavor = politician_progaganda_campaign.5.f
+
+	event_image = {
+		video = "unspecific_ruler_speaking_to_people"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 1
+
+	trigger = {
+	}
+
+	immediate = {
+
+	}		
+	
+	option = {
+		name = politician_progaganda_campaign.5.a
+		custom_tooltip = resign_from_office_politician_2_tt
+		hidden_effect = {
+			kill_character = yes
+		}
+		owner = {
+			if = {
+				limit = { 
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_armed_forces } 
+				} 	
+				create_character = {
+					ig_leader = yes
+					interest_group = ig_armed_forces
+					on_created = {
+						set_ideology = ideology:ideology_moderate
+					}
+				}
+				custom_tooltip = ideology_moderate_tt
+			}
+		}
+		owner = {
+			if = {
+				limit = { 
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_devout } 
+				} 	
+				create_character = {
+					ig_leader = yes
+					interest_group = ig_devout
+					on_created = {
+						set_ideology = ideology:ideology_reformer
+					}
+				}
+				custom_tooltip = ideology_reformer_tt
+			}
+		}
+		owner = {
+			if = {
+				limit = { 
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_landowners } 
+				} 	
+				create_character = {
+					ig_leader = yes
+					interest_group = ig_landowners
+					on_created = {
+						set_ideology = ideology:ideology_moderate
+					}
+				}
+				custom_tooltip = ideology_moderate_tt
+			}
+		}
+		owner = {
+			if = {
+				limit = { 
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_industrialists }
+					has_technology_researched = egalitarianism					
+				} 	
+				create_character = {
+					ig_leader = yes
+					interest_group = ig_industrialists
+					on_created = {
+						set_ideology = ideology:ideology_liberal_leader
+					}
+				}
+				custom_tooltip = ideology_liberal_leader_tt
+			}
+			if = {				
+				limit = {  
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_industrialists } 
+					NOT = {has_technology_researched = egalitarianism }
+				}
+				custom_tooltip = ideology_liberal_leader_technology_tt
+			}
+		}
+		owner = {
+			if = {
+				limit = { 
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_intelligentsia } 
+					has_technology_researched = labor_movement
+				} 	
+				create_character = {
+					ig_leader = yes
+					interest_group = ig_intelligentsia
+					on_created = {
+						set_ideology = ideology:ideology_social_democrat
+					}
+				}
+				custom_tooltip = ideology_social_democrat_tt
+			}
+			if = {				
+				limit = {  
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_intelligentsia } 
+					NOT = {has_technology_researched = labor_movement }
+				}
+				custom_tooltip = labor_movement_social_democrat_technology_tt
+			}
+		}
+		owner = {
+			if = {
+				limit = { 
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_petty_bourgeoisie } 
+					has_technology_researched = egalitarianism
+				} 	
+				create_character = {
+					ig_leader = yes
+					interest_group = ig_petty_bourgeoisie
+					on_created = {
+						set_ideology = ideology:ideology_liberal_leader
+					}
+				}
+				custom_tooltip = ideology_liberal_leader_tt
+			}
+			if = {				
+				limit = {  
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_petty_bourgeoisie } 
+					NOT = {has_technology_researched = egalitarianism }
+				}
+				custom_tooltip = ideology_liberal_leader_technology_tt
+			}
+		}
+		owner = {
+			if = {
+				limit = { 
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_rural_folk } 
+				} 	
+				create_character = {
+					ig_leader = yes
+					interest_group = ig_rural_folk
+					on_created = {
+						set_ideology = ideology:ideology_pacifist
+					}
+				}
+				custom_tooltip = ideology_pacifist_tt
+			}
+		}
+		owner = {
+			if = {
+				limit = { 
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_trade_unions } 
+					has_technology_researched = socialism
+				} 	
+				create_character = {
+					ig_leader = yes
+					interest_group = ig_trade_unions
+					on_created = {
+						set_ideology = ideology:ideology_communist
+					}
+				}
+				custom_tooltip = ideology_communist_tt
+			}
+			if = {				
+				limit = {  
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_trade_unions } 
+					NOT = {has_technology_researched = socialism }
+				}
+				custom_tooltip = socialism_communist_technology_tt
+			}
+		}
+		
+	}
+	
+	option = {
+		name = politician_progaganda_campaign.5.b
+		custom_tooltip = resign_from_office_politician_2_tt
+		hidden_effect = {
+			if = {
+				limit = {
+					has_role = general
+				}
+				remove_character_role = general
+			}
+			if = {
+				limit = {
+					has_role = admiral
+				}
+				remove_character_role = admiral
+			}
+			if = {
+				limit = {
+					has_role = politician
+				}
+				remove_character_role = politician
+			}
+			kill_character = yes
+		}
+		owner = {
+			if = {
+				limit = { 
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_armed_forces } 
+				} 	
+				create_character = {
+					ig_leader = yes
+					interest_group = ig_armed_forces
+					on_created = {
+						set_ideology = ideology:ideology_royalist
+					}
+				}
+				custom_tooltip = ideology_royalist_tt
+			}
+		}
+		owner = {
+			if = {
+				limit = { 
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_devout } 
+				} 	
+				create_character = {
+					ig_leader = yes
+					interest_group = ig_devout
+					on_created = {
+						set_ideology = ideology:ideology_moderate
+					}
+				}
+				custom_tooltip = ideology_moderate_tt
+			}
+		}
+		owner = {
+			if = {
+				limit = { 
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_landowners } 
+				} 	
+				create_character = {
+					ig_leader = yes
+					interest_group = ig_landowners
+					on_created = {
+						set_ideology = ideology:ideology_traditionalist
+					}
+				}
+				custom_tooltip = ideology_traditionalist_tt
+			}
+		}
+		owner = {
+			if = {
+				limit = { 
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_industrialists } 
+					has_technology_researched = stock_exchange
+				} 	
+				create_character = {
+					ig_leader = yes
+					interest_group = ig_industrialists
+					on_created = {
+						set_ideology = ideology:ideology_market_liberal
+					}
+				}
+				custom_tooltip = ideology_market_liberal_tt
+			}
+			if = {				
+				limit = {  
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_industrialists } 
+					NOT = {has_technology_researched = stock_exchange }
+				}
+				custom_tooltip = ideology_market_liberal_technology_tt
+			}
+		}
+		owner = {
+			if = {
+				limit = { 
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_intelligentsia } 
+					has_technology_researched = egalitarianism
+				} 	
+				create_character = {
+					ig_leader = yes
+					interest_group = ig_intelligentsia
+					on_created = {
+						set_ideology = ideology:ideology_radical
+					}
+				}
+				custom_tooltip = ideology_radical_tt
+			}
+			if = {				
+				limit = {  
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_intelligentsia } 
+					NOT = {has_technology_researched = egalitarianism }
+				}
+				custom_tooltip = ideology_radical_technology_tt
+			}
+		}
+		owner = {
+			if = {
+				limit = { 
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_petty_bourgeoisie } 
+				} 	
+				create_character = {
+					ig_leader = yes
+					interest_group = ig_petty_bourgeoisie
+					on_created = {
+						set_ideology = ideology:ideology_moderate
+					}
+				}
+				custom_tooltip = ideology_moderate_tt
+			}
+		}
+		owner = {
+			if = {
+				limit = { 
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_rural_folk } 
+				} 	
+				create_character = {
+					ig_leader = yes
+					interest_group = ig_rural_folk
+					on_created = {
+						set_ideology = ideology:ideology_land_reformer
+					}
+				}
+				custom_tooltip = ideology_land_reformer_tt
+			}
+		}
+		owner = {
+			if = {
+				limit = { 
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_trade_unions }
+					has_technology_researched = labor_movement					
+				} 	
+				create_character = {
+					ig_leader = yes
+					interest_group = ig_trade_unions
+					on_created = {
+						set_ideology = ideology:ideology_social_democrat
+					}
+				}
+				custom_tooltip = ideology_social_democrat_tt
+			}
+			if = {				
+				limit = {  
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_trade_unions } 
+					NOT = {has_technology_researched = labor_movement }
+				}
+				custom_tooltip = labor_movement_social_democrat_technology_tt
+			}
+		}
+
+	}
+	
+	option = {
+		name = politician_progaganda_campaign.5.c
+		custom_tooltip = resign_from_office_politician_2_tt
+		default_option = yes
+		hidden_effect = {
+			if = {
+				limit = {
+					has_role = general
+				}
+				remove_character_role = general
+			}
+			if = {
+				limit = {
+					has_role = admiral
+				}
+				remove_character_role = admiral
+			}
+			if = {
+				limit = {
+					has_role = politician
+				}
+				remove_character_role = politician
+			}
+			kill_character = yes
+		}
+		owner = {
+			if = {
+				limit = { 
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_armed_forces } 
+				} 	
+				create_character = {
+					ig_leader = yes
+					interest_group = ig_armed_forces
+					on_created = {
+						set_ideology = ideology:ideology_authoritarian
+					}
+				}
+				custom_tooltip = ideology_authoritarian_tt
+			}
+		}
+		owner = {
+			if = {
+				limit = { 
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_devout } 
+				} 	
+				create_character = {
+					ig_leader = yes
+					interest_group = ig_devout
+					on_created = {
+						set_ideology = ideology:ideology_traditionalist
+					}
+				}
+				custom_tooltip = ideology_traditionalist_tt
+			}
+		}
+		owner = {
+			if = {
+				limit = { 
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_landowners } 
+					has_technology_researched = stock_exchange
+				} 	
+				create_character = {
+					ig_leader = yes
+					interest_group = ig_landowners
+					on_created = {
+						set_ideology = ideology:ideology_market_liberal
+					}
+				}
+				custom_tooltip = ideology_market_liberal_tt
+			}
+			if = {				
+				limit = {  
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_landowners } 
+					NOT = {has_technology_researched = stock_exchange }
+				}
+				custom_tooltip = ideology_market_liberal_technology_tt
+			}
+		}
+		owner = {
+			if = {
+				limit = { 
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_industrialists } 
+				} 	
+				create_character = {
+					ig_leader = yes
+					interest_group = ig_industrialists
+					on_created = {
+						set_ideology = ideology:ideology_moderate
+					}
+				}
+				custom_tooltip = ideology_moderate_tt
+			}
+		}
+		owner = {
+			if = {
+				limit = { 
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_intelligentsia } 
+					has_technology_researched = egalitarianism
+				} 	
+				create_character = {
+					ig_leader = yes
+					interest_group = ig_intelligentsia
+					on_created = {
+						set_ideology = ideology:ideology_liberal_leader
+					}
+				}
+				custom_tooltip = ideology_liberal_leader_tt
+			}
+			if = {				
+				limit = {  
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_intelligentsia } 
+					NOT = {has_technology_researched = egalitarianism }
+				}
+				custom_tooltip = ideology_liberal_leader_technology_tt
+			}
+		}
+		owner = {
+			if = {
+				limit = { 
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_petty_bourgeoisie } 
+					has_technology_researched = corporatism
+				} 	
+				create_character = {
+					ig_leader = yes
+					interest_group = ig_petty_bourgeoisie
+					on_created = {
+						set_ideology = ideology:ideology_corporatist_leader
+					}
+				}
+				custom_tooltip = ideology_corporatist_leader_tt
+			}
+			if = {				
+				limit = {  
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_petty_bourgeoisie } 
+					NOT = {has_technology_researched = corporatism }
+				}
+				custom_tooltip = corporatist_technology_tt
+			}
+		}
+		owner = {
+			if = {
+				limit = { 
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_rural_folk } 
+				} 	
+				create_character = {
+					ig_leader = yes
+					interest_group = ig_rural_folk
+					on_created = {
+						set_ideology = ideology:ideology_moderate
+					}
+				}
+				custom_tooltip = ideology_moderate_tt
+			}
+		}
+		owner = {
+			if = {
+				limit = { 
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_trade_unions } 
+					has_technology_researched = egalitarianism
+				} 	
+				create_character = {
+					ig_leader = yes
+					interest_group = ig_trade_unions
+					on_created = {
+						set_ideology = ideology:ideology_radical
+					}
+				}
+				custom_tooltip = ideology_radical_tt
+			}
+			if = {				
+				limit = {  
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_trade_unions } 
+					NOT = {has_technology_researched = egalitarianism }
+				}
+				custom_tooltip = ideology_radical_technology_tt
+			}
+		}
+	}
+	
+	option = {
+		name = politician_progaganda_campaign.5.g
+		custom_tooltip = resign_from_office_politician_2_tt
+		hidden_effect = {
+			if = {
+				limit = {
+					has_role = general
+				}
+				remove_character_role = general
+			}
+			if = {
+				limit = {
+					has_role = admiral
+				}
+				remove_character_role = admiral
+			}
+			if = {
+				limit = {
+					has_role = politician
+				}
+				remove_character_role = politician
+			}
+			kill_character = yes
+		}
+		owner = {
+			if = {				
+				limit = { 
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_armed_forces } 
+					has_technology_researched = nationalism
+				} 	
+				create_character = {
+					ig_leader = yes
+					interest_group = ig_armed_forces
+					on_created = {
+						set_ideology = ideology:ideology_ethno_nationalist
+					}
+				}
+				custom_tooltip = ideology_ethno_nationalist_tt
+			}
+			if = {				
+				limit = {  
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_armed_forces } 
+					NOT = {has_technology_researched = nationalism }
+				}
+				custom_tooltip = ethno_nationalist_technology_tt
+			}
+		}
+		owner = {
+			if = {
+				limit = { 
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_devout } 
+				} 	
+				create_character = {
+					ig_leader = yes
+					interest_group = ig_devout
+					on_created = {
+						set_ideology = ideology:ideology_theocrat
+					}
+				}
+				custom_tooltip = ideology_theocrat_tt
+			}
+		}
+		owner = {
+			if = {
+				limit = { 
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_landowners } 
+				} 	
+				create_character = {
+					ig_leader = yes
+					interest_group = ig_landowners
+					on_created = {
+						set_ideology = ideology:ideology_jingoist_leader
+					}
+				}
+				custom_tooltip = ideology_jingoist_leader_tt
+			}
+		}
+		owner = {
+			if = {
+				limit = { 
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_industrialists } 
+					has_technology_researched = stock_exchange
+				} 	
+				create_character = {
+					ig_leader = yes
+					interest_group = ig_industrialists
+					on_created = {
+						set_ideology = ideology:ideology_protectionist
+					}
+				}
+				custom_tooltip = ideology_protectionist_tt
+			}
+			if = {				
+				limit = {  
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_industrialists } 
+					NOT = {has_technology_researched = stock_exchange }
+				}
+				custom_tooltip = ideology_protectionist_technology_tt
+			}
+		}
+		owner = {
+			if = {
+				limit = { 
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_intelligentsia }
+					has_technology_researched = corporatism					
+				} 	
+				create_character = {
+					ig_leader = yes
+					interest_group = ig_intelligentsia
+					on_created = {
+						set_ideology = ideology:ideology_corporatist_leader
+					}
+				}
+				custom_tooltip = ideology_corporatist_leader_tt
+			}
+			if = {				
+				limit = {  
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_intelligentsia } 
+					NOT = {has_technology_researched = corporatism }
+				}
+				custom_tooltip = corporatist_technology_tt
+			}
+		}
+		owner = {
+			if = {
+				limit = { 
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_petty_bourgeoisie } 
+					has_technology_researched = stock_exchange
+				} 	
+				create_character = {
+					ig_leader = yes
+					interest_group = ig_petty_bourgeoisie
+					on_created = {
+						set_ideology = ideology:ideology_protectionist
+					}
+				}
+				custom_tooltip = ideology_protectionist_tt
+			}
+			if = {				
+				limit = {  
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_petty_bourgeoisie } 
+					NOT = {has_technology_researched = stock_exchange }
+				}
+				custom_tooltip = ideology_protectionist_technology_tt
+			}
+		}
+		owner = {
+			if = {
+				limit = { 
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_rural_folk } 
+				} 	
+				create_character = {
+					ig_leader = yes
+					interest_group = ig_rural_folk
+					on_created = {
+						set_ideology = ideology:ideology_sovereignist_leader
+					}
+				}
+				custom_tooltip = ideology_sovereignist_leader_tt
+			}
+		}
+		owner = {
+			if = {
+				limit = { 
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_trade_unions } 
+				} 	
+				create_character = {
+					ig_leader = yes
+					interest_group = ig_trade_unions
+					on_created = {
+						set_ideology = ideology:ideology_moderate
+					}
+				}
+				custom_tooltip = ideology_moderate_tt
+			}
+		}
+	}
+	
+	option = {
+		name = politician_progaganda_campaign.5.e
+		custom_tooltip = resign_from_office_politician_2_tt
+		hidden_effect = {
+			if = {
+				limit = {
+					has_role = general
+				}
+				remove_character_role = general
+			}
+			if = {
+				limit = {
+					has_role = admiral
+				}
+				remove_character_role = admiral
+			}
+			if = {
+				limit = {
+					has_role = politician
+				}
+				remove_character_role = politician
+			}
+			kill_character = yes
+		}
+		owner = {
+			if = {
+				limit = { 
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_armed_forces } 
+				} 	
+				create_character = {
+					ig_leader = yes
+					interest_group = ig_armed_forces
+					on_created = {
+						set_ideology = ideology:ideology_jingoist_leader
+					}
+				}
+				custom_tooltip = ideology_jingoist_leader_tt
+			}
+		}
+		owner = {
+			if = {
+				limit = { 
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_devout } 
+				} 	
+				create_character = {
+					ig_leader = yes
+					interest_group = ig_devout
+					on_created = {
+						set_ideology = ideology:ideology_integralist
+					}
+				}
+				custom_tooltip = ideology_integralist_tt
+			}
+		}
+		owner = {
+			if = {
+				limit = { 
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_landowners } 
+				} 	
+				create_character = {
+					ig_leader = yes
+					interest_group = ig_landowners
+					on_created = {
+						set_ideology = ideology:ideology_slaver
+					}
+				}
+				custom_tooltip = ideology_slaver_tt
+			}
+		}
+		owner = {
+			if = {
+				limit = { 
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_industrialists } 
+				} 	
+				create_character = {
+					ig_leader = yes
+					interest_group = ig_industrialists
+					on_created = {
+						set_ideology = ideology:ideology_authoritarian
+					}
+				}
+				custom_tooltip = ideology_authoritarian_tt
+			}
+		}
+		owner = {
+			if = {
+				limit = { 
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_intelligentsia } 
+					has_technology_researched = central_archives
+				} 	
+				create_character = {
+					ig_leader = yes
+					interest_group = ig_intelligentsia
+					on_created = {
+						set_ideology = ideology:ideology_technocratic
+					}
+				}
+				custom_tooltip = ideology_technocratic_tt
+			}
+			if = {				
+				limit = {  
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_intelligentsia } 
+					NOT = {has_technology_researched = central_archives }
+				}
+				custom_tooltip = ideology_technocratic_technology_tt
+			}
+		}
+		owner = {
+			if = {
+				limit = { 
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_petty_bourgeoisie } 
+					has_technology_researched = nationalism
+				} 	
+				create_character = {
+					ig_leader = yes
+					interest_group = ig_petty_bourgeoisie
+					on_created = {
+						set_ideology = ideology:ideology_ethno_nationalist
+					}
+				}
+				custom_tooltip = ideology_ethno_nationalist_tt
+			}
+			if = {				
+				limit = {  
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_petty_bourgeoisie } 
+					NOT = {has_technology_researched = nationalism }
+				}
+				custom_tooltip = ethno_nationalist_technology_tt
+			}
+		}
+		owner = {
+			if = {
+				limit = { 
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_rural_folk } 
+				} 	
+				create_character = {
+					ig_leader = yes
+					interest_group = ig_rural_folk
+					on_created = {
+						set_ideology = ideology:ideology_luddite
+					}
+				}
+				custom_tooltip = ideology_luddite_tt
+			}
+		}
+		owner = {
+			if = {
+				limit = { 
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_trade_unions }
+					has_technology_researched = socialism
+				} 	
+				create_character = {
+					ig_leader = yes
+					interest_group = ig_trade_unions
+					on_created = {
+						set_ideology = ideology:ideology_vanguardist
+					}
+				}
+				custom_tooltip = ideology_vanguardist_tt
+			}
+			if = {				
+				limit = {  
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_trade_unions } 
+					NOT = {has_technology_researched = socialism }
+				}
+				custom_tooltip = socialism_vanguardist_technology_tt
+			}
+		}
+	}
+}

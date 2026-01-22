@@ -1,0 +1,24 @@
+﻿REPLACE_OR_CREATE:tgr_land_tax = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+    tax_land_add = 1
+}
+
+REPLACE_OR_CREATE:tgr_per_capita_tax = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+    tax_per_capita_add = 1
+}
+
+REPLACE_OR_CREATE:tgr_consumption_tax = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+    tax_consumption_add = 1
+}
+
+REPLACE_OR_CREATE:tgr_income_tax = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+    tax_income_add = 1
+}
+
+REPLACE_OR_CREATE:tgr_dividends_tax = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+    tax_dividends_add = 1
+}

@@ -1,0 +1,274 @@
+﻿REPLACE_OR_CREATE:migration_agreement = {
+    kind = directed
+    cost = 25
+
+    relations_progress_per_day = 0.5
+    relations_improvement_max = 25
+
+	icon = "gfx/interface/icons/decree/decree_greener_grass_campaign.dds"
+
+	flags = {
+		can_be_renegotiated
+		recipient_pays_maintenance
+	}
+
+	usage_limit = once_per_side
+
+    required_inputs = {
+	
+    }
+
+
+	visible = {
+		NOT = { is_country_type = decentralized }
+        is_revolutionary = no
+        #is_ai = no
+	}
+
+	possible = {		
+		scope:other_country = {
+			NOT = { is_country_type = decentralized }
+			total_population > 2000000			
+			is_revolutionary = no
+		}
+	}
+	
+	can_ratify = {
+	
+		custom_tooltip = {
+            text = DUPLICATE_ARTICLE_SAME_INPUTS_TREATY
+			NOT = {
+				scope:source_country = {
+					any_scope_treaty = {
+						binds = scope:target_country
+						hidden_trigger = {
+							OR = {
+								scope:treaty = {
+									is_renegotiation = no
+								}
+								scope:treaty.amended_treaty != this
+							}
+						}
+						any_scope_article = {
+							has_type = migration_agreement
+							source_country = scope:source_country
+						}
+					}
+				}
+			}
+        }
+
+	}
+	
+	source_modifier = {
+		state_migration_pull_mult = 0.25
+	}
+
+	target_modifier = {
+		state_migration_pull_mult = -0.25
+	}
+	
+	requirement_to_maintain = {
+		trigger = {
+			scope:source_country = {
+				NOT = { has_law = law_type:law_isolationism }
+			}
+		}
+	}
+	
+	requirement_to_maintain = {
+		trigger = {
+			scope:target_country = {
+				NOT = { has_law = law_type:law_isolationism }
+			}
+		}
+	}
+
+
+    on_entry_into_force = {
+    }
+	
+    on_enforced = {
+
+    }
+
+	on_withdrawal = {
+	}
+	
+	
+	on_break = {
+		scope:withdrawing_country = {
+			change_relations = {
+				country = scope:non_withdrawing_country
+					value = {
+						add = -10
+						multiply = {
+							value = scope:treaty_options.remaining_binding_period
+							min = 365
+							divide = 365
+						}
+						max = -10
+						min = -50
+					}
+			}
+			change_infamy = {
+				value = {
+					add = 2
+					multiply = {
+						value = scope:treaty_options.remaining_binding_period
+						min = 365
+						divide = 365
+					}
+					max = 20
+					min = 5
+				}
+			}
+		}
+	}
+
+	ai = {
+        treaty_categories = {
+            expansion
+        }
+
+        evaluation_chance = {
+            value = 0
+        }
+
+        article_ai_usage = {
+            request
+        }
+
+        inherent_accept_score = {
+			
+			# We are doing this to be able to reuse loc across treaties and diplomatic actions
+			save_temporary_scope_as = target
+			scope:other_country = {
+				save_temporary_scope_as = actor
+			}
+		
+		
+			add = {
+				desc = "DIPLOMATIC_ACCEPTANCE_BASE_ADDITIONAL"
+				value = -50
+			}
+			
+        }
+		
+		contextual_accept_score = {
+			value = 0
+
+			if = {
+				limit = {
+					scope:source_country = {
+						is_player = no
+					}
+				}
+				add = {
+					desc = "AI will not accept the agreement if proposed by another AI or if is directed to the player"
+					value =  -500
+				}
+			}
+			
+			if = {
+				limit = {
+					scope:source_country = {
+						modifier:country_construction_add <= 50
+					}
+				}
+				add = {
+					desc = "You have less than 50 construction sectors"
+					value =  -50
+				}
+			}
+			
+			if = {
+				limit = {
+					NOT = { exists = scope:is_treaty_active }
+					exists = scope:treaty
+					scope:treaty.binding_period > 1825
+				}
+				add = {
+					desc = "Will not accept a Migration agreement that exceeds 5 years"
+					value = -1000
+				}
+			}
+		}
+		
+		add = {
+			desc = "DIPLOMATIC_ACCEPTANCE_ATTITUDE"
+			if = {
+				limit = {
+					OR = {
+						has_attitude = {
+							who = scope:actor
+							attitude = protective
+						}
+						has_attitude = {
+							who = scope:actor
+							attitude = domineering
+						}
+					}
+				}
+				value = 10
+			}
+			if = {
+				limit = {
+					has_attitude = {
+						who = scope:actor
+						attitude = genial
+					}
+				}
+				value = 50
+			}
+			if = {
+				limit = {
+					OR = {
+						has_attitude = {
+							who = scope:actor
+							attitude = conciliatory
+						}	
+						has_attitude = {
+							who = scope:actor
+							attitude = cooperative
+						}
+					}
+				}
+				value = 25
+			}
+			if = {
+				limit = {
+					has_attitude = {
+						who = scope:actor
+						attitude = cautious
+					}
+				}
+				value = -50
+			}
+			if = {
+				limit = {
+					OR = {
+						has_attitude = {
+							who = scope:actor
+							attitude = antagonistic
+						}
+						has_attitude = {
+							who = scope:actor
+							attitude = belligerent
+						}
+						has_attitude = {
+							who = scope:actor
+							attitude = rebellious
+						}
+					}
+				}
+				value = -1000
+			}
+		}
+    }
+
+    wargoal = {
+	
+    }
+
+}

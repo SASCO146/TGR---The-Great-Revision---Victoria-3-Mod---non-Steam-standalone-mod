@@ -1,0 +1,684 @@
+﻿#Scope: Country
+calculate_max_land_tax_level = {
+	if = {
+        limit = {
+            has_law = law_type:law_consumption_based_taxation
+        }
+        value = 0
+    }
+	if = {
+        limit = {
+            has_law = law_type:law_land_based_taxation
+        }
+        value = 3
+    }
+	if = {
+        limit = {
+            has_law = law_type:law_per_capita_based_taxation
+        }
+        value = 2
+    }
+	if = {
+        limit = {
+            has_law = law_type:law_proportional_taxation
+        }
+        value = 1
+    }
+	if = {
+        limit = {
+            has_law = law_type:law_graduated_taxation
+        }
+        value = 0
+    }
+}
+
+#Scope: Country
+calculate_max_per_capita_tax_level = {
+	if = {
+        limit = {
+            has_law = law_type:law_consumption_based_taxation
+        }
+        value = 0
+    }
+	if = {
+        limit = {
+            has_law = law_type:law_land_based_taxation
+        }
+        value = 0
+    }
+	if = {
+        limit = {
+            has_law = law_type:law_per_capita_based_taxation
+        }
+        value = 3
+    }
+	if = {
+        limit = {
+            has_law = law_type:law_proportional_taxation
+        }
+        value = 2
+    }
+	if = {
+        limit = {
+            has_law = law_type:law_graduated_taxation
+        }
+        value = 1
+    }
+}
+
+#Scope: Country
+calculate_max_consumption_tax_level = {
+	if = {
+        limit = {
+            has_law = law_type:law_consumption_based_taxation
+        }
+        value = 1
+    }
+	if = {
+        limit = {
+            has_law = law_type:law_land_based_taxation
+        }
+        value = 0.75
+    }
+	if = {
+        limit = {
+            has_law = law_type:law_per_capita_based_taxation
+        }
+        value = 0.65
+    }
+	if = {
+        limit = {
+            has_law = law_type:law_proportional_taxation
+        }
+        value = 0.55
+    }
+	if = {
+        limit = {
+            has_law = law_type:law_graduated_taxation
+        }
+        value = 0.5
+    }
+}
+
+#Scope: Country
+calculate_max_income_tax_level = {
+	if = {
+        limit = {
+            has_law = law_type:law_consumption_based_taxation
+        }
+        value = 0
+    }
+	if = {
+        limit = {
+            has_law = law_type:law_land_based_taxation
+        }
+        value = 0.05
+    }
+	if = {
+        limit = {
+            has_law = law_type:law_per_capita_based_taxation
+        }
+        value = 0.25
+    }
+	if = {
+        limit = {
+            has_law = law_type:law_proportional_taxation
+        }
+        value = 0.55
+    }
+	if = {
+        limit = {
+            has_law = law_type:law_graduated_taxation
+        }
+        value = 0.50
+    }
+}
+
+#Scope: Country
+calculate_max_dividends_tax_level = {
+	if = {
+        limit = {
+            has_law = law_type:law_consumption_based_taxation
+        }
+        value = 0
+    }
+	if = {
+        limit = {
+            has_law = law_type:law_land_based_taxation
+        }
+        value = 0
+    }
+	if = {
+        limit = {
+            has_law = law_type:law_per_capita_based_taxation
+        }
+        value = 0
+    }
+	if = {
+        limit = {
+            has_law = law_type:law_proportional_taxation
+        }
+        value = 0.35
+    }
+	if = {
+        limit = {
+            has_law = law_type:law_graduated_taxation
+        }
+        value = 0.60
+    }
+}
+
+
+###################### LAND TAX ######################
+#Scope: Country
+tgr_calculate_land_tax_from_current_law = {
+	if = {
+        limit = {
+			has_law = law_type:law_land_based_taxation
+			scaled_debt > 0
+        }
+        value = 2
+    }
+    else_if = {
+        limit = {
+            has_law = law_type:law_land_based_taxation
+			scaled_gold_reserves < 0.25
+        }
+        value = 1.5
+    }
+	else_if = {
+        limit = {
+            has_law = law_type:law_land_based_taxation			
+			AND = {
+				scaled_gold_reserves > 0.25
+				scaled_gold_reserves < 0.45
+			}
+        }
+        value = 0.75
+    }
+	else_if = {
+        limit = {
+            has_law = law_type:law_land_based_taxation			
+			AND = {
+				scaled_gold_reserves > 0.45
+				scaled_gold_reserves < 0.60
+			}
+        }
+        value = 0.50
+    }
+	else_if = {
+        limit = {
+            has_law = law_type:law_land_based_taxation
+        }
+        value = 0
+    }
+	else_if = {
+        limit = {
+            has_law = law_type:law_per_capita_based_taxation
+			scaled_debt > 0
+        }
+        value = 1.5
+    }
+    else_if = {
+        limit = {
+            has_law = law_type:law_per_capita_based_taxation
+			scaled_gold_reserves < 0.25
+        }
+        value = 1
+    }
+	else_if = {
+        limit = {
+            has_law = law_type:law_per_capita_based_taxation
+			AND = {
+				scaled_gold_reserves > 0.25
+				scaled_gold_reserves < 0.45
+			}			
+        }
+        value = 0.50
+    }
+	else_if = {
+        limit = {
+            has_law = law_type:law_per_capita_based_taxation
+			AND = {
+				scaled_gold_reserves > 0.45
+				scaled_gold_reserves < 0.60
+			}			
+        }
+        value = 0.25
+    }
+	else_if = {
+        limit = {
+            has_law = law_type:law_per_capita_based_taxation
+        }
+        value = 0
+    }
+	else_if = {
+        limit = {
+            has_law = law_type:law_proportional_taxation
+			scaled_debt > 0
+        }
+        value = 1.25
+    }
+    else_if = {
+        limit = {
+            has_law = law_type:law_proportional_taxation
+			scaled_gold_reserves < 0.25
+        }
+        value = 0.75
+    }
+	else_if = {
+        limit = {
+            has_law = law_type:law_proportional_taxation
+			AND = {
+				scaled_gold_reserves > 0.25
+				scaled_gold_reserves < 0.45
+			}			
+        }
+        value = 0.50
+    }
+	else_if = {
+        limit = {
+            has_law = law_type:law_proportional_taxation
+			AND = {
+				scaled_gold_reserves > 0.45
+				scaled_gold_reserves < 0.60
+			}			
+        }
+        value = 0.25
+    }
+	else_if = {
+        limit = {
+            has_law = law_type:law_proportional_taxation
+        }
+        value = 0
+    }
+    else = {
+        value = 0
+    }
+}
+
+###################### PER CAPITA TAX ######################
+tgr_calculate_per_capita_tax_from_current_law = {
+	if = {
+        limit = {
+            has_law = law_type:law_per_capita_based_taxation
+			scaled_debt > 0
+        }
+        value = 2.0
+    }
+    else_if = {
+        limit = {
+            has_law = law_type:law_per_capita_based_taxation
+			scaled_gold_reserves < 0.25
+        }
+        value = 1.50
+    }
+	else_if = {
+        limit = {
+            has_law = law_type:law_per_capita_based_taxation
+			AND = {
+				scaled_gold_reserves > 0.25
+				scaled_gold_reserves < 0.45
+			}				
+        }
+        value = 0.75
+    }
+	else_if = {
+        limit = {
+            has_law = law_type:law_per_capita_based_taxation
+			AND = {
+				scaled_gold_reserves > 0.45
+				scaled_gold_reserves < 0.60
+			}				
+        }
+        value = 0.50
+    }
+	else_if = {
+        limit = {
+            has_law = law_type:law_per_capita_based_taxation
+        }
+        value = 0
+    }
+	else_if = {
+        limit = {
+            has_law = law_type:law_proportional_taxation
+			scaled_debt > 0
+        }
+        value = 1.5
+    }
+    else_if = {
+        limit = {
+            has_law = law_type:law_proportional_taxation
+			scaled_gold_reserves < 0.25
+        }
+        value = 1.0
+    }
+	else_if = {
+        limit = {
+            has_law = law_type:law_proportional_taxation
+			AND = {
+				scaled_gold_reserves > 0.25
+				scaled_gold_reserves < 0.45
+			}			
+        }
+        value = 0.50
+    }
+	else_if = {
+        limit = {
+            has_law = law_type:law_proportional_taxation
+			AND = {
+				scaled_gold_reserves > 0.45
+				scaled_gold_reserves < 0.60
+			}			
+        }
+        value = 0.25
+    }
+	else_if = {
+        limit = {
+            has_law = law_type:law_proportional_taxation
+        }
+        value = 0
+    }
+	else_if = {
+        limit = {
+            has_law = law_type:law_graduated_taxation
+			scaled_debt > 0
+        }
+        value = 1.0
+    }
+    else_if = {
+        limit = {
+            has_law = law_type:law_graduated_taxation
+			scaled_gold_reserves < 0.25
+        }
+        value = 0.75
+    }
+	else_if = {
+        limit = {
+            has_law = law_type:law_graduated_taxation
+			AND = {
+				scaled_gold_reserves > 0.25
+				scaled_gold_reserves < 0.45
+			}			
+        }
+        value = 0.50
+    }
+	else_if = {
+        limit = {
+            has_law = law_type:law_graduated_taxation
+			AND = {
+				scaled_gold_reserves > 0.45
+				scaled_gold_reserves < 0.60
+			}			
+        }
+        value = 0.25
+    }
+	else_if = {
+        limit = {
+            has_law = law_type:law_graduated_taxation
+        }
+        value = 0
+    }
+    else = {
+        value = 0
+    }
+}
+
+###################### CONSUMPTION TAX ######################
+tgr_calculate_consumption_tax_from_current_law = {
+	if = {
+		limit = {
+			scaled_debt > 0
+		}
+        value = 0.55
+    }
+	else_if = {
+		limit = {
+			scaled_gold_reserves < 0.25
+		}
+        value = 0.45
+    }
+	else = {
+        value = 0.35
+    }
+}
+
+###################### INCOME TAX ######################
+tgr_calculate_income_tax_from_current_law = {
+	if = {
+        limit = {
+            has_law = law_type:law_per_capita_based_taxation
+			scaled_debt > 0
+        }
+        value = 0.25
+    }
+    else_if = {
+        limit = {
+            has_law = law_type:law_per_capita_based_taxation
+			scaled_gold_reserves < 0.25
+        }
+        value = 0.20
+    }
+	else_if = {
+        limit = {
+            has_law = law_type:law_per_capita_based_taxation
+			AND = {
+				scaled_gold_reserves > 0.25
+				scaled_gold_reserves < 0.45
+			}			
+        }
+        value = 0.15
+    }
+	else_if = {
+        limit = {
+            has_law = law_type:law_per_capita_based_taxation
+			AND = {
+				scaled_gold_reserves > 0.45
+				scaled_gold_reserves < 0.60
+			}			
+        }
+        value = 0.10
+    }
+	else_if = {
+        limit = {
+            has_law = law_type:law_per_capita_based_taxation
+        }
+        value = 0.05
+    }
+    else_if = {
+        limit = {
+            has_law = law_type:law_consumption_based_taxation
+        }
+        value = 0
+    }
+	else_if = {
+        limit = {
+            has_law = law_type:law_land_based_taxation
+			scaled_debt > 0
+        }
+        value = 0.20
+    }
+    else_if = {
+        limit = {
+            has_law = law_type:law_land_based_taxation
+			scaled_gold_reserves < 0.25
+        }
+        value = 0.15
+    }
+	else_if = {
+        limit = {
+            has_law = law_type:law_land_based_taxation
+			AND = {
+				scaled_gold_reserves > 0.25
+				scaled_gold_reserves < 0.45
+			}			
+        }
+        value = 0.10
+    }
+	else_if = {
+        limit = {
+            has_law = law_type:law_land_based_taxation
+			AND = {
+				scaled_gold_reserves > 0.45
+				scaled_gold_reserves < 0.60
+			}			
+        }
+        value = 0.05
+    }
+    else_if = {
+        limit = {
+            has_law = law_type:law_land_based_taxation
+        }
+        value = 0
+    }
+	else_if = {
+        limit = {
+            has_law = law_type:law_proportional_taxation
+			scaled_debt > 0
+        }
+        value = 0.45
+    }
+    else_if = {
+        limit = {
+            has_law = law_type:law_proportional_taxation
+			scaled_gold_reserves < 0.25
+        }
+        value = 0.35
+    }
+	else_if = {
+        limit = {
+            has_law = law_type:law_proportional_taxation
+			AND = {
+				scaled_gold_reserves > 0.25
+				scaled_gold_reserves < 0.45
+			}				
+        }
+        value = 0.25
+    }
+	else_if = {
+        limit = {
+            has_law = law_type:law_proportional_taxation
+			AND = {
+				scaled_gold_reserves > 0.45
+				scaled_gold_reserves < 0.60
+			}				
+        }
+        value = 0.15
+    }
+    else_if = {
+        limit = {
+            has_law = law_type:law_proportional_taxation
+        }
+        value = 0.05
+    }
+	else_if = {
+        limit = {
+            has_law = law_type:law_graduated_taxation
+			scaled_debt > 0
+        }
+        value = 0.40
+    }
+    else_if = {
+        limit = {
+            has_law = law_type:law_graduated_taxation
+			scaled_gold_reserves < 0.25
+        }
+        value = 0.30
+    }
+	else_if = {
+        limit = {
+            has_law = law_type:law_graduated_taxation
+			AND = {
+				scaled_gold_reserves > 0.25
+				scaled_gold_reserves < 0.45
+			}				
+        }
+        value = 0.20
+    }
+	else_if = {
+        limit = {
+            has_law = law_type:law_graduated_taxation
+			AND = {
+				scaled_gold_reserves > 0.45
+				scaled_gold_reserves < 0.60
+			}				
+        }
+        value = 0.10
+    }
+    else_if = {
+        limit = {
+            has_law = law_type:law_graduated_taxation
+        }
+        value = 0.05
+    }
+    else = {
+        value = 0.15
+    }
+}
+
+###################### DIVIDEND TAX ######################
+tgr_calculate_dividends_tax_from_current_law = {
+	if = {
+        limit = {
+            has_law = law_type:law_proportional_taxation
+			scaled_debt > 0
+        }
+        value = 0.45
+    }
+    else_if = {
+        limit = {
+            has_law = law_type:law_proportional_taxation
+			scaled_gold_reserves < 0.25
+        }
+        value = 0.35
+    }
+	else_if = {
+        limit = {
+            has_law = law_type:law_proportional_taxation
+			AND = {
+				scaled_gold_reserves > 0.25
+				scaled_gold_reserves < 0.60
+			}				
+        }
+        value = 0.25
+    }
+    else_if = {
+        limit = {
+            has_law = law_type:law_proportional_taxation
+        }
+        value = 0.15
+    }
+	else_if = {
+        limit = {
+            has_law = law_type:law_graduated_taxation
+			scaled_debt > 0
+        }
+        value = 0.55
+    }
+    else_if = {
+        limit = {
+            has_law = law_type:law_graduated_taxation
+			scaled_gold_reserves < 0.25
+        }
+        value = 0.45
+    }
+	else_if = {
+        limit = {
+            has_law = law_type:law_graduated_taxation
+			AND = {
+				scaled_gold_reserves > 0.25
+				scaled_gold_reserves < 0.60
+			}		
+        }
+        value = 0.35
+    }
+    else_if = {
+        limit = {
+            has_law = law_type:law_graduated_taxation
+        }
+        value = 0.25
+    }
+    else = {
+        value = 0
+    }
+}

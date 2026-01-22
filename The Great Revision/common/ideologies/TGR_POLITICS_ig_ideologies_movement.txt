@@ -1,0 +1,897 @@
+﻿REPLACE_OR_CREATE:ideology_absolutist_movement = {
+	icon = "gfx/interface/icons/ideology_icons/royalist.dds"
+
+	lawgroup_governance_principles = {
+		law_monarchy = strongly_approve
+		law_presidential_republic = disapprove
+		law_parliamentary_republic = disapprove
+		law_corporate_state = neutral
+		law_theocracy = disapprove
+		law_council_republic = strongly_disapprove
+	}
+	
+	lawgroup_distribution_of_power = {
+		law_single_party_state = neutral
+		law_landed_voting = approve
+		law_autocracy = strongly_approve
+		law_oligarchy = approve
+		law_wealth_voting = neutral
+		law_census_voting = disapprove
+		law_universal_suffrage = strongly_disapprove
+		law_anarchy = strongly_disapprove
+		law_technocracy = strongly_disapprove
+	}
+	
+	#################### TGR ADDITION ####################
+	lawgroup_election_system = {
+		law_no_election = strongly_approve
+		law_proportional_system = disapprove
+		law_majoritarian_system = neutral
+		law_mixed_system = neutral
+		law_ranked_system = disapprove
+	}
+	
+	#################### TGR ADDITION ####################
+	lawgroup_legislative_process = {
+		law_advisory_parliament_only = strongly_approve
+		law_restricted_parliamentary_authority = approve
+		law_chamber_of_deputies = neutral
+		law_unicameral_parliamentary_system = neutral
+		law_bicameral_parliamentary_system = disapprove
+	}
+
+	lawgroup_bureaucracy = {
+		law_hereditary_bureaucrats = approve
+		law_appointed_bureaucrats = approve
+		law_elected_bureaucrats = disapprove
+	}
+
+	lawgroup_economic_system = {
+		law_command_economy = disapprove
+		law_cooperative_ownership = strongly_disapprove
+		law_interventionism = neutral
+		law_agrarianism = neutral
+		law_traditionalism = approve
+		law_laissez_faire = disapprove
+		law_industry_banned = strongly_disapprove
+		law_extraction_economy = strongly_disapprove
+	}
+
+	lawgroup_land_reform = {
+		law_commercialized_agriculture = neutral
+		law_serfdom = neutral
+		law_tenant_farmers = neutral
+		law_homesteading = disapprove
+		law_collectivized_agriculture = strongly_disapprove
+	}
+	
+	#################### TGR ADDITION ####################
+	lawgroup_centralization = {
+		law_economic_decentralism = strongly_disapprove
+		law_administrative_decentralism = disapprove			
+		law_local_autonomies = disapprove
+		law_administrative_centralism = approve
+		law_economic_centralism = strongly_approve
+	}
+	
+	#################### TGR ADDITION ####################
+	lawgroup_foreign_policy = {
+		foreign_policy_no_focus = neutral
+		foreign_policy_diplomatic_embassies = disapprove			
+		foreign_policy_authoritarian_representation = strongly_approve
+		foreign_policy_military_expansionism = approve
+		foreign_policy_foreign_investments = neutral
+	}
+	
+}
+
+REPLACE_OR_CREATE:ideology_proletarian_movement = {
+	icon = "gfx/interface/icons/ideology_icons/proletarian.dds"
+
+	lawgroup_taxation = {
+		law_per_capita_based_taxation = disapprove
+		law_land_based_taxation = neutral
+		law_proportional_taxation = neutral
+		law_consumption_based_taxation = neutral
+		law_graduated_taxation = approve
+	}
+
+	lawgroup_economic_system = {
+		law_cooperative_ownership = strongly_approve
+		law_command_economy = approve
+		law_interventionism = approve
+		law_agrarianism = neutral
+		law_traditionalism = disapprove
+		law_laissez_faire = disapprove
+		law_industry_banned = strongly_disapprove
+		law_extraction_economy = strongly_disapprove
+	}
+
+	lawgroup_welfare = {
+		law_old_age_pension = strongly_approve
+		law_wage_subsidies = approve
+		law_poor_laws = neutral
+		law_no_social_security = disapprove
+	}
+
+	lawgroup_health_system = {
+		law_private_health_insurance = disapprove
+		law_no_health_system = disapprove
+		law_charitable_health_system = neutral
+		law_public_health_insurance = approve
+	}
+	
+	#################### TGR ADDITION ####################
+	lawgroup_economic_incentives_tertiary = {
+		economic_incentives_no_focus_tertiary = approve
+		economic_incentives_industry_manufactoring = strongly_approve
+		economic_incentives_industry_light = neutral
+		economic_incentives_industry_heavy = disapprove
+	}
+	
+	#################### TGR ADDITION ####################
+	lawgroup_salary_regulation = {
+		law_no_salary_regulation = disapprove
+		law_salary_competitive_economy = disapprove
+		law_salary_minimum_safety = approve
+		law_salary_national_contract = strongly_approve
+	}
+	
+	#################### TGR ADDITION ####################
+	lawgroup_working_hours = {
+		law_unregulated_work_time = strongly_disapprove			
+		law_token_time_regulations = disapprove
+		law_limited_work_hours = approve
+		law_protected_leisure = strongly_approve	
+	}
+	
+	#################### TGR ADDITION ####################
+	lawgroup_social_security = {
+		law_no_pension = disapprove
+		law_minimum_pension = neutral
+		law_medium_pension = approve
+		law_modern_pension = strongly_approve
+	}
+	
+	#################### TGR ADDITION ####################
+	lawgroup_retirement_age = {
+		law_no_retirement_age = disapprove
+		law_retirement_age_inability_to_work = neutral
+		law_retirement_after_contribution = approve
+		law_retirement_standard_retirement_age = strongly_approve
+	}
+}
+
+REPLACE_OR_CREATE:ideology_socialist_movement = {
+	icon = "gfx/interface/icons/ideology_icons/socialist.dds"
+
+	lawgroup_governance_principles = {
+		law_council_republic = approve
+		law_parliamentary_republic = neutral
+		law_corporate_state = strongly_disapprove
+		law_presidential_republic = neutral
+		law_theocracy = strongly_disapprove
+		law_monarchy = strongly_disapprove
+	}
+
+	lawgroup_economic_system = {
+		law_command_economy = approve
+		law_cooperative_ownership = approve
+		law_interventionism = neutral
+		law_agrarianism = neutral
+		law_traditionalism = strongly_disapprove
+		law_laissez_faire = strongly_disapprove
+		law_industry_banned = strongly_disapprove
+		law_extraction_economy = strongly_disapprove
+	}
+
+	lawgroup_trade_policy = {
+		law_protectionism = approve
+		law_isolationism = neutral
+		law_mercantilism = neutral
+		law_free_trade = disapprove
+	}
+
+	lawgroup_taxation = {
+		law_per_capita_based_taxation = disapprove
+		law_land_based_taxation = neutral
+		law_proportional_taxation = neutral
+		law_consumption_based_taxation = neutral
+		law_graduated_taxation = approve
+	}
+
+	lawgroup_labor_rights = {
+		law_no_workers_rights = disapprove
+		law_regulatory_bodies = neutral
+		law_worker_protections = approve
+	}
+
+	lawgroup_welfare = {
+		law_old_age_pension = strongly_approve
+		law_wage_subsidies = approve
+		law_poor_laws = neutral
+		law_no_social_security = disapprove
+	}
+	
+	#################### TGR ADDITION ####################
+	lawgroup_economic_incentives_tertiary = {
+		economic_incentives_no_focus_tertiary = approve
+		economic_incentives_industry_manufactoring = strongly_approve
+		economic_incentives_industry_light = neutral
+		economic_incentives_industry_heavy = disapprove
+	}
+	
+	#################### TGR ADDITION ####################
+	lawgroup_salary_regulation = {
+		law_no_salary_regulation = disapprove
+		law_salary_competitive_economy = disapprove
+		law_salary_minimum_safety = approve
+		law_salary_national_contract = strongly_approve
+	}
+	
+	#################### TGR ADDITION ####################
+	lawgroup_working_hours = {
+		law_unregulated_work_time = strongly_disapprove			
+		law_token_time_regulations = disapprove
+		law_limited_work_hours = approve
+		law_protected_leisure = strongly_approve	
+	}
+	
+	#################### TGR ADDITION ####################
+	lawgroup_social_security = {
+		law_no_pension = disapprove
+		law_minimum_pension = neutral
+		law_medium_pension = approve
+		law_modern_pension = strongly_approve
+	}
+	
+	#################### TGR ADDITION ####################
+	lawgroup_retirement_age = {
+		law_no_retirement_age = disapprove
+		law_retirement_age_inability_to_work = neutral
+		law_retirement_after_contribution = approve
+		law_retirement_standard_retirement_age = strongly_approve
+	}
+}
+
+REPLACE_OR_CREATE:ideology_communist_movement = {
+	icon = "gfx/interface/icons/ideology_icons/communist.dds"
+
+	lawgroup_labor_rights = {
+		law_worker_protections = strongly_approve
+		law_regulatory_bodies = approve
+		law_no_workers_rights = neutral
+	}
+
+	lawgroup_governance_principles = {
+		law_monarchy = strongly_disapprove
+		law_presidential_republic = disapprove
+		law_parliamentary_republic = disapprove
+		law_corporate_state = strongly_disapprove
+		law_theocracy = strongly_disapprove
+		law_council_republic = strongly_approve
+	}
+
+	lawgroup_economic_system = {
+		law_command_economy = strongly_approve
+		law_cooperative_ownership = strongly_approve
+		law_interventionism = neutral
+		law_agrarianism = disapprove
+		law_traditionalism = disapprove
+		law_laissez_faire = strongly_disapprove
+		law_industry_banned = strongly_disapprove
+		law_extraction_economy = strongly_disapprove
+	}
+
+	lawgroup_church_and_state = {
+		law_state_religion = strongly_disapprove
+		law_freedom_of_conscience = disapprove
+		law_total_separation = neutral
+		law_state_atheism = approve
+	}
+
+	lawgroup_land_reform = {
+		law_serfdom = strongly_disapprove
+		law_commercialized_agriculture = disapprove
+		law_tenant_farmers = disapprove
+		law_homesteading = neutral
+		law_collectivized_agriculture = approve
+	}
+	
+	#################### TGR ADDITION ####################
+	lawgroup_centralization = {
+		law_economic_decentralism = disapprove
+		law_administrative_decentralism = disapprove			
+		law_local_autonomies = neutral
+		law_administrative_centralism = approve
+		law_economic_centralism = approve
+	}
+	
+	#################### TGR ADDITION ####################
+	lawgroup_salary_regulation = {
+		law_no_salary_regulation = disapprove
+		law_salary_competitive_economy = disapprove
+		law_salary_minimum_safety = approve
+		law_salary_national_contract = strongly_approve
+	}
+	
+	#################### TGR ADDITION ####################
+	lawgroup_working_hours = {
+		law_unregulated_work_time = strongly_disapprove			
+		law_token_time_regulations = disapprove
+		law_limited_work_hours = approve
+		law_protected_leisure = strongly_approve	
+	}
+
+}
+
+REPLACE_OR_CREATE:ideology_vanguardist_movement = {
+	icon = "gfx/interface/icons/ideology_icons/vanguardist.dds"
+
+	lawgroup_governance_principles = {
+		law_monarchy = strongly_disapprove
+		law_presidential_republic = disapprove
+		law_parliamentary_republic = disapprove
+		law_corporate_state = strongly_disapprove
+		law_theocracy = strongly_disapprove
+		law_council_republic = strongly_approve
+	}
+	
+	lawgroup_distribution_of_power = {
+		law_oligarchy = strongly_disapprove
+		law_autocracy = strongly_disapprove
+		law_anarchy = disapprove
+		law_universal_suffrage = disapprove
+		law_census_voting = strongly_disapprove
+		law_wealth_voting = strongly_disapprove
+		law_landed_voting = strongly_disapprove
+		law_technocracy = approve
+		law_single_party_state = strongly_approve
+	}
+	
+	#################### TGR ADDITION ####################
+	lawgroup_election_system = {
+		law_no_election = neutral
+		law_proportional_system = disapprove
+		law_majoritarian_system = strongly_approve
+		law_mixed_system = disapprove
+		law_ranked_system = disapprove
+	}
+	
+	#################### TGR ADDITION ####################
+	lawgroup_legislative_process = {
+		law_advisory_parliament_only = strongly_approve
+		law_restricted_parliamentary_authority = approve
+		law_chamber_of_deputies = neutral
+		law_unicameral_parliamentary_system = disapprove
+		law_bicameral_parliamentary_system = strongly_disapprove
+	}
+
+	lawgroup_economic_system = {
+		law_command_economy = strongly_approve
+		law_cooperative_ownership = approve
+		law_interventionism = neutral
+		law_agrarianism = disapprove
+		law_traditionalism = disapprove
+		law_laissez_faire = strongly_disapprove
+		law_industry_banned = strongly_disapprove
+		law_extraction_economy = strongly_disapprove
+	}
+
+	lawgroup_trade_policy = {
+		law_protectionism = approve
+		law_mercantilism = disapprove
+		law_isolationism = approve
+		law_free_trade = strongly_disapprove
+	}
+
+	lawgroup_land_reform = {
+		law_commercialized_agriculture = strongly_disapprove
+		law_serfdom = strongly_disapprove
+		law_tenant_farmers = disapprove
+		law_homesteading = neutral
+		law_collectivized_agriculture = approve
+	}
+	
+	#################### TGR ADDITION ####################
+	lawgroup_centralization = {
+		law_economic_decentralism = strongly_disapprove
+		law_administrative_decentralism = disapprove			
+		law_local_autonomies = neutral
+		law_administrative_centralism = approve
+		law_economic_centralism = strongly_approve
+	}
+	
+	#################### TGR ADDITION ####################
+	lawgroup_economic_incentives_tertiary = {
+		economic_incentives_no_focus_tertiary = disapprove
+		economic_incentives_industry_manufactoring = neutral
+		economic_incentives_industry_light = neutral
+		economic_incentives_industry_heavy = approve
+	}
+}
+
+REPLACE_OR_CREATE:ideology_fascist_movement = {
+	icon = "gfx/interface/icons/ideology_icons/fascist.dds"
+	
+	lawgroup_distribution_of_power = {
+		law_single_party_state = strongly_approve
+		law_autocracy = approve
+		law_oligarchy = neutral
+		law_technocracy = strongly_disapprove
+		law_anarchy = strongly_disapprove
+		law_universal_suffrage = strongly_disapprove
+		law_census_voting = strongly_disapprove
+		law_wealth_voting = strongly_disapprove
+		law_landed_voting = strongly_disapprove
+	}
+	
+	#################### TGR ADDITION ####################
+	lawgroup_election_system = {
+		law_no_election = strongly_approve
+		law_proportional_system = disapprove
+		law_majoritarian_system = neutral
+		law_mixed_system = disapprove
+		law_ranked_system = disapprove
+	}
+	
+	#################### TGR ADDITION ####################
+	lawgroup_legislative_process = {
+		law_advisory_parliament_only = strongly_approve
+		law_restricted_parliamentary_authority = approve
+		law_chamber_of_deputies = disapprove
+		law_unicameral_parliamentary_system = strongly_disapprove
+		law_bicameral_parliamentary_system = strongly_disapprove
+	}
+
+	lawgroup_citizenship = {
+		law_ethnostate = strongly_approve
+		law_national_supremacy = approve
+		law_racial_segregation = approve
+		law_cultural_exclusion = disapprove
+		law_multicultural = strongly_disapprove
+	}
+
+	lawgroup_army_model = {
+		law_mass_conscription = strongly_approve
+		law_professional_army = approve
+		law_national_militia = disapprove
+		law_peasant_levies = disapprove
+	}
+
+	lawgroup_free_speech = {
+		law_protected_speech = strongly_disapprove
+		law_right_of_assembly = disapprove
+		law_censorship = neutral
+		law_outlawed_dissent = strongly_approve
+	}
+
+	lawgroup_policing = {
+		law_local_police = approve
+		law_dedicated_police = approve
+		law_militarized_police = strongly_approve
+		law_no_police = disapprove
+	}
+
+	lawgroup_governance_principles = {
+		law_theocracy = disapprove
+		law_monarchy = neutral
+		law_presidential_republic = neutral
+		law_parliamentary_republic = neutral
+		law_corporate_state = approve
+		law_council_republic = strongly_disapprove
+	}
+	
+	#################### TGR ADDITION ####################
+	lawgroup_centralization = {
+		law_economic_decentralism = strongly_disapprove
+		law_administrative_decentralism = disapprove			
+		law_local_autonomies = disapprove
+		law_administrative_centralism = strongly_approve
+		law_economic_centralism = strongly_approve
+	}
+	
+	#################### TGR ADDITION ####################
+	lawgroup_economic_incentives_tertiary = {
+		economic_incentives_no_focus_tertiary = disapprove
+		economic_incentives_industry_manufactoring = neutral
+		economic_incentives_industry_light = approve
+		economic_incentives_industry_heavy = strongly_approve
+	}
+	
+	#################### TGR ADDITION ####################
+	lawgroup_salary_regulation = {
+		law_no_salary_regulation = neutral
+		law_salary_competitive_economy = approve
+		law_salary_minimum_safety = disapprove
+		law_salary_national_contract = strongly_disapprove
+	}
+	
+	#################### TGR ADDITION ####################
+	lawgroup_working_hours = {
+		law_unregulated_work_time = approve			
+		law_token_time_regulations = neutral
+		law_limited_work_hours = disapprove
+		law_protected_leisure = strongly_disapprove	
+	}
+}
+
+REPLACE_OR_CREATE:ideology_corporatist_movement = {
+	icon = "gfx/interface/icons/ideology_icons/corporatist.dds"
+
+	lawgroup_governance_principles = {
+		law_theocracy = neutral
+		law_monarchy = neutral
+		law_presidential_republic = neutral
+		law_parliamentary_republic = neutral
+		law_corporate_state = approve
+		law_council_republic = strongly_disapprove
+	}
+
+	lawgroup_education_system = {
+		law_public_schools = approve
+		law_religious_schools = approve
+		law_private_schools = neutral
+		law_no_schools = disapprove
+	}
+
+	lawgroup_labor_rights = {
+		law_no_workers_rights = neutral
+		law_regulatory_bodies = approve
+		law_worker_protections = neutral
+	}
+
+	lawgroup_welfare = {
+		law_poor_laws = neutral
+		law_no_social_security = disapprove
+		law_wage_subsidies = approve
+		law_old_age_pension = neutral
+	}
+	
+	#################### TGR ADDITION ####################
+	lawgroup_social_security = {
+		law_no_pension = disapprove
+		law_minimum_pension = approve
+		law_medium_pension = neutral
+		law_modern_pension = neutral
+	}
+	
+	#################### TGR ADDITION ####################
+	lawgroup_retirement_age = {
+		law_no_retirement_age = disapprove
+		law_retirement_age_inability_to_work = approve
+		law_retirement_after_contribution = neutral
+		law_retirement_standard_retirement_age = neutral
+	}
+}
+
+REPLACE_OR_CREATE:ideology_liberal_movement = {
+	icon = "gfx/interface/icons/ideology_icons/liberal.dds"
+	
+	lawgroup_internal_security = {
+		law_national_guard = approve
+		law_guaranteed_liberties = approve
+		law_no_home_affairs = disapprove
+		law_secret_police = strongly_disapprove
+	}
+
+	lawgroup_free_speech = {
+		law_protected_speech = approve
+		law_right_of_assembly = neutral
+		law_censorship = disapprove
+		law_outlawed_dissent = strongly_disapprove
+	}
+
+	lawgroup_bureaucracy = {
+		law_elected_bureaucrats = approve
+		law_appointed_bureaucrats = neutral
+		law_hereditary_bureaucrats = disapprove
+	}
+	
+	lawgroup_land_reform = {
+		law_serfdom = disapprove
+		law_tenant_farmers = neutral
+		law_homesteading = neutral
+		law_collectivized_agriculture = disapprove
+		law_commercialized_agriculture = approve
+	}
+	
+	lawgroup_distribution_of_power = {
+		law_universal_suffrage = strongly_approve
+		law_census_voting = strongly_approve
+		law_wealth_voting = approve
+		law_landed_voting = approve
+		law_single_party_state = disapprove
+		law_technocracy = disapprove
+		law_oligarchy = disapprove
+		law_autocracy = strongly_disapprove
+		law_anarchy = strongly_disapprove
+	}
+	
+	#################### TGR ADDITION ####################
+	lawgroup_election_system = {
+		law_no_election = disapprove
+		law_proportional_system = approve
+		law_majoritarian_system = approve
+		law_mixed_system = neutral
+		law_ranked_system = neutral
+	}
+	
+	#################### TGR ADDITION ####################
+	lawgroup_legislative_process = {
+		law_advisory_parliament_only = neutral
+		law_restricted_parliamentary_authority = disapprove
+		law_chamber_of_deputies = neutral
+		law_unicameral_parliamentary_system = approve
+		law_bicameral_parliamentary_system = approve
+	}
+	
+	#################### TGR ADDITION ####################
+	lawgroup_centralization = {
+		law_economic_decentralism = strongly_approve
+		law_administrative_decentralism = approve			
+		law_local_autonomies = neutral
+		law_administrative_centralism = disapprove
+		law_economic_centralism = strongly_disapprove
+	}
+	
+	#################### TGR ADDITION ####################
+	lawgroup_foreign_policy = {
+		foreign_policy_no_focus = neutral
+		foreign_policy_diplomatic_embassies = strongly_approve			
+		foreign_policy_authoritarian_representation = disapprove
+		foreign_policy_military_expansionism = disapprove
+		foreign_policy_foreign_investments = approve
+	}
+}
+
+REPLACE_OR_CREATE:ideology_radical_movement = {
+	icon = "gfx/interface/icons/ideology_icons/radical.dds"
+	
+	lawgroup_distribution_of_power = {
+		law_universal_suffrage = strongly_approve
+		law_census_voting = approve
+		law_wealth_voting = neutral
+		law_technocracy = disapprove
+		law_landed_voting = disapprove
+		law_anarchy = strongly_disapprove
+		law_oligarchy = strongly_disapprove
+		law_autocracy = strongly_disapprove
+		law_single_party_state = disapprove
+	}
+	
+	#################### TGR ADDITION ####################
+	lawgroup_election_system = {
+		law_no_election = disapprove
+		law_proportional_system = strongly_approve
+		law_majoritarian_system = disapprove
+		law_mixed_system = neutral
+		law_ranked_system = approve
+	}
+	
+	#################### TGR ADDITION ####################
+	lawgroup_legislative_process = {
+		law_advisory_parliament_only = strongly_disapprove
+		law_restricted_parliamentary_authority = disapprove
+		law_chamber_of_deputies = neutral
+		law_unicameral_parliamentary_system = approve
+		law_bicameral_parliamentary_system = strongly_approve
+	}
+
+	lawgroup_governance_principles = {
+		law_monarchy = strongly_disapprove
+		law_theocracy = strongly_disapprove
+		law_council_republic = strongly_disapprove
+		law_presidential_republic = approve
+		law_parliamentary_republic = approve
+		law_corporate_state = neutral
+	}
+	
+	lawgroup_taxation = {
+		law_per_capita_based_taxation = disapprove
+		law_land_based_taxation = neutral
+		law_proportional_taxation = approve
+		law_consumption_based_taxation = disapprove
+		law_graduated_taxation = neutral
+	}
+
+	lawgroup_free_speech = {
+		law_protected_speech = strongly_approve
+		law_right_of_assembly = approve
+		law_censorship = disapprove
+		law_outlawed_dissent = strongly_disapprove
+	}
+
+	lawgroup_internal_security = {
+		law_guaranteed_liberties = strongly_approve
+		law_no_home_affairs = approve
+		law_national_guard = strongly_disapprove
+		law_secret_police = strongly_disapprove
+	}
+
+	lawgroup_education_system = {
+		law_public_schools = approve
+		law_private_schools = neutral
+		law_no_schools = disapprove
+		law_religious_schools = disapprove
+	}
+
+	lawgroup_policing = {
+		law_no_police = approve
+		law_dedicated_police = disapprove
+		law_local_police = strongly_disapprove
+		law_militarized_police = strongly_disapprove
+	}
+}
+
+REPLACE_OR_CREATE:ideology_positivist_movement = {
+	icon = "gfx/interface/icons/ideology_icons/positivist.dds"
+	
+	lawgroup_distribution_of_power = {
+		law_technocracy = strongly_approve
+		law_single_party_state = approve
+		law_wealth_voting = approve
+		law_autocracy = neutral
+		law_oligarchy = neutral
+		law_census_voting = disapprove
+		law_landed_voting = disapprove
+		law_universal_suffrage = strongly_disapprove
+		law_anarchy = strongly_disapprove
+	}
+	
+	#################### TGR ADDITION ####################
+	lawgroup_election_system = {
+		law_no_election = strongly_approve
+		law_proportional_system = disapprove
+		law_majoritarian_system = approve
+		law_mixed_system = neutral
+		law_ranked_system = approve
+	}
+	
+	#################### TGR ADDITION ####################
+	lawgroup_legislative_process = {
+		law_advisory_parliament_only = neutral
+		law_restricted_parliamentary_authority = approve
+		law_chamber_of_deputies = neutral
+		law_unicameral_parliamentary_system = disapprove
+		law_bicameral_parliamentary_system = disapprove
+	}
+
+	lawgroup_governance_principles = {
+		law_theocracy = strongly_disapprove
+		law_council_republic = strongly_disapprove
+		law_monarchy = strongly_disapprove
+		law_parliamentary_republic = neutral
+		law_corporate_state = neutral
+		law_presidential_republic = approve
+	}
+
+	lawgroup_church_and_state = {
+		law_state_religion = strongly_disapprove
+		law_freedom_of_conscience = disapprove
+		law_total_separation = approve
+		law_state_atheism = strongly_approve
+	}
+
+	lawgroup_bureaucracy = {
+		law_appointed_bureaucrats = strongly_approve
+		law_elected_bureaucrats = disapprove
+		law_hereditary_bureaucrats = strongly_disapprove
+	}
+	
+	#################### TGR ADDITION ####################
+	lawgroup_centralization = {
+		law_economic_decentralism = disapprove
+		law_administrative_decentralism = disapprove			
+		law_local_autonomies = neutral
+		law_administrative_centralism = approve
+		law_economic_centralism = disapprove
+	}
+	
+	#################### TGR ADDITION ####################
+	lawgroup_foreign_policy = {
+		foreign_policy_no_focus = disapprove
+		foreign_policy_diplomatic_embassies = approve			
+		foreign_policy_authoritarian_representation = approve
+		foreign_policy_military_expansionism = disapprove
+		foreign_policy_foreign_investments = neutral
+	}
+}
+
+REPLACE_OR_CREATE:ideology_land_reformer_movement = {
+	icon = "gfx/interface/icons/ideology_icons/land_reformer.dds"
+
+	lawgroup_taxation = {
+		law_land_based_taxation = strongly_disapprove
+		law_consumption_based_taxation = neutral
+		law_per_capita_based_taxation = neutral
+		law_proportional_taxation = neutral
+		law_graduated_taxation = neutral
+	}
+
+	lawgroup_land_reform = {
+		law_serfdom = strongly_disapprove
+		law_tenant_farmers = disapprove
+		law_commercialized_agriculture = neutral
+		law_homesteading = approve
+		law_collectivized_agriculture = approve
+	}
+	
+	#################### TGR ADDITION ####################
+	lawgroup_economic_incentives_primary = {
+		economic_incentives_no_focus_primary = neutral
+		economic_incentives_agricolture = strongly_approve
+		economic_incentives_plantation = approve
+		economic_incentives_fishing = approve
+	}
+	
+	#################### TGR ADDITION ####################
+	lawgroup_economic_incentives_secondary = {
+		economic_incentives_no_focus_secondary = approve
+		economic_incentives_extracting_mining = disapprove
+		economic_incentives_extracting_logging = disapprove
+		economic_incentives_extracting_oil = disapprove
+	}
+	
+	#################### TGR ADDITION ####################
+	lawgroup_environment = {
+		law_no_environment_regulations = strongly_disapprove			
+		law_minimum_environment_regulations = neutral
+		law_standard_environment_regulations = approve
+		law_eco_environment_regulations = strongly_approve	
+	}
+	
+	#################### TGR ADDITION ####################
+	lawgroup_centralization = {
+		law_economic_decentralism = approve
+		law_administrative_decentralism = approve			
+		law_local_autonomies = neutral
+		law_administrative_centralism = disapprove
+		law_economic_centralism = strongly_disapprove
+	}
+}
+
+
+REPLACE_OR_CREATE:ideology_ethno_nationalist_movement = {
+	icon = "gfx/interface/icons/ideology_icons/ethno_nationalist.dds"
+
+	lawgroup_citizenship = {
+		law_ethnostate = strongly_approve
+		law_national_supremacy = approve
+		law_racial_segregation = approve
+		law_cultural_exclusion = disapprove
+		law_multicultural = strongly_disapprove
+	}
+
+	lawgroup_migration = {
+		law_migration_controls = strongly_approve
+		law_closed_borders = approve
+		law_no_migration_controls = disapprove
+	}
+	
+	#################### TGR ADDITION ####################
+	lawgroup_economic_incentives_public = {
+		economic_incentives_no_focus_public = neutral
+		economic_incentives_services = strongly_approve
+		#economic_incentives_university = strongly_approve
+		economic_incentives_military = approve
+	}
+	
+	#################### TGR ADDITION ####################
+	lawgroup_foreign_policy = {
+		foreign_policy_no_focus = disapprove
+		foreign_policy_diplomatic_embassies = approve			
+		foreign_policy_authoritarian_representation = approve
+		foreign_policy_military_expansionism = neutral
+		#foreign_policy_foreign_investments = neutral
+	}
+	
+	#################### TGR ADDITION ####################
+	lawgroup_centralization = {
+		#law_economic_decentralism = neutral
+		law_administrative_decentralism = disapprove			
+		law_local_autonomies = neutral
+		law_administrative_centralism = approve
+		#law_economic_centralism = strongly_disapprove
+	}
+}

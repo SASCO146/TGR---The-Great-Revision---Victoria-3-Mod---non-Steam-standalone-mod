@@ -1,0 +1,4 @@
+﻿REPLACE_OR_CREATE:great_revision_uk_start_company = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	country_max_companies_add = 1
+}

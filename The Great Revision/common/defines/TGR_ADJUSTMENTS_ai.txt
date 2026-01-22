@@ -1,0 +1,3 @@
+﻿NAI = {
+	REFORM_GOVERNMENT_MONTHS_BETWEEN_CHANGES = 12									#30 		# If the AI doesn't have elections, it won't consider changing government composition more often than this to avoid lots of radicals
+}

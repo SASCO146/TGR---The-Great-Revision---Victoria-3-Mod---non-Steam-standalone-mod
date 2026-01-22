@@ -1,0 +1,420 @@
+﻿##### Banks Agreement Act #####
+REPLACE_OR_CREATE:tgr_loans_button_1 = {
+	name = "tgr_loans_button_1"
+	desc = "tgr_loans_button_1_desc"
+
+	visible = { 
+		NOT = {
+			is_subject = yes
+		}
+	}
+
+	possible = {
+		has_technology_researched = banking
+		NOT = {
+			has_modifier = tgr_loans_button_1_modifier
+		}
+	}
+	
+	ai_chance = {
+		value = 1000
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = tgr_loans_button_1_modifier_tooltip
+		}
+		add_modifier = {
+			name = tgr_loans_button_1_modifier
+			months = 60
+		}
+	}
+}
+
+##### Interventionism Act #####
+REPLACE_OR_CREATE:tgr_loans_button_4 = {
+	name = "tgr_loans_button_4"
+	desc = "tgr_loans_button_4_desc"
+
+	visible = { 
+		NOT = {
+			is_subject = yes
+		}
+	}
+
+	possible = {
+		has_technology_researched = banking
+		OR = {
+			is_player = no
+			AND = {
+				is_player = yes
+				has_law_or_variant = law_type:law_interventionism
+			}
+		}		
+		NOT = {
+			has_modifier = tgr_loans_button_4_modifier
+			has_modifier = tgr_loans_button_7_modifier
+		}
+	}
+	
+	#TRIGGER FOR AI: THE GOAL IS TO KEEP UNDER CONTROL THE OVERPRODUCTION OF COUNTRIES
+	#IF INVESTMENT POOL NET INCOME IS >200k AI CAN USE THIS ACTION TO DECREASE THE INVESTMENTS FROM ARISTOCRATS AND CAPITALISTS. THIS MAKE THEM INVEST LESS, AND SPEND MORE OF THEIR INCOME ON OTHER GOODS.
+	#ON THE OTHER WAY, LESS MONEY INTO THE INVESTMENT POOL MEANS LESS NEW CONSTRUCTION, SO THE ECONOMY SHOULD HAVE TIME TO ASSEST ITSELF
+	ai_chance = {
+		value = 0	
+		if = {
+			limit = {
+				OR = {
+					investment_pool >= 15000000 # £15M	
+					AND = {
+						# £5M and after 1876
+						game_date > 1876.1.1
+						investment_pool >= 5000000 
+					}
+				}
+			}
+			add = 9999
+		}
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = tgr_loans_button_4_modifier_tooltip_1
+		}
+		add_modifier = {
+			name = tgr_loans_button_4_modifier
+			months = 60
+		}
+	}
+}
+
+##### Encourages Domestic Investment #####
+REPLACE_OR_CREATE:tgr_loans_button_7 = {
+	name = "tgr_loans_button_7"
+	desc = "tgr_loans_button_7_desc"
+
+	visible = { 
+		NOT = {
+			is_subject = yes
+		}
+	}
+
+	possible = {
+		has_technology_researched = banking
+		OR = {
+			is_player = no
+			AND = {
+				is_player = yes
+				OR = {
+					has_law_or_variant = law_type:law_interventionism
+					has_law_or_variant = law_type:law_command_economy
+				}
+			}
+		}		
+		NOT = {
+			has_modifier = tgr_loans_button_4_modifier
+			has_modifier = tgr_loans_button_7_modifier
+			has_modifier = tgr_loans_button_8_modifier
+		}
+	}
+	
+	#TRIGGER FOR AI: THE GOAL IS TO KEEP UNDER CONTROL THE OVERPRODUCTION OF COUNTRIES
+	#IF INVESTMENT POOL NET INCOME IS >200k AI CAN USE THIS ACTION TO DECREASE THE INVESTMENTS FROM ARISTOCRATS AND CAPITALISTS. THIS MAKE THEM INVEST LESS, AND SPEND MORE OF THEIR INCOME ON OTHER GOODS.
+	#ON THE OTHER WAY, LESS MONEY INTO THE INVESTMENT POOL MEANS LESS NEW CONSTRUCTION, SO THE ECONOMY SHOULD HAVE TIME TO ASSEST ITSELF
+	ai_chance = {
+		value = 0
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = tgr_loans_button_7_modifier_tooltip_1
+		}
+		add_modifier = {
+			name = tgr_loans_button_7_modifier
+			months = 60
+		}
+	}
+}
+
+##### Encourages Domestic Consumption #####
+REPLACE_OR_CREATE:tgr_loans_button_8 = {
+	name = "tgr_loans_button_8"
+	desc = "tgr_loans_button_8_desc"
+
+	visible = { 
+		NOT = {
+			is_subject = yes
+		}
+	}
+
+	possible = {
+		has_technology_researched = banking
+		OR = {
+			is_player = no
+			AND = {
+				is_player = yes
+				OR = {
+					has_law_or_variant = law_type:law_interventionism
+					has_law_or_variant = law_type:law_command_economy
+				}
+			}
+		}		
+		NOT = {
+			has_modifier = tgr_loans_button_7_modifier
+			has_modifier = tgr_loans_button_8_modifier
+		}
+	}
+	
+	#TRIGGER FOR AI: THE GOAL IS TO KEEP UNDER CONTROL THE OVERPRODUCTION OF COUNTRIES
+	#IF INVESTMENT POOL NET INCOME IS >200k AI CAN USE THIS ACTION TO DECREASE THE INVESTMENTS FROM ARISTOCRATS AND CAPITALISTS. THIS MAKE THEM INVEST LESS, AND SPEND MORE OF THEIR INCOME ON OTHER GOODS.
+	#ON THE OTHER WAY, LESS MONEY INTO THE INVESTMENT POOL MEANS LESS NEW CONSTRUCTION, SO THE ECONOMY SHOULD HAVE TIME TO ASSEST ITSELF
+	ai_chance = {
+		value = 0	
+		if = {
+			limit = {
+				OR = {
+					investment_pool >= 15000000 # £15M
+					AND = {
+						# £5M and after 1886
+						game_date > 1876.1.1
+						investment_pool >= 5000000 
+					}
+					# we make a list of "checkpoints" for AI to give breath to the global economy to absorb the overproduction
+					#AND = {
+					#	game_date > 1846.1.1 
+					#	game_date < 1851.1.1 
+					#}
+					#AND = {
+					#	game_date > 1861.1.1 
+					#	game_date < 1866.1.1
+					#}
+				}
+			}
+			add = 9999
+		}
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = tgr_loans_button_8_modifier_tooltip_1
+		}
+		add_modifier = {
+			name = tgr_loans_button_8_modifier
+			months = 60
+		}
+	}
+}
+
+
+##### Issue small Government Bonds #####
+REPLACE_OR_CREATE:tgr_loans_button_2 = {
+	name = "tgr_loans_button_2"
+	desc = "tgr_loans_button_2_desc"
+
+	visible = { 
+		NOT = {
+			is_subject = yes
+		}
+	}
+
+	possible = {
+		has_technology_researched = central_banking
+		NOT = {
+			has_modifier = tgr_loans_button_2_modifier
+		}
+	}
+	
+	ai_chance = {
+		value = 0
+		
+		if = {
+			limit = {
+				NOT = {
+					has_modifier = tgr_loans_button_2_interest_modifier
+				}
+				AND = {
+					scaled_gold_reserves < 0.35
+					is_at_war = yes
+				}
+			}
+			add = 1000
+		}
+		
+	}
+
+	effect = {
+		add_treasury = great_revision_international_loans_tgr_loans_button_2_value
+		custom_tooltip = {
+			text = tgr_loans_button_2_modifier_tooltip_1
+		}
+		custom_tooltip = {
+			text = tgr_loans_button_2_modifier_tooltip_2
+		}
+		add_modifier = {
+			name = tgr_loans_button_2_modifier
+			months = 12
+		}
+		add_modifier = {
+			name = tgr_loans_button_2_interest_modifier
+			multiplier = great_revision_international_loans_tgr_loans_button_2_interest_value
+			months = 120
+		}
+	}
+}
+
+##### Issue big Government Bonds #####
+REPLACE_OR_CREATE:tgr_loans_button_6 = {
+	name = "tgr_loans_button_6"
+	desc = "tgr_loans_button_6_desc"
+
+	visible = { 
+		NOT = {
+			is_subject = yes
+		}
+	}
+
+	possible = {
+		has_technology_researched = central_banking
+		NOT = {
+			has_modifier = tgr_loans_button_6_modifier
+		}
+	}
+	
+	ai_chance = {
+		value = 0
+		
+		if = {
+			limit = {
+				NOT = {
+					has_modifier = tgr_loans_button_6_interest_modifier
+				}
+				AND = {
+					OR = {
+						scaled_gold_reserves < 0.25
+						scaled_debt > 0
+					}
+					is_at_war = yes
+				}
+			}
+			add = 1000
+		}
+		
+	}
+
+	effect = {
+		add_treasury = great_revision_international_loans_tgr_loans_button_6_value
+		custom_tooltip = {
+			text = tgr_loans_button_6_modifier_tooltip_1
+		}
+		custom_tooltip = {
+			text = tgr_loans_button_6_modifier_tooltip_2
+		}
+		add_modifier = {
+			name = tgr_loans_button_6_modifier
+			months = 12
+		}
+		add_modifier = {
+			name = tgr_loans_button_6_interest_modifier
+			multiplier = great_revision_international_loans_tgr_loans_button_6_interest_value
+			months = 120
+		}
+	}
+}
+
+##### Institute Credit Department #####
+REPLACE_OR_CREATE:tgr_loans_button_3 = {
+	name = "tgr_loans_button_3"
+	desc = "tgr_loans_button_3_desc"
+
+	visible = { 
+		NOT = {
+			is_subject = yes
+		}
+	}
+
+	possible = {
+		has_technology_researched = mutual_funds
+		NOT = {	has_modifier = tgr_loans_button_3_modifier_trigger }
+	}
+	
+	ai_chance = {
+		value = 0
+		
+		if = {
+			limit = {
+				scaled_gold_reserves > 0.30
+			}
+			
+			add = 1000
+		}
+		
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = tgr_loans_button_3_modifier_tooltip_1
+		}
+		custom_tooltip = {
+			text = tgr_loans_button_3_modifier_tooltip_2
+		}
+		custom_tooltip = {
+			text = tgr_loans_button_3_modifier_tooltip_3
+		}
+		root = {
+			save_scope_as = possible_lender
+		}
+		add_modifier = {
+			name = tgr_loans_button_3_modifier_trigger
+			months = 120
+		}
+	}
+}
+
+##### Institute Debit Department #####
+REPLACE_OR_CREATE:tgr_loans_button_5 = {
+	name = "tgr_loans_button_5"
+	desc = "tgr_loans_button_5_desc"
+
+	visible = { 
+		NOT = {
+			is_subject = yes
+		}
+	}
+
+	possible = {
+		has_technology_researched = mutual_funds
+		NOT = {	has_modifier = tgr_loans_button_5_modifier_trigger }
+	}
+	
+	ai_chance = {
+		value = 0
+		
+		if = {
+			limit = {
+				scaled_debt > 0
+			}
+			
+			add = 1000
+		}
+		
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = tgr_loans_button_5_modifier_tooltip_1
+		}
+		custom_tooltip = {
+			text = tgr_loans_button_5_modifier_tooltip_2
+		}
+		custom_tooltip = {
+			text = tgr_loans_button_5_modifier_tooltip_3
+		}
+		root = {
+			save_scope_as = possible_applicant
+		}
+		add_modifier = {
+			name = tgr_loans_button_5_modifier_trigger
+			months = 120
+		}
+	}
+}

@@ -1,0 +1,738 @@
+﻿namespace = great_revision_events_core_return
+
+#FRANCE CORE RETURN
+great_revision_events_core_return.1 = {
+	type = country_event
+	placement = ROOT
+	
+
+	title = great_revision_events_core_return.1.t
+	desc = great_revision_events_core_return.1.d
+	flavor = great_revision_events_core_return.1.f
+
+	event_image = {
+		video = "middleeast_courtroom_upheaval"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+
+	trigger = {
+		is_player = no
+		game_date > 1846.1.1
+		exists = c:FRA
+		NOT = { this = c:FRA }
+		NOT = { has_modifier = refused_to_return_core_modifier }
+		OR = {
+			owns_entire_state_region = STATE_PROVENCE
+			owns_entire_state_region = STATE_NORMANDY
+			owns_entire_state_region = STATE_LANGUEDOC
+			owns_entire_state_region = STATE_RHONE
+			owns_entire_state_region = STATE_FRENCH_LOW_COUNTRIES
+			owns_entire_state_region = STATE_PICARDY
+			owns_entire_state_region = STATE_POITOU
+			owns_entire_state_region = STATE_GUYENNE
+			owns_entire_state_region = STATE_AUVERGNE_LIMOUSIN
+			owns_entire_state_region = STATE_BRITTANY
+			owns_entire_state_region = STATE_BURGUNDY
+			owns_entire_state_region = STATE_CHAMPAGNE
+			owns_entire_state_region = STATE_FRANCHE_COMTE
+			owns_entire_state_region = STATE_LORRAINE
+			owns_entire_state_region = STATE_AQUITAINE
+			owns_entire_state_region = STATE_MAINE_ANJOU
+			owns_entire_state_region = STATE_ORLEANS
+			owns_entire_state_region = STATE_ILE_DE_FRANCE
+			owns_entire_state_region = STATE_CORSICA
+			owns_entire_state_region = STATE_SAVOY
+		}
+	}
+	
+	immediate = {		
+		random_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_PROVENCE
+					state_region = s:STATE_NORMANDY
+					state_region = s:STATE_LANGUEDOC
+					state_region = s:STATE_RHONE
+					state_region = s:STATE_FRENCH_LOW_COUNTRIES
+					state_region = s:STATE_PICARDY
+					state_region = s:STATE_POITOU
+					state_region = s:STATE_GUYENNE
+					state_region = s:STATE_AUVERGNE_LIMOUSIN
+					state_region = s:STATE_BRITTANY
+					state_region = s:STATE_BURGUNDY
+					state_region = s:STATE_CHAMPAGNE
+					state_region = s:STATE_FRANCHE_COMTE
+					state_region = s:STATE_LORRAINE
+					state_region = s:STATE_AQUITAINE
+					state_region = s:STATE_MAINE_ANJOU
+					state_region = s:STATE_ORLEANS
+					state_region = s:STATE_ILE_DE_FRANCE
+					state_region = s:STATE_CORSICA
+					state_region = s:STATE_SAVOY
+				}
+			}
+			save_scope_as = french_core_territories
+		}
+		c:FRA = { save_scope_as = french_core_owner }
+	}	
+
+	option = {
+		name = great_revision_events_core_return.1.a
+		default_option = yes 
+		ai_chance = {
+			base = 100
+		}
+		scope:french_core_territories = {
+			set_state_owner = scope:french_core_owner
+			set_state_type = incorporated
+		}
+	}
+	
+	option = {
+		name = great_revision_events_core_return.1.b
+		add_modifier = {
+			name = refused_to_return_core_modifier
+			months = 60
+		}
+	}
+}
+
+#JAPAN CORE RETURN
+great_revision_events_core_return.2 = {
+	type = country_event
+	placement = ROOT
+	
+
+	title = great_revision_events_core_return.2.t
+	desc = great_revision_events_core_return.2.d
+	flavor = great_revision_events_core_return.2.f
+
+	event_image = {
+		video = "middleeast_courtroom_upheaval"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+
+	trigger = {
+		is_player = no
+		game_date > 1870.1.1
+		exists = c:JAP
+		NOT = { this = c:JAP }
+		NOT = { has_modifier = refused_to_return_core_modifier }
+		OR = {
+			owns_entire_state_region = STATE_SAKHALIN
+			owns_entire_state_region = STATE_HOKKAIDO
+			owns_entire_state_region = STATE_TOHOKU
+			owns_entire_state_region = STATE_KANTO
+			owns_entire_state_region = STATE_CHUBU
+			owns_entire_state_region = STATE_KANSAI
+			owns_entire_state_region = STATE_KYUSHU
+			owns_entire_state_region = STATE_RYUKYU_ISLANDS
+			owns_entire_state_region = STATE_SHIKOKU
+			owns_entire_state_region = STATE_WEST_MICRONESIA
+			owns_entire_state_region = STATE_EAST_MICRONESIA
+			owns_entire_state_region = STATE_FORMOSA
+		}
+	}
+	
+	immediate = {		
+		random_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_SAKHALIN
+					state_region = s:STATE_HOKKAIDO
+					state_region = s:STATE_TOHOKU
+					state_region = s:STATE_KANTO
+					state_region = s:STATE_CHUBU
+					state_region = s:STATE_KANSAI
+					state_region = s:STATE_KYUSHU
+					state_region = s:STATE_RYUKYU_ISLANDS
+					state_region = s:STATE_SHIKOKU
+					state_region = s:STATE_WEST_MICRONESIA
+					state_region = s:STATE_EAST_MICRONESIA
+					state_region = s:STATE_FORMOSA
+				}
+			}
+			save_scope_as = japan_core_territories
+		}
+		c:JAP = { save_scope_as = japan_core_owner }
+	}	
+
+	option = {
+		name = great_revision_events_core_return.2.a
+		default_option = yes 
+		ai_chance = {
+			base = 100
+		}
+		scope:japan_core_territories = {
+			set_state_owner = scope:japan_core_owner
+			set_state_type = incorporated
+		}
+	}
+	
+	option = {
+		name = great_revision_events_core_return.2.b
+		add_modifier = {
+			name = refused_to_return_core_modifier
+			months = 60
+		}
+	}
+}
+
+#AUSTRIA CORE RETURN
+great_revision_events_core_return.3 = {
+	type = country_event
+	placement = ROOT
+	
+
+	title = great_revision_events_core_return.3.t
+	desc = great_revision_events_core_return.3.d
+	flavor = great_revision_events_core_return.3.f
+
+	event_image = {
+		video = "middleeast_courtroom_upheaval"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+
+	trigger = {
+		is_player = no
+		is_player = no
+		game_date > 1846.1.1
+		exists = c:AUS
+		NOT = { this = c:AUS }
+		NOT = { has_modifier = refused_to_return_core_modifier }
+		OR = {
+			owns_entire_state_region = STATE_BOHEMIA
+			owns_entire_state_region = STATE_MORAVIA
+			owns_entire_state_region = STATE_BUKOVINA
+			owns_entire_state_region = STATE_EAST_GALICIA
+			owns_entire_state_region = STATE_DALMATIA
+			owns_entire_state_region = STATE_ISTRIA
+			owns_entire_state_region = STATE_STYRIA
+			owns_entire_state_region = STATE_TYROL
+			owns_entire_state_region = STATE_AUSTRIA
+			owns_entire_state_region = STATE_SOUTH_TYROL
+			owns_entire_state_region = STATE_SLOVENIA
+			owns_entire_state_region = STATE_TRANSDANUBIA
+			owns_entire_state_region = STATE_SLOVAKIA
+			owns_entire_state_region = STATE_CENTRAL_HUNGARY
+			owns_entire_state_region = STATE_DELVIDEK
+			owns_entire_state_region = STATE_BEKES
+			owns_entire_state_region = STATE_BANAT
+			owns_entire_state_region = STATE_SOUTHERN_TRANSYLVANIA
+			owns_entire_state_region = STATE_NORTHERN_TRANSYLVANIA
+			owns_entire_state_region = STATE_RUTHENIA
+			owns_entire_state_region = STATE_CROATIA
+			owns_entire_state_region = STATE_BOSNIA
+			owns_entire_state_region = STATE_SLAVONIA
+		}
+	}
+	
+	immediate = {		
+		random_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_BOHEMIA
+					state_region = s:STATE_MORAVIA
+					state_region = s:STATE_BUKOVINA
+					state_region = s:STATE_EAST_GALICIA
+					state_region = s:STATE_DALMATIA
+					state_region = s:STATE_ISTRIA
+					state_region = s:STATE_STYRIA
+					state_region = s:STATE_TYROL
+					state_region = s:STATE_AUSTRIA
+					state_region = s:STATE_SOUTH_TYROL
+					state_region = s:STATE_SLOVENIA
+					state_region = s:STATE_TRANSDANUBIA
+					state_region = s:STATE_SLOVAKIA
+					state_region = s:STATE_CENTRAL_HUNGARY
+					state_region = s:STATE_DELVIDEK
+					state_region = s:STATE_BEKES
+					state_region = s:STATE_BANAT
+					state_region = s:STATE_SOUTHERN_TRANSYLVANIA
+					state_region = s:STATE_NORTHERN_TRANSYLVANIA
+					state_region = s:STATE_RUTHENIA
+					state_region = s:STATE_CROATIA
+					state_region = s:STATE_BOSNIA
+					state_region = s:STATE_SLAVONIA
+				}
+			}
+			save_scope_as = austria_core_territories
+		}
+		c:AUS = { save_scope_as = austria_core_owner }
+	}	
+
+	option = {
+		name = great_revision_events_core_return.3.a
+		default_option = yes 
+		ai_chance = {
+			base = 100
+		}
+		scope:austria_core_territories = {
+			set_state_owner = scope:austria_core_owner
+			set_state_type = incorporated
+		}
+	}
+	
+	option = {
+		name = great_revision_events_core_return.3.b
+		add_modifier = {
+			name = refused_to_return_core_modifier
+			months = 60
+		}
+	}
+}
+
+#SPAIN CORE RETURN
+great_revision_events_core_return.4 = {
+	type = country_event
+	placement = ROOT
+	
+
+	title = great_revision_events_core_return.4.t
+	desc = great_revision_events_core_return.4.d
+	flavor = great_revision_events_core_return.4.f
+
+	event_image = {
+		video = "middleeast_courtroom_upheaval"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+
+	trigger = {
+		is_player = no
+		game_date > 1846.1.1
+		exists = c:SPA
+		NOT = { this = c:SPA }
+		NOT = { has_modifier = refused_to_return_core_modifier }
+		OR = {
+			owns_entire_state_region = STATE_LOWER_ANDALUSIA
+			owns_entire_state_region = STATE_GALICIA
+			owns_entire_state_region = STATE_ASTURIAS
+			owns_entire_state_region = STATE_OLD_CASTILE
+			owns_entire_state_region = STATE_ARAGON
+			owns_entire_state_region = STATE_CATALONIA
+			owns_entire_state_region = STATE_BALEARIC_ISLANDS
+			owns_entire_state_region = STATE_AL_RIF
+			owns_entire_state_region = STATE_CANARY_ISLANDS
+			owns_entire_state_region = STATE_UPPER_ANDALUSIA
+			owns_entire_state_region = STATE_EXTREMADURA
+			owns_entire_state_region = STATE_VALENCIA
+			owns_entire_state_region = STATE_NEW_CASTILE
+			owns_entire_state_region = STATE_MURCIA
+			owns_entire_state_region = STATE_LEON
+		}
+	}
+	
+	immediate = {		
+		random_scope_state = {
+			limit = {
+				OR = {					
+					state_region = s:STATE_LOWER_ANDALUSIA
+					state_region = s:STATE_GALICIA
+					state_region = s:STATE_ASTURIAS
+					state_region = s:STATE_OLD_CASTILE
+					state_region = s:STATE_ARAGON
+					state_region = s:STATE_CATALONIA
+					state_region = s:STATE_BALEARIC_ISLANDS
+					state_region = s:STATE_AL_RIF
+					state_region = s:STATE_CANARY_ISLANDS
+					state_region = s:STATE_UPPER_ANDALUSIA
+					state_region = s:STATE_EXTREMADURA
+					state_region = s:STATE_VALENCIA
+					state_region = s:STATE_NEW_CASTILE
+					state_region = s:STATE_MURCIA
+					state_region = s:STATE_LEON
+				}
+			}
+			save_scope_as = spain_core_territories
+		}
+		c:SPA = { save_scope_as = spain_core_owner }
+	}	
+
+	option = {
+		name = great_revision_events_core_return.4.a
+		default_option = yes 
+		ai_chance = {
+			base = 100
+		}
+		scope:spain_core_territories = {
+			set_state_owner = scope:spain_core_owner
+			set_state_type = incorporated
+		}
+	}
+	
+	option = {
+		name = great_revision_events_core_return.4.b
+		add_modifier = {
+			name = refused_to_return_core_modifier
+			months = 60
+		}
+	}
+}
+
+#PORTUGHESE CORE RETURN
+great_revision_events_core_return.5 = {
+	type = country_event
+	placement = ROOT
+	
+
+	title = great_revision_events_core_return.5.t
+	desc = great_revision_events_core_return.5.d
+	flavor = great_revision_events_core_return.5.f
+
+	event_image = {
+		video = "middleeast_courtroom_upheaval"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+
+	trigger = {
+		is_player = no
+		game_date > 1846.1.1
+		exists = c:POR
+		NOT = { this = c:POR }
+		NOT = { has_modifier = refused_to_return_core_modifier }
+		OR = {
+			owns_entire_state_region = STATE_BEIRA
+			owns_entire_state_region = STATE_ESTREMADURA
+			owns_entire_state_region = STATE_ALENTEJO
+		}
+	}
+	
+	immediate = {		
+		random_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_BEIRA
+					state_region = s:STATE_ESTREMADURA
+					state_region = s:STATE_ALENTEJO
+				}
+			}
+			save_scope_as = portugal_core_territories
+		}
+		c:POR = { save_scope_as = portugal_core_owner }
+	}	
+
+	option = {
+		name = great_revision_events_core_return.5.a
+		default_option = yes 
+		ai_chance = {
+			base = 100
+		}
+		scope:portugal_core_territories = {
+			set_state_owner = scope:portugal_core_owner
+			set_state_type = incorporated
+		}
+	}
+	
+	option = {
+		name = great_revision_events_core_return.5.b
+		add_modifier = {
+			name = refused_to_return_core_modifier
+			months = 60
+		}
+	}
+}
+
+#ITALIAN CORE RETURN
+great_revision_events_core_return.6 = {
+	type = country_event
+	placement = ROOT
+	
+
+	title = great_revision_events_core_return.6.t
+	desc = great_revision_events_core_return.6.d
+	flavor = great_revision_events_core_return.6.f
+
+	event_image = {
+		video = "middleeast_courtroom_upheaval"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+
+	trigger = {
+		is_player = no
+		game_date > 1870.1.1
+		exists = c:ITA
+		NOT = { this = c:ITA }
+		NOT = { has_modifier = refused_to_return_core_modifier }
+		OR = {
+			owns_entire_state_region = STATE_EMILIA
+			owns_entire_state_region = STATE_LOMBARDY
+			owns_entire_state_region = STATE_VENETIA
+			owns_entire_state_region = STATE_TUSCANY
+			owns_entire_state_region = STATE_ROMAGNA
+			owns_entire_state_region = STATE_PIEDMONT
+			owns_entire_state_region = STATE_UMBRIA
+			owns_entire_state_region = STATE_ABRUZZO
+			owns_entire_state_region = STATE_CAMPANIA
+			owns_entire_state_region = STATE_CALABRIA
+			owns_entire_state_region = STATE_APULIA
+			owns_entire_state_region = STATE_SICILY
+			owns_entire_state_region = STATE_SARDINIA
+			owns_entire_state_region = STATE_LAZIO
+		}
+	}
+	
+	immediate = {		
+		random_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_EMILIA
+					state_region = s:STATE_LOMBARDY
+					state_region = s:STATE_VENETIA
+					state_region = s:STATE_TUSCANY
+					state_region = s:STATE_ROMAGNA
+					state_region = s:STATE_PIEDMONT
+					state_region = s:STATE_UMBRIA
+					state_region = s:STATE_ABRUZZO
+					state_region = s:STATE_CAMPANIA
+					state_region = s:STATE_CALABRIA
+					state_region = s:STATE_APULIA
+					state_region = s:STATE_SICILY
+					state_region = s:STATE_SARDINIA
+					state_region = s:STATE_LAZIO
+				}
+			}
+			save_scope_as = italy_core_territories
+		}
+		c:ITA = { save_scope_as = italy_core_owner }
+	}	
+
+	option = {
+		name = great_revision_events_core_return.6.a
+		default_option = yes 
+		ai_chance = {
+			base = 100
+		}
+		scope:italy_core_territories = {
+			set_state_owner = scope:italy_core_owner
+			set_state_type = incorporated
+		}
+	}
+	
+	option = {
+		name = great_revision_events_core_return.6.b
+		add_modifier = {
+			name = refused_to_return_core_modifier
+			months = 60
+		}
+	}
+}
+
+
+#GERMAN CORE RETURN
+great_revision_events_core_return.7 = {
+	type = country_event
+	placement = ROOT
+	
+
+	title = great_revision_events_core_return.7.t
+	desc = great_revision_events_core_return.7.d
+	flavor = great_revision_events_core_return.7.f
+
+	event_image = {
+		video = "middleeast_courtroom_upheaval"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+
+	trigger = {
+		is_player = no
+		game_date > 1870.1.1
+		exists = c:GER
+		NOT = { this = c:GER }
+		NOT = { has_modifier = refused_to_return_core_modifier }
+		OR = {
+			owns_entire_state_region = STATE_SCHLESWIG_HOLSTEIN
+			owns_entire_state_region = STATE_POSEN
+			owns_entire_state_region = STATE_POMERANIA
+			owns_entire_state_region = STATE_WEST_PRUSSIA
+			owns_entire_state_region = STATE_LOWER_SILESIA
+			owns_entire_state_region = STATE_UPPER_SILESIA
+			owns_entire_state_region = STATE_EAST_PRUSSIA
+			owns_entire_state_region = STATE_ELBE
+			owns_entire_state_region = STATE_HANNOVER
+			owns_entire_state_region = STATE_RHINELAND
+			owns_entire_state_region = STATE_NORTH_RHINE
+			owns_entire_state_region = STATE_HESSE
+			owns_entire_state_region = STATE_SAXONY
+			owns_entire_state_region = STATE_ANHALT
+			owns_entire_state_region = STATE_BRUNSWICK
+			owns_entire_state_region = STATE_MECKLENBURG
+			owns_entire_state_region = STATE_WESTPHALIA
+			owns_entire_state_region = STATE_WURTTEMBERG
+			owns_entire_state_region = STATE_BADEN
+			owns_entire_state_region = STATE_FRANCONIA
+			owns_entire_state_region = STATE_BAVARIA
+			
+		}
+	}
+	
+	immediate = {		
+		random_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_SCHLESWIG_HOLSTEIN
+					state_region = s:STATE_POSEN
+					state_region = s:STATE_POMERANIA
+					state_region = s:STATE_WEST_PRUSSIA
+					state_region = s:STATE_LOWER_SILESIA
+					state_region = s:STATE_UPPER_SILESIA
+					state_region = s:STATE_EAST_PRUSSIA
+					state_region = s:STATE_ELBE
+					state_region = s:STATE_HANNOVER
+					state_region = s:STATE_RHINELAND
+					state_region = s:STATE_NORTH_RHINE
+					state_region = s:STATE_HESSE
+					state_region = s:STATE_SAXONY
+					state_region = s:STATE_ANHALT
+					state_region = s:STATE_BRUNSWICK
+					state_region = s:STATE_MECKLENBURG
+					state_region = s:STATE_WESTPHALIA
+					state_region = s:STATE_WURTTEMBERG
+					state_region = s:STATE_BADEN
+					state_region = s:STATE_FRANCONIA
+					state_region = s:STATE_BAVARIA
+				}
+			}
+			save_scope_as = german_core_territories
+		}
+		c:GER = { save_scope_as = german_core_owner }
+	}	
+
+	option = {
+		name = great_revision_events_core_return.7.a
+		default_option = yes 
+		ai_chance = {
+			base = 100
+		}
+		scope:german_core_territories = {
+			set_state_owner = scope:german_core_owner
+			set_state_type = incorporated
+		}
+	}
+	
+	option = {
+		name = great_revision_events_core_return.7.b
+		add_modifier = {
+			name = refused_to_return_core_modifier
+			months = 60
+		}
+	}
+}
+
+
+#RUSSIAN CORE RETURN
+great_revision_events_core_return.8 = {
+	type = country_event
+	placement = ROOT
+	
+
+	title = great_revision_events_core_return.8.t
+	desc = great_revision_events_core_return.8.d
+	flavor = great_revision_events_core_return.8.f
+
+	event_image = {
+		video = "middleeast_courtroom_upheaval"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+
+	trigger = {
+		is_player = no
+		game_date > 1870.1.1
+		exists = c:RUS
+		NOT = { this = c:RUS }
+		NOT = { has_modifier = refused_to_return_core_modifier }
+		OR = {
+			owns_entire_state_region = STATE_OUTER_MANCHURIA
+			owns_entire_state_region = STATE_AMUR
+			owns_entire_state_region = STATE_GREATER_POLAND
+			owns_entire_state_region = STATE_LESSER_POLAND
+			owns_entire_state_region = STATE_MAZOVIA
+			owns_entire_state_region = STATE_KAUNAS
+			owns_entire_state_region = STATE_TALINN
+			owns_entire_state_region = STATE_TARTU
+			owns_entire_state_region = STATE_RIGA
+			owns_entire_state_region = STATE_COURLAND
+			
+		}
+	}
+	
+	immediate = {		
+		random_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_OUTER_MANCHURIA
+					state_region = s:STATE_AMUR
+					state_region = s:STATE_GREATER_POLAND
+					state_region = s:STATE_LESSER_POLAND
+					state_region = s:STATE_MAZOVIA
+					state_region = s:STATE_KAUNAS
+					state_region = s:STATE_TALINN
+					state_region = s:STATE_TARTU
+					state_region = s:STATE_RIGA
+					state_region = s:STATE_COURLAND
+				}
+			}
+			save_scope_as = russian_core_territories
+		}
+		c:RUS = { save_scope_as = russian_core_owner }
+	}	
+
+	option = {
+		name = great_revision_events_core_return.8.a
+		default_option = yes 
+		ai_chance = {
+			base = 100
+		}
+		scope:russian_core_territories = {
+			set_state_owner = scope:russian_core_owner
+			set_state_type = incorporated
+		}
+	}
+	
+	option = {
+		name = great_revision_events_core_return.8.b
+		add_modifier = {
+			name = refused_to_return_core_modifier
+			months = 60
+		}
+	}
+}

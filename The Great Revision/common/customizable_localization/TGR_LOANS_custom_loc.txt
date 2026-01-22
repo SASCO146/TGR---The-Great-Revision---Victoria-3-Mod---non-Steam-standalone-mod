@@ -1,0 +1,266 @@
+﻿great_revision_positive_cashflow_checkbox = {
+	type = country
+	text = {
+		trigger = {
+			weekly_net_fixed_income < 0
+		}
+		localization_key = great_revision_loans_unticked
+	}
+	text = {
+		trigger = {
+			weekly_net_fixed_income > 0
+		}
+		localization_key = great_revision_loans_ticked
+	}
+}
+
+great_revision_positive_investment_pool_cashflow_checkbox = {
+	type = country
+	text = {
+		trigger = {
+			investment_pool_net_income < 50000
+		}
+		localization_key = great_revision_loans_unticked
+	}
+	text = {
+		trigger = {
+			investment_pool_net_income >= 50000
+		}
+		localization_key = great_revision_loans_ticked
+	}
+}
+
+great_revision_infamy_checkbox = {
+	type = country
+	text = {
+		trigger = {
+			infamy >= 25
+		}
+		localization_key = great_revision_loans_unticked
+	}
+	text = {
+		trigger = {
+			infamy < 25
+		}
+		localization_key = great_revision_loans_ticked
+	}
+}
+
+great_revision_country_radicals_checkbox = {
+	type = country
+	text = {
+		trigger = {
+			any_scope_state = {
+				turmoil >= 0.2
+			}
+		}
+		localization_key = great_revision_loans_unticked
+	}
+	text = {
+		trigger = {
+			any_scope_state = {
+				turmoil < 0.2
+			}
+		}
+		localization_key = great_revision_loans_ticked
+	}
+}
+
+
+great_revision_no_slavery_countries_checkbox = {
+	type = country
+	text = {
+		trigger = {
+			has_law_or_variant = law_type:law_slavery_banned
+		}
+		localization_key = great_revision_loans_ticked
+	}
+	text = {
+		trigger = {
+			NOT = {
+				has_law_or_variant = law_type:law_slavery_banned
+			}
+		}
+		localization_key = great_revision_loans_unticked
+	}
+}
+
+great_revision_positive_cash_reserve_checkbox = {
+	type = country
+	text = {
+		trigger = {
+			NOT = {
+				scaled_gold_reserves > 0.25
+			}
+		}
+		localization_key = great_revision_loans_unticked
+	}
+	text = {
+		trigger = {
+			scaled_gold_reserves > 0.25
+		}
+		localization_key = great_revision_loans_ticked
+	}
+}
+
+great_revision_legittimacy_checkbox = {
+	type = country
+	text = {
+		trigger = {
+			NOT = {
+				government_legitimacy > 90
+			}
+		}
+		localization_key = great_revision_loans_unticked
+	}
+	text = {
+		trigger = {
+			government_legitimacy > 90
+		}
+		localization_key = great_revision_loans_ticked
+	}
+}
+
+great_revision_economic_system_checkbox = {
+	type = country
+	text = {
+		trigger = {
+			has_law_or_variant = law_type:law_traditionalism
+		}
+		localization_key = great_revision_loans_unticked
+	}
+	text = {
+		trigger = {
+			NOT = {
+				has_law_or_variant = law_type:law_traditionalism
+			}
+		}
+		localization_key = great_revision_loans_ticked
+	}
+}
+
+great_revision_trade_policy_checkbox = {
+	type = country
+	text = {
+		trigger = {
+			has_law_or_variant = law_type:law_isolationism
+		}
+		localization_key = great_revision_loans_unticked
+	}
+	text = {
+		trigger = {
+			NOT = {
+				has_law_or_variant = law_type:law_isolationism
+			}
+		}
+		localization_key = great_revision_loans_ticked
+	}
+}
+
+great_revision_debt_checkbox = {
+	type = country
+	text = {
+		trigger = {
+			NOT = {
+				scaled_debt < 0.25
+			}
+		}
+		localization_key = great_revision_loans_unticked
+	}
+	text = {
+		trigger = {
+			scaled_debt < 0.25
+		}
+		localization_key = great_revision_loans_ticked
+	}
+}
+
+great_revision_communist_countries_checkbox = {
+	type = country
+	text = {
+		trigger = {
+			has_law_or_variant = law_type:law_cooperative_ownership
+		}
+		localization_key = great_revision_loans_unticked
+	}
+	text = {
+		trigger = {
+			NOT = {
+				has_law_or_variant = law_type:law_cooperative_ownership
+			}
+		}
+		localization_key = great_revision_loans_ticked
+	}
+}
+
+great_revision_is_at_war_checkbox = {
+	type = country
+	text = {
+		trigger = {
+			is_at_war = yes
+		}
+		localization_key = great_revision_loans_unticked
+	}
+	text = {
+		trigger = {
+			is_at_war = no
+		}
+		localization_key = great_revision_loans_ticked
+	}
+}
+
+great_revision_no_autocratic_countries_checkbox = {
+	type = country
+	text = {
+		trigger = {
+			has_law_or_variant = law_type:law_autocracy
+		}
+		localization_key = great_revision_loans_unticked
+	}
+	text = {
+		trigger = {
+			NOT = {
+				has_law_or_variant = law_type:law_autocracy
+			}
+		}
+		localization_key = great_revision_loans_ticked
+	}
+}
+
+great_gdp_ranking_checkbox = {
+	type = country
+	text = {
+		trigger = {
+			gdp_ranking > 10 # Lower = better
+		}
+		localization_key = great_revision_loans_unticked
+	}
+	text = {
+		trigger = {
+			gdp_ranking <= 10 # Lower = better
+		}
+		localization_key = great_revision_loans_ticked
+	}
+}
+
+great_political_movement_radicalism_checkbox = {
+	type = country
+	text = {
+		trigger = {
+			any_political_movement = {
+		        political_movement_radicalism >= 0.25
+		    }
+		}
+		localization_key = great_revision_loans_unticked
+	}
+	text = {
+		trigger = {
+			NOT = {
+				any_political_movement = {
+					political_movement_radicalism >= 0.25
+				}
+			}
+		}
+		localization_key = great_revision_loans_ticked
+	}
+}

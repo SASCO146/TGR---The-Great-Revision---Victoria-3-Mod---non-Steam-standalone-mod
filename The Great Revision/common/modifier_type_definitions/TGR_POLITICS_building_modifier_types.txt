@@ -1,0 +1,88 @@
+﻿ ##########################  BUILDING'S MODIFIERS #########################
+
+REPLACE_OR_CREATE:building_group_bg_technology_tax_mult={
+	decimals=1
+	color=neutral
+	percent=yes
+	game_data={
+		ai_value=0
+	}
+}
+
+REPLACE_OR_CREATE:building_group_bg_military_tax_mult={
+	decimals=1
+	color=neutral
+	percent=yes
+	game_data={
+		ai_value=0
+	}
+}
+
+REPLACE_OR_CREATE:building_group_bg_bureaucracy_throughput_add={
+	decimals=0
+	color=good
+	percent=yes
+	game_data={
+		ai_value=0
+	}
+}
+
+#BUILDING MODIFIERS: CONSUMER GOODS
+
+REPLACE_OR_CREATE:building_group_bg_consumer_goods_tax_mult={
+	decimals=1
+	color=neutral
+	percent=yes
+	game_data={
+		ai_value=0
+	}
+}
+
+REPLACE_OR_CREATE:building_group_bg_consumer_goods_throughput_add={
+	decimals=0
+	color=good
+	percent=yes
+	game_data={
+		ai_value=0
+	}
+}
+
+#BUILDING MODIFIERS: LIGHT INDUSTRY
+
+REPLACE_OR_CREATE:building_group_bg_industry_light_tax_mult={
+	decimals=1
+	color=neutral
+	percent=yes
+	game_data={
+		ai_value=0
+	}
+}
+
+REPLACE_OR_CREATE:building_group_bg_industry_light_throughput_add={
+	decimals=0
+	color=good
+	percent=yes
+	game_data={
+		ai_value=0
+	}
+}
+
+#BUILDING MODIFIERS: HEAVY INDUSTRY
+
+REPLACE_OR_CREATE:building_group_bg_industry_heavy_tax_mult={
+	decimals=1
+	color=neutral
+	percent=yes
+	game_data={
+		ai_value=0
+	}
+}
+
+REPLACE_OR_CREATE:building_group_bg_industry_heavy_throughput_add={
+	decimals=0
+	color=good
+	percent=yes
+	game_data={
+		ai_value=0
+	}
+}

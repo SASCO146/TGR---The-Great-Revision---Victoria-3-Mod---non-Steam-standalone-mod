@@ -1,0 +1,9 @@
+﻿REPLACE_OR_CREATE:bribe_politicians_interventionism = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 15000
+}
+
+REPLACE_OR_CREATE:bribe_politicians_agrarianism = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 10000
+}

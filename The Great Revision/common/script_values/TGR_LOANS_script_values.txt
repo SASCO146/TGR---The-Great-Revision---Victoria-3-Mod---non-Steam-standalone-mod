@@ -1,0 +1,113 @@
+﻿great_revision_international_loans_credit_script_value = {
+	value = root.var:great_revision_international_loans_credit_rating_variable
+}
+
+##### ISSUE BONDS - SMALL #####
+
+REPLACE_OR_CREATE:great_revision_international_loans_tgr_loans_button_2_value = {
+	value = root.gdp
+	multiply = 0.05
+	round = yes
+}
+
+REPLACE_OR_CREATE:great_revision_international_loans_tgr_loans_button_2_interest_value = {
+	value = great_revision_international_loans_tgr_loans_button_2_value
+	multiply = root.var:great_revision_international_loans_credit_rating_variable
+	add = {
+		value = great_revision_international_loans_tgr_loans_button_2_value
+	}
+	divide = 520 	#Equal to 52 weeks x 10 years
+	round = yes
+}
+
+##### ISSUE BONDS - SMALL #####
+
+REPLACE_OR_CREATE:great_revision_international_loans_tgr_loans_button_6_value = {
+	value = root.gdp
+	multiply = 0.1
+	round = yes
+}
+
+REPLACE_OR_CREATE:great_revision_international_loans_tgr_loans_button_6_interest_value = {
+	value = great_revision_international_loans_tgr_loans_button_6_value
+	multiply = root.var:great_revision_international_loans_credit_rating_variable
+	add = {
+		value = great_revision_international_loans_tgr_loans_button_6_value
+	}
+	divide = 520 	#Equal to 52 weeks x 10 years
+	round = yes
+}
+
+##### ISSUE A LOAN #####
+
+REPLACE_OR_CREATE:great_revision_international_loans_tgr_loans_button_3_value = {
+	value = scope:possible_receiver.gdp
+	multiply = 0.05
+	round = yes
+}
+
+REPLACE_OR_CREATE:great_revision_international_loans_tgr_loans_button_3_interest_value = {
+	value = great_revision_international_loans_tgr_loans_button_3_value
+	multiply = root.var:great_revision_international_loans_credit_rating_variable
+	add = {
+		value = great_revision_international_loans_tgr_loans_button_3_value
+	}
+	divide = 520 	#Equal to 52 weeks x 10 years
+	round = yes
+}
+
+REPLACE_OR_CREATE:great_revision_international_loans_tgr_loans_button_3_cash_value_negative = {
+	value = great_revision_international_loans_tgr_loans_button_3_value
+	multiply = root.var:great_revision_international_loans_credit_rating_variable
+	add = {
+		value = great_revision_international_loans_tgr_loans_button_3_value
+	}
+	multiply = -1.0
+	round = yes
+}
+
+REPLACE_OR_CREATE:great_revision_international_loans_tgr_loans_button_3_cash_value_positive = {
+	value = great_revision_international_loans_tgr_loans_button_3_value
+	multiply = root.var:great_revision_international_loans_credit_rating_variable
+	add = {
+		value = great_revision_international_loans_tgr_loans_button_3_value
+	}
+	round = yes
+}
+
+##### APPLICATION FOR LOAN #####
+
+REPLACE_OR_CREATE:great_revision_international_loans_tgr_loans_button_4_value = {
+	value = scope:possible_issuer.gdp
+	multiply = 0.10
+	round = yes
+}
+
+REPLACE_OR_CREATE:great_revision_international_loans_tgr_loans_button_4_interest_value = {
+	value = great_revision_international_loans_tgr_loans_button_4_value
+	multiply = root.var:great_revision_international_loans_credit_rating_variable
+	add = {
+		value = great_revision_international_loans_tgr_loans_button_4_value
+	}
+	divide = 520 	#Equal to 52 weeks x 10 years
+	round = yes
+}
+
+REPLACE_OR_CREATE:great_revision_international_loans_tgr_loans_button_4_cash_value_negative = {
+	value = great_revision_international_loans_tgr_loans_button_4_value
+	multiply = root.var:great_revision_international_loans_credit_rating_variable
+	add = {
+		value = great_revision_international_loans_tgr_loans_button_4_value
+	}
+	multiply = -1.0
+	round = yes
+}
+
+REPLACE_OR_CREATE:great_revision_international_loans_tgr_loans_button_4_cash_value_positive = {
+	value = great_revision_international_loans_tgr_loans_button_4_value
+	multiply = root.var:great_revision_international_loans_credit_rating_variable
+	add = {
+		value = great_revision_international_loans_tgr_loans_button_4_value
+	}
+	round = yes
+}

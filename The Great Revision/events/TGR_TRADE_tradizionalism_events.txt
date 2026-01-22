@@ -1,0 +1,99 @@
+﻿namespace = ai_tradizionalism_event
+
+#MODERNIZATION FOR RUSSIA AND OTTOMANS
+ai_tradizionalism_event.1 = {
+    type = country_event
+	placement = ROOT
+	#hidden = yes
+	
+	title = ai_tradizionalism_event.1.t
+	desc = ai_tradizionalism_event.1.d
+	flavor = ai_tradizionalism_event.1.f
+	
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+	
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	
+	duration = 1
+    
+    trigger = {
+
+    }  
+	
+    immediate = {
+	
+    }
+	
+	option = {
+		name = ai_tradizionalism_event.1.a
+		default_option = yes
+		trigger = {
+			is_player = no
+			any_country = {
+				OR = {
+					this = c:RUS
+					this = c:TUR
+				}
+			}
+		}
+		activate_law = law_type:law_interventionism
+		activate_law = law_type:law_tenant_farmers
+		activate_law = law_type:law_public_schools
+	}
+	
+	option = {
+		name = ai_tradizionalism_event.1.b
+		trigger = {
+			is_player = yes
+			any_country = {
+				OR = {
+					this = c:RUS
+					this = c:TUR
+				}
+			}
+		}
+		activate_law = law_type:law_interventionism
+		activate_law = law_type:law_tenant_farmers
+		add_modifier = {
+			name = bribe_politicians_interventionism
+			months = 60
+		}
+	}
+	
+	option = {
+		name = ai_tradizionalism_event.1.c
+		trigger = {
+			is_player = yes
+			any_country = {
+				OR = {
+					this = c:RUS
+					this = c:TUR
+				}
+			}
+		}
+		activate_law = law_type:law_agrarianism
+		activate_law = law_type:law_tenant_farmers
+		add_modifier = {
+			name = bribe_politicians_agrarianism
+			months = 60
+		}
+	}
+	
+	option = {
+		name = ai_tradizionalism_event.1.e
+		trigger = {
+			is_player = yes
+			any_country = {
+				OR = {
+					this = c:RUS
+					this = c:TUR
+				}
+			}
+		}
+	}
+	
+}

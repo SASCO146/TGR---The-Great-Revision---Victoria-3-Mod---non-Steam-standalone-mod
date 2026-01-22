@@ -1,0 +1,847 @@
+﻿namespace = great_revision_german_unification
+
+#EVENT TO PUPPET MECLEBURG
+great_revision_german_unification.1 = {
+	type = country_event
+	placement = ROOT
+
+	title = great_revision_german_unification.1.t
+	desc = great_revision_german_unification.1.d
+	flavor = great_revision_german_unification.1.f
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+
+	trigger = {
+	}
+
+	immediate = {
+	}		
+	
+	option = {
+		name = great_revision_german_unification.1.a
+		default_option = yes
+		if = {
+			limit = {
+				exists = c:MEC
+			}
+			annex_with_incorporation = c:MEC		
+		}
+		change_relations = {
+			country = c:AUS
+			value = -150
+		}
+		create_incident = {
+			country = root
+			value = 10
+		}
+	}
+}
+
+#EVENT TO LIBERATE PUPPETS FROM DENMARK
+great_revision_german_unification.2 = {
+	type = country_event
+	placement = ROOT
+
+	title = great_revision_german_unification.2.t
+	desc = great_revision_german_unification.2.d
+	flavor = great_revision_german_unification.2.f
+
+	event_image = {
+		video = "unspecific_military_parade"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+
+	trigger = {
+	}
+
+	immediate = {
+	}		
+	
+	option = {
+		name = great_revision_german_unification.2.a
+		default_option = yes
+		create_diplomatic_play = {
+			name = liberate_subject
+			type = dp_liberate_subject
+			escalation = 80
+			target_country = c:HOL
+		}
+		#REMOVED THE FP FOR SCH BECAUSE TO COMPLETE THE GLOBAL VARIABLE YOU CAN LIBERATE ALSO JUST HOLSTEIN
+		#create_diplomatic_play = {
+		#	name = liberate_subject
+		#	type = dp_liberate_subject
+		#	escalation = 80
+		#	target_country = c:SCH
+		#}
+		create_incident = {
+			country = root
+			value = 10
+		}
+		add_modifier = {
+			name = great_revision_german_unification_denmark_invasion
+			months = 60
+		}
+	}
+}
+
+#EVENT TO GIVE PRUSSIA BOOST IN ATT/DEF WHEN LAUCH LEADERSHIP PLAY TO BECOME NORTH GERMAN CONFEDERATION
+great_revision_german_unification.3 = {
+	type = country_event
+	placement = ROOT
+
+	title = great_revision_german_unification.3.t
+	desc = great_revision_german_unification.3.d
+	flavor = great_revision_german_unification.3.f
+
+	event_image = {
+		video = "europenorthamerica_before_the_battle"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+
+	trigger = {
+		exists = c:PRU
+		NOT = { has_modifier = great_revision_german_unification_brother_war }
+		any_diplomatic_play = {
+			initiator = root
+			target = c:AUS
+			OR = {
+				has_play_goal = unification_leadership
+			}
+		}
+	}
+
+	immediate = {
+	hidden_effect = {
+		if = {
+			limit = {
+				exists = c:SAX
+			}
+			create_diplomatic_pact = {
+				country = c:SAX
+				type = protectorate
+			}
+		}
+		if = {
+			limit = {
+				exists = c:HAN
+			}
+			create_diplomatic_pact = {
+				country = c:HAN
+				type = protectorate
+			}
+		}
+		if = {
+			limit = {
+				exists = c:OLD
+			}
+			create_diplomatic_pact = {
+				country = c:OLD
+				type = protectorate
+			}
+		}
+		if = {
+			limit = {
+				exists = c:BRE
+			}
+			create_diplomatic_pact = {
+				country = c:BRE
+				type = protectorate
+			}
+		}
+		if = {
+			limit = {
+				exists = c:HAM
+			}
+			create_diplomatic_pact = {
+				country = c:HAM
+				type = protectorate
+			}
+		}
+		if = {
+			limit = {
+				exists = c:LUB
+			}
+			annex_with_incorporation = c:LUB
+		}
+		if = {
+			limit = {
+				exists = c:HEK
+			}
+			annex_with_incorporation = c:HEK
+		}
+		if = {
+			limit = {
+				exists = c:HES
+			}
+			annex_with_incorporation = c:HES
+		}
+		if = {
+			limit = {
+				exists = c:NAS
+			}
+			annex_with_incorporation = c:NAS
+		}
+		if = {
+			limit = {
+				exists = c:WEI
+			}
+			annex_with_incorporation = c:WEI
+		}
+		if = {
+			limit = {
+				exists = c:ANH
+			}
+			annex_with_incorporation = c:ANH
+		}
+		if = {
+			limit = {
+				exists = c:BRA
+			}
+			annex_with_incorporation = c:BRA
+		}
+		if = {
+			limit = {
+				exists = c:LIP
+			}
+			annex_with_incorporation = c:LIP
+		}
+		if = {
+			limit = {
+				exists = c:SCM
+			}
+			annex_with_incorporation = c:SCM
+		}
+		if = {
+			limit = {
+				exists = c:WLD
+			}
+			annex_with_incorporation = c:WLD
+		}
+		#if = {
+		#	limit = {
+		#		exists = c:WUR
+		#	}
+		#	annex_with_incorporation = c:WUR
+		#}
+		if = {
+			limit = {
+				exists = c:HOH
+			}
+			annex_with_incorporation = c:HOH
+		}
+		#if = {
+		#	limit = {
+		#		exists = c:BAD
+		#	}
+		#	annex_with_incorporation = c:BAD
+		#}
+		if = {
+			limit = {
+				exists = c:COB
+			}
+			annex_with_incorporation = c:COB
+		}
+		if = {
+			limit = {
+				exists = c:FRM
+			}
+			annex_with_incorporation = c:FRM
+		}
+		if = {
+			limit = {
+				exists = c:SCW
+			}
+			annex_with_incorporation = c:SCW
+		}
+		if = {
+			limit = {
+				exists = c:MEI
+			}
+			annex_with_incorporation = c:MEI
+		}
+		if = {
+			limit = {
+				exists = c:MST
+			}
+			annex_with_incorporation = c:MST
+		}
+		}
+	}		
+	
+	option = {
+		name = great_revision_german_unification.3.a
+		default_option = yes
+		add_modifier = {
+			name = great_revision_german_unification_brother_war
+			months = 12
+		}
+	}
+}
+
+#EVENT TO GIVE GERMAN LEADERSHIP TO PRUSSIA IN CASE OF STALLMATE
+great_revision_german_unification.4 = {
+	type = country_event
+	placement = ROOT
+
+	title = great_revision_german_unification.4.t
+	desc = great_revision_german_unification.4.d
+	flavor = great_revision_german_unification.4.f
+
+	event_image = {
+		video = "unspecific_military_parade"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+
+	trigger = {
+		exists = c:PRU
+		this = c:PRU
+		game_date > 1866.7.3
+	}
+
+	immediate = {
+	}		
+	
+	option = {
+		name = great_revision_german_unification.4.a
+		default_option = yes
+		add_modifier = {
+			name = great_revision_german_unification_stallmate
+			months = 60
+		}
+	}
+}
+
+
+#EVENT TO GIVE NORTH GERMAN CONFEDERATION BOOST IN ATT/DEF WHEN LAUCH UNIFICATION PLAY TO BECOME GERMAN EMPIRE
+great_revision_german_unification.5 = {
+	type = country_event
+	placement = ROOT
+
+	title = great_revision_german_unification.5.t
+	desc = great_revision_german_unification.5.d
+	flavor = great_revision_german_unification.5.f
+
+	event_image = {
+		video = "europenorthamerica_before_the_battle"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+
+	trigger = {
+		exists = c:NGF
+		this = c:NGF
+		NOT = { has_modifier = great_revision_german_unification_german_empire }
+		any_diplomatic_play = {
+			is_diplomatic_play_type = dp_unify_germany				
+		}
+	}
+
+	immediate = {
+	}		
+	
+	option = {
+		name = great_revision_german_unification.5.a
+		default_option = yes
+		add_modifier = {
+			name = great_revision_german_unification_german_empire
+			months = 12
+		}
+	}
+}
+
+#EVENT TO MAKE NGF ANNEX ALL NORTH GERMAN STATES (TO SOLVE ISSUE THAT SOME MINOR GERMAN NATION JOIN AUSTRIA)
+great_revision_german_unification.6 = {
+	type = country_event
+	placement = ROOT
+	hidden = yes
+
+	title = great_revision_german_unification.5.t
+	desc = great_revision_german_unification.5.d
+	flavor = great_revision_german_unification.5.f
+
+	event_image = {
+		video = "europenorthamerica_before_the_battle"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+
+	trigger = {
+	
+	}
+
+	immediate = {
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_SCHLESWIG_HOLSTEIN
+			}
+			set_state_owner = c:NGF
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_ELBE
+			}
+			set_state_owner = c:NGF
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_HANNOVER
+			}
+			set_state_owner = c:NGF
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_RHINELAND
+			}
+			set_state_owner = c:NGF
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_NORTH_RHINE
+			}
+			set_state_owner = c:NGF
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_HESSE
+			}
+			set_state_owner = c:NGF
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_SAXONY
+			}
+			set_state_owner = c:NGF
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_ANHALT
+			}
+			set_state_owner = c:NGF
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_BRUNSWICK
+			}
+			set_state_owner = c:NGF
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_MECKLENBURG
+			}
+			set_state_owner = c:NGF
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_WESTPHALIA
+			}
+			set_state_owner = c:NGF
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_WURTTEMBERG
+			}
+			set_state_owner = c:BAD
+		}
+		change_relations = {
+			country = c:WUR
+			value = 100
+		}
+		change_relations = {
+			country = c:BAD
+			value = 100
+		}
+	}		
+}
+
+#EVENT TO MAKE NGF DECLARE WAR TO FRANCE TO UNIFY GERMANY
+great_revision_german_unification.7 = {
+	type = country_event
+	placement = ROOT
+
+	title = great_revision_german_unification.7.t
+	desc = great_revision_german_unification.7.d
+	flavor = great_revision_german_unification.7.f
+
+	event_image = {
+		video = "europenorthamerica_before_the_battle"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+
+	trigger = {
+	
+	}
+
+	immediate = {
+	
+	}		
+	
+	option = {
+		name = great_revision_german_unification.7.a
+		default_option = yes
+		s:STATE_ALSACE_LORRAINE = { 
+			if = {
+				limit = {
+					any_scope_state = {
+						NOT = {
+							owner = ROOT
+						}
+					}
+				}
+				add_claim = ROOT 
+			}
+		}
+		change_relations = {
+			country = c:FRA
+			value = -100
+		}
+		create_diplomatic_play = {
+			name = return_state
+			type = dp_return_state
+			#escalation = 80
+			target_state = s:STATE_ALSACE_LORRAINE.region_state:FRA
+		}
+	}
+}
+
+#EVENT TO MAKE NGF ANNEX THE SOUTHERN STATES
+great_revision_german_unification.8 = {
+	type = country_event
+	placement = ROOT
+
+	title = great_revision_german_unification.8.t
+	desc = great_revision_german_unification.8.d
+	flavor = great_revision_german_unification.8.f
+
+	event_image = {
+		video = "unspecific_military_parade"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+
+	trigger = {
+	
+	}
+
+	immediate = {
+	
+	}		
+	
+	option = {
+		name = great_revision_german_unification.8.a
+		default_option = yes
+		if = {
+			limit = {
+				exists = c:BAV
+			}
+			annex_with_incorporation = c:BAV
+		}
+		if = {
+			limit = {
+				exists = c:BAD
+			}
+			annex_with_incorporation = c:BAD
+		}
+	}
+}
+
+#EVENT TO MAKE NGF ANNEX THE SOUTHERN STATES
+great_revision_german_unification.88 = {
+	type = country_event
+	placement = ROOT
+	hidden = yes
+
+	title = great_revision_german_unification.88.t
+	desc = great_revision_german_unification.88.d
+	flavor = great_revision_german_unification.88.f
+
+	event_image = {
+		video = "unspecific_military_parade"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+
+	trigger = {
+	
+	}
+
+	immediate = {
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_SCHLESWIG_HOLSTEIN
+			}
+			set_state_owner = c:NGF
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_ELBE
+			}
+			set_state_owner = c:NGF
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_HANNOVER
+			}
+			set_state_owner = c:NGF
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_RHINELAND
+			}
+			set_state_owner = c:NGF
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_NORTH_RHINE
+			}
+			set_state_owner = c:NGF
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_HESSE
+			}
+			set_state_owner = c:NGF
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_SAXONY
+			}
+			set_state_owner = c:NGF
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_ANHALT
+			}
+			set_state_owner = c:NGF
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_BRUNSWICK
+			}
+			set_state_owner = c:NGF
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_MECKLENBURG
+			}
+			set_state_owner = c:NGF
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_WESTPHALIA
+			}
+			set_state_owner = c:NGF
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_WURTTEMBERG
+			}
+			set_state_owner = c:NGF
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_BADEN
+			}
+			set_state_owner = c:NGF
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_BAVARIA
+			}
+			set_state_owner = c:NGF
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_RUHR
+			}
+			set_state_owner = c:NGF
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_FRANCONIA
+			}
+			set_state_owner = c:NGF
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_BOHEMIA
+			}
+			set_state_owner = c:AUS
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_MORAVIA
+			}
+			set_state_owner = c:AUS
+		}
+	}		
+	
+	option = {
+		name = great_revision_german_unification.88.a
+		default_option = yes
+	}
+}
+
+#EVENT TO MAKE GERMANY ANNEX THE SOUTHERN STATES IN CASE AUSTRIA ANNEXED DURING THE BROTHER WAR
+great_revision_german_unification.9 = {
+	type = country_event
+	placement = ROOT
+
+	title = great_revision_german_unification.9.t
+	desc = great_revision_german_unification.9.d
+	flavor = great_revision_german_unification.9.f
+
+	event_image = {
+		video = "unspecific_military_parade"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+
+	trigger = {
+		is_player = no
+	}
+
+	immediate = {
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_SCHLESWIG_HOLSTEIN
+			}
+			set_state_owner = c:NGF
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_ELBE
+			}
+			set_state_owner = c:NGF
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_HANNOVER
+			}
+			set_state_owner = c:NGF
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_RHINELAND
+			}
+			set_state_owner = c:NGF
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_NORTH_RHINE
+			}
+			set_state_owner = c:NGF
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_HESSE
+			}
+			set_state_owner = c:NGF
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_SAXONY
+			}
+			set_state_owner = c:NGF
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_ANHALT
+			}
+			set_state_owner = c:NGF
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_BRUNSWICK
+			}
+			set_state_owner = c:NGF
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_MECKLENBURG
+			}
+			set_state_owner = c:NGF
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_WESTPHALIA
+			}
+			set_state_owner = c:NGF
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_WURTTEMBERG
+			}
+			set_state_owner = c:NGF
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_BADEN
+			}
+			set_state_owner = c:NGF
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_FRANCONIA
+			}
+			set_state_owner = c:NGF
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_BAVARIA
+			}
+			set_state_owner = c:NGF
+		}
+	}		
+	
+	option = {
+
+	}
+}

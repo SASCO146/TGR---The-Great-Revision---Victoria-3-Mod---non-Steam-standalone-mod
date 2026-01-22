@@ -1,0 +1,293 @@
+﻿REPLACE_OR_CREATE:je_international_loans = {
+	icon = "gfx/interface/icons/invention_icons/mutual_funds.dds"
+
+	group = je_group_internal_affairs
+	
+	is_shown_when_inactive = {
+		always = yes
+	}
+	
+	scripted_button = tgr_loans_button_1
+	scripted_button = tgr_loans_button_4
+	scripted_button = tgr_loans_button_7
+	scripted_button = tgr_loans_button_8
+	scripted_button = tgr_loans_button_2
+	scripted_button = tgr_loans_button_6
+	scripted_button = tgr_loans_button_3
+	scripted_button = tgr_loans_button_5
+	
+	scripted_progress_bar = je_international_loans_progress_bar
+	
+	visible = { 
+		always = yes
+	}
+	
+	possible = {
+		always = yes
+	}
+	
+	immediate = {
+		set_variable = {
+			name = great_revision_international_loans_credit_rating_variable
+			value = 0.25
+		}
+	}
+	
+	modifiers_while_active = {
+		great_revision_international_loans_credit_rating_modifier
+	}
+	
+	on_monthly_pulse = {
+		effect = {
+		
+			########## JE BASE VARIABLE ##########
+			
+			set_variable = {
+				name = great_revision_international_loans_credit_rating_variable
+				value = 0.25
+		
+			}
+		
+			########## JE DYNAMIC VARIABLES ##########
+			
+			if = {
+				limit = {
+					weekly_net_fixed_income > 0
+				}
+				change_variable = {
+					name = great_revision_international_loans_credit_rating_variable
+					add = -0.01
+				}
+			}
+			if = {
+				limit = {
+					investment_pool_net_income >= 50000
+				}
+				change_variable = {
+					name = great_revision_international_loans_credit_rating_variable
+					add = -0.01
+				}
+			}
+			if = {
+				limit = {
+					has_law_or_variant = law_type:law_slavery_banned
+				}
+				change_variable = {
+					name = great_revision_international_loans_credit_rating_variable
+					add = -0.01
+				}
+			}
+			if = {
+				limit = {
+					scaled_gold_reserves > 0.25
+				}
+				change_variable = {
+					name = great_revision_international_loans_credit_rating_variable
+					add = -0.03
+				}
+			}
+			if = {
+				limit = {
+					government_legitimacy > 90
+				}
+				change_variable = {
+					name = great_revision_international_loans_credit_rating_variable
+					add = -0.02
+				}
+			}
+			if = {
+				limit = {
+					infamy < 25
+				}
+				change_variable = {
+					name = great_revision_international_loans_credit_rating_variable
+					add = -0.01
+				}
+			}
+			if = {
+				any_scope_state = {
+					turmoil < 0.2
+				}
+				change_variable = {
+					name = great_revision_international_loans_credit_rating_variable
+					add = -0.01
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_law_or_variant = law_type:law_traditionalism
+					}
+				}
+				change_variable = {
+					name = great_revision_international_loans_credit_rating_variable
+					add = -0.01
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_law_or_variant = law_type:law_isolationism
+					}
+				}
+				change_variable = {
+					name = great_revision_international_loans_credit_rating_variable
+					add = -0.01
+				}
+			}
+			if = {
+				limit = {
+					scaled_debt < 0.25
+				}
+				change_variable = {
+					name = great_revision_international_loans_credit_rating_variable
+					add = -0.02
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_law_or_variant = law_type:law_cooperative_ownership
+					}
+				}
+				change_variable = {
+					name = great_revision_international_loans_credit_rating_variable
+					add = -0.01
+				}
+			}
+			if = {
+				limit = {
+					is_at_war = no
+				}
+				change_variable = {
+					name = great_revision_international_loans_credit_rating_variable
+					add = -0.03
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_law_or_variant = law_type:law_autocracy
+					}
+				}
+				change_variable = {
+					name = great_revision_international_loans_credit_rating_variable
+					add = -0.01
+				}
+			}
+			if = {
+				limit = {
+					gdp_ranking <= 10 # Lower = better
+				}
+				change_variable = {
+					name = great_revision_international_loans_credit_rating_variable
+					add = -0.01
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						any_political_movement = {
+							political_movement_radicalism >= 0.25
+						}
+					}
+				}
+				change_variable = {
+					name = great_revision_international_loans_credit_rating_variable
+					add = -0.01
+				}
+			}
+			
+			########## JE BUTTONS ##########
+			
+			##### Banks Agreement Act #####
+			if = {
+				limit = { has_modifier = tgr_loans_button_1_modifier }
+				change_variable = {
+					name = great_revision_international_loans_credit_rating_variable
+					add = -0.02
+				}
+			}	
+			##### Interventionism Act #####
+			if = {
+				limit = { has_modifier = tgr_loans_button_4_modifier }
+				change_variable = {
+					name = great_revision_international_loans_credit_rating_variable
+					add = -0.02
+				}
+			}	
+			##### Encourages Domestic Investment #####
+			if = {
+				limit = { has_modifier = tgr_loans_button_7_modifier }
+				change_variable = {
+					name = great_revision_international_loans_credit_rating_variable
+					add = -0.01
+				}
+			}
+			##### Encourages Domestic Consumption #####
+			if = {
+				limit = { has_modifier = tgr_loans_button_8_modifier }
+				change_variable = {
+					name = great_revision_international_loans_credit_rating_variable
+					add = -0.01
+				}
+			}
+			##### Issue small Government Bonds #####		
+			if = {
+				limit = { has_modifier = tgr_loans_button_2_modifier }
+				change_variable = {
+					name = great_revision_international_loans_credit_rating_variable
+					add = 0.02
+				}
+			}
+			##### Issue big Government Bonds #####
+			if = {
+				limit = { has_modifier = tgr_loans_button_6_modifier }
+				change_variable = {
+					name = great_revision_international_loans_credit_rating_variable
+					add = 0.05
+				}
+			}
+			##### Institute Credit Department #####
+			if = {
+				limit = { has_modifier = tgr_loans_button_3_modifier_trigger }
+				change_variable = {
+					name = great_revision_international_loans_credit_rating_variable
+					add = -0.02
+				}
+			}
+			##### Institute Debit Department #####
+			if = {
+				limit = { has_modifier = tgr_loans_button_5_modifier_trigger }
+				change_variable = {
+					name = great_revision_international_loans_credit_rating_variable
+					add = 0.05
+				}
+			}
+			
+			########## JE MODIFIER AND BAR ##########
+			
+			scope:journal_entry = {
+				set_bar_progress = {
+					name = je_international_loans_progress_bar
+					value = 10		
+				}
+			}
+			
+			scope:journal_entry = {
+				remove_modifier = great_revision_international_loans_credit_rating_modifier
+				add_modifier = { 
+					name = great_revision_international_loans_credit_rating_modifier
+					multiplier = great_revision_international_loans_credit_script_value
+				}
+			}
+		}
+	}
+	
+	complete = {
+
+	}
+
+	weight = 1000
+	should_be_pinned_by_default = yes
+}

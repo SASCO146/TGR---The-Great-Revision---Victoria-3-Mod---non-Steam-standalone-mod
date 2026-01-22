@@ -1,0 +1,76 @@
+﻿# This is a special strategy that sets the default values for different AI scores
+# All AIs always load data from this strategy, which can then be either added to or overridden by data from its other strategies
+
+#TGR CHANGES IN THIS FILE:	->	Search in this file for "TGR LINE", so you can find easily the changes done
+
+INJECT:ai_strategy_default = {
+	icon = "gfx/interface/icons/ai_strategy_icons/placate_population.dds" # Never shown
+
+	# Which institutions should the AI prefer to invest in
+	# Using this value in other strategies will function additively
+	institution_scores = {
+		institution_colonial_affairs = {
+			value = 10
+		}
+		institution_social_security = {
+			value = 10
+		}
+		institution_workplace_safety = {
+			value = 10
+		}
+		institution_schools = {
+			value = 10
+		}
+		institution_police = {
+			value = 10
+		}
+		institution_health_system = {
+			value = 10
+		}
+		institution_home_affairs = {
+			value = 10
+		}
+		
+			#########################	TGR LINE START: INSTITUTION SCORES
+
+		institution_pension = {	
+			value = 10		
+		}
+		institution_salary = {	
+			value = 10		
+		}
+		institution_incentive_primary = {	
+			value = 10		
+		}
+		institution_incentive_secondary = {	
+			value = 10		
+		}
+		institution_incentive_tertiary = {	
+			value = 10		
+		}
+		institution_incentive_public = {	
+			value = 10		
+		}
+		institution_foreign = {	
+			value = 10		
+		}
+		institution_administration = {	
+			value = 500		
+		}
+		institution_propaganda = {	
+			value = 500		
+		}
+		institution_information = {	
+			value = 500		
+		}
+		institution_environment = {	
+			value = 10		
+		}
+		institution_defense = {	
+			value = 10		
+		}
+		
+			#########################	TGR LINE END: INSTITUTION SCORES
+	}
+	
+}

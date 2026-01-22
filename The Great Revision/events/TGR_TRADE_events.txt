@@ -1,0 +1,4766 @@
+﻿namespace = ai_production_event
+
+#EVENT TO MANAGE THE SUBVENTIONS FOR ALL COUNTRIES
+
+#AD-HOC ACTIONS:
+#FRANCE								->		reduced base subventions for EXPORT for CLIPPERS from max-sub to high-sub
+#GRAIN-FISH-MEAT-FRUIT-GROCERIES	-> 		increased base subventions for IMPORT from 45%-25%-0% to 10%-0%
+#TEA-COFFEE-WINE					-> 		increased base subventions for IMPORT from 45%-25%-0% to 10%-0%
+
+
+ai_production_event.1 = {
+    type = country_event
+	placement = ROOT
+	#hidden = yes
+	
+	title = ai_production_event.1.t
+	desc = ai_production_event.1.d
+	flavor = ai_production_event.1.f
+	
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+	
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	
+	duration = 0
+    
+    trigger = {
+		game_date > 1835.1.1
+		is_player = no
+    }  
+	
+    immediate = {
+	
+    }
+	
+	option = {
+		name = ai_production_event.1.a
+		default_option = yes
+		hidden_effect = {
+		if = {
+			limit = {
+				
+				scaled_gold_reserves > 0.45
+				OR = {
+					c:USA ?= this					
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:fabric
+				level = max_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:fabric
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					scaled_gold_reserves > 0.25
+				}
+				OR = {
+					c:USA ?= this				
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:fabric
+				level = high_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:fabric
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.25
+					#scaled_debt > 0
+				}
+				OR = {
+					c:USA ?= this					
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:fabric
+				level = low_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:fabric
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				scaled_gold_reserves > 0.45
+				NOT = {
+					OR = {
+						c:USA ?= this
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:fabric
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:fabric
+				level = max_subventions
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					#scaled_gold_reserves > 0.25
+				}
+				NOT = {
+					OR = {
+						c:USA ?= this
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:fabric
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:fabric
+				level = high_subventions
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					#scaled_gold_reserves < 0.25
+					scaled_debt > 0
+				}
+				NOT = {
+					OR = {
+						c:USA ?= this
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:fabric
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:fabric
+				level = low_subventions
+			}
+		}
+		if = {
+			limit = {
+				
+				scaled_gold_reserves > 0.45
+				OR = {
+					c:FRA ?= this
+					c:PRU ?= this
+					c:NGF ?= this
+					c:GER ?= this				
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:groceries
+				level = max_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:groceries
+				level = max_tariffs
+			}
+			set_export_tariff_level = { 
+				goods = g:liquor
+				level = max_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:liquor
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					scaled_gold_reserves > 0.25
+				}
+				OR = {
+					c:FRA ?= this
+					c:PRU ?= this
+					c:NGF ?= this
+					c:GER ?= this					
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:groceries
+				level = high_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:groceries
+				level = max_tariffs
+			}
+			set_export_tariff_level = { 
+				goods = g:liquor
+				level = high_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:liquor
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.25
+					#scaled_debt > 0
+				}
+				OR = {
+					c:FRA ?= this
+					c:PRU ?= this
+					c:NGF ?= this
+					c:GER ?= this					
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:groceries
+				level = low_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:groceries
+				level = max_tariffs
+			}
+			set_export_tariff_level = { 
+				goods = g:liquor
+				level = low_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:liquor
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				scaled_gold_reserves > 0.10
+				NOT = {
+					OR = {
+						c:FRA ?= this
+						c:PRU ?= this
+						c:NGF ?= this
+						c:GER ?= this
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:groceries
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:groceries
+				level = max_subventions
+			}
+			set_export_tariff_level = { 
+				goods = g:liquor
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:liquor
+				level = max_subventions
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.10
+					scaled_gold_reserves > 0
+				}
+				NOT = {
+					OR = {
+						c:FRA ?= this
+						c:PRU ?= this
+						c:NGF ?= this
+						c:GER ?= this
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:groceries
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:groceries
+				level = high_subventions
+			}
+			set_export_tariff_level = { 
+				goods = g:liquor
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:liquor
+				level = high_subventions
+			}
+		}
+		if = {
+			limit = {
+				scaled_debt > 0
+				NOT = {
+					OR = {
+						c:FRA ?= this
+						c:PRU ?= this
+						c:NGF ?= this
+						c:GER ?= this
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:groceries
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:groceries
+				level = low_subventions
+			}
+			set_export_tariff_level = { 
+				goods = g:liquor
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:liquor
+				level = low_subventions
+			}
+		}
+		if = {
+			limit = {
+				
+				scaled_gold_reserves > 0.45
+				OR = {
+					c:FRA ?= this
+					c:ITA ?= this
+					c:SAR ?= this
+					c:SIC ?= this					
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:clothes
+				level = max_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:clothes
+				level = max_tariffs
+			}
+			set_export_tariff_level = { 
+				goods = g:luxury_clothes
+				level = max_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:luxury_clothes
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					scaled_gold_reserves > 0.25
+				}
+				OR = {
+					c:FRA ?= this
+					c:ITA ?= this
+					c:SAR ?= this
+					c:SIC ?= this					
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:clothes
+				level = high_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:clothes
+				level = max_tariffs
+			}
+			set_export_tariff_level = { 
+				goods = g:luxury_clothes
+				level = high_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:luxury_clothes
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.25
+					#scaled_debt > 0
+				}
+				OR = {
+					c:FRA ?= this
+					c:ITA ?= this
+					c:SAR ?= this
+					c:SIC ?= this					
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:clothes
+				level = low_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:clothes
+				level = max_tariffs
+			}
+			set_export_tariff_level = { 
+				goods = g:luxury_clothes
+				level = low_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:luxury_clothes
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				scaled_gold_reserves > 0.45
+				NOT = {
+					OR = {
+						c:FRA ?= this
+						c:ITA ?= this
+						c:SAR ?= this
+						c:SIC ?= this					
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:clothes
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:clothes
+				level = max_subventions
+			}
+			set_export_tariff_level = { 
+				goods = g:luxury_clothes
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:luxury_clothes
+				level = max_subventions
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					#scaled_gold_reserves > 0.25
+				}
+				NOT = {
+					OR = {
+						c:FRA ?= this
+						c:ITA ?= this
+						c:SAR ?= this
+						c:SIC ?= this					
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:clothes
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:clothes
+				level = high_subventions
+			}
+			set_export_tariff_level = { 
+				goods = g:luxury_clothes
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:luxury_clothes
+				level = high_subventions
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					#scaled_gold_reserves < 0.25
+					scaled_debt > 0
+				}
+				NOT = {
+					OR = {
+						c:FRA ?= this
+						c:ITA ?= this
+						c:SAR ?= this
+						c:SIC ?= this					
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:clothes
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:clothes
+				level = low_subventions
+			}
+			set_export_tariff_level = { 
+				goods = g:luxury_clothes
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:luxury_clothes
+				level = low_subventions
+			}
+		}
+		if = {
+			limit = {
+				
+				scaled_gold_reserves > 0.45
+				OR = {
+					c:GBR ?= this					
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:furniture
+				level = max_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:furniture
+				level = max_tariffs
+			}
+			set_export_tariff_level = { 
+				goods = g:luxury_furniture
+				level = max_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:luxury_furniture
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					scaled_gold_reserves > 0.25
+				}
+				OR = {
+					c:GBR ?= this					
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:furniture
+				level = high_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:furniture
+				level = max_tariffs
+			}
+			set_export_tariff_level = { 
+				goods = g:luxury_furniture
+				level = high_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:luxury_furniture
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.25
+					#scaled_debt > 0
+				}
+				OR = {
+					c:GBR ?= this					
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:furniture
+				level = low_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:furniture
+				level = max_tariffs
+			}
+			set_export_tariff_level = { 
+				goods = g:luxury_furniture
+				level = low_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:luxury_furniture
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				scaled_gold_reserves > 0.45
+				NOT = {
+					OR = {
+						c:GBR ?= this					
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:furniture
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:furniture
+				level = max_subventions
+			}
+			set_export_tariff_level = { 
+				goods = g:luxury_furniture
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:luxury_furniture
+				level = max_subventions
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					#scaled_gold_reserves > 0.25
+				}
+				NOT = {
+					OR = {
+						c:GBR ?= this					
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:furniture
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:furniture
+				level = high_subventions
+			}
+			set_export_tariff_level = { 
+				goods = g:luxury_furniture
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:luxury_furniture
+				level = high_subventions
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					#scaled_gold_reserves < 0.25
+					scaled_debt > 0
+				}
+				NOT = {
+					OR = {
+						c:GBR ?= this					
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:furniture
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:furniture
+				level = low_subventions
+			}
+			set_export_tariff_level = { 
+				goods = g:luxury_furniture
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:luxury_furniture
+				level = low_subventions
+			}
+		}
+		if = {
+			limit = {
+				
+				scaled_gold_reserves > 0.45
+				OR = {
+					c:PRU ?= this
+					c:NGF ?= this
+					c:GER ?= this
+					c:TUR ?= this	
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:glass
+				level = max_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:glass
+				level = max_tariffs
+			}
+			set_export_tariff_level = { 
+				goods = g:porcelain
+				level = max_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:porcelain
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					scaled_gold_reserves > 0.25
+				}
+				OR = {
+					c:PRU ?= this
+					c:NGF ?= this
+					c:GER ?= this
+					c:TUR ?= this	
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:glass
+				level = high_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:glass
+				level = max_tariffs
+			}
+			set_export_tariff_level = { 
+				goods = g:porcelain
+				level = high_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:porcelain
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.25
+					#scaled_debt > 0
+				}
+				OR = {
+					c:PRU ?= this
+					c:NGF ?= this
+					c:GER ?= this
+					c:TUR ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:glass
+				level = low_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:glass
+				level = max_tariffs
+			}
+			set_export_tariff_level = { 
+				goods = g:porcelain
+				level = low_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:porcelain
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				scaled_gold_reserves > 0.45
+				NOT = {
+					OR = {
+						c:PRU ?= this
+						c:NGF ?= this
+						c:GER ?= this
+						c:TUR ?= this						
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:glass
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:glass
+				level = max_subventions
+			}
+			set_export_tariff_level = { 
+				goods = g:porcelain
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:porcelain
+				level = max_subventions
+			}
+		}	
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					#scaled_gold_reserves > 0.25
+				}
+				NOT = {
+					OR = {
+						c:PRU ?= this
+						c:NGF ?= this
+						c:GER ?= this
+						c:TUR ?= this						
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:glass
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:glass
+				level = high_subventions
+			}
+			set_export_tariff_level = { 
+				goods = g:porcelain
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:porcelain
+				level = high_subventions
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					#scaled_gold_reserves < 0.25
+					scaled_debt > 0
+				}
+				NOT = {
+					OR = {
+						c:PRU ?= this
+						c:NGF ?= this
+						c:GER ?= this
+						c:TUR ?= this					
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:glass
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:glass
+				level = low_subventions
+			}
+			set_export_tariff_level = { 
+				goods = g:porcelain
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:porcelain
+				level = low_subventions
+			}
+		}	
+		if = {
+			limit = {
+				
+				scaled_gold_reserves > 0.45
+				OR = {
+					c:SPA ?= this
+					c:NET ?= this
+					c:BEL ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:tools
+				level = max_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:tools
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					scaled_gold_reserves > 0.25
+				}
+				OR = {
+					c:SPA ?= this
+					c:NET ?= this
+					c:BEL ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:tools
+				level = high_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:tools
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.25
+					#scaled_debt > 0
+				}
+				OR = {
+					c:SPA ?= this
+					c:NET ?= this
+					c:BEL ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:tools
+				level = low_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:tools
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				scaled_gold_reserves > 0.45
+				NOT = {
+					OR = {
+						c:SPA ?= this
+						c:NET ?= this
+						c:BEL ?= this					
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:tools
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:tools
+				level = max_subventions
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					#scaled_gold_reserves > 0.25
+				}
+				NOT = {
+					OR = {
+						c:SPA ?= this
+						c:NET ?= this
+						c:BEL ?= this					
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:tools
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:tools
+				level = high_subventions
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					#scaled_gold_reserves < 0.25
+					scaled_debt > 0
+				}
+				NOT = {
+					OR = {
+						c:SPA ?= this
+						c:NET ?= this
+						c:BEL ?= this					
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:tools
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:tools
+				level = low_subventions
+			}
+		}
+		if = {
+			limit = {
+				
+				scaled_gold_reserves > 0.45
+				OR = {
+					c:FRA ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:paper
+				level = max_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:paper
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					scaled_gold_reserves > 0.25
+				}
+				OR = {
+					c:FRA ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:paper
+				level = high_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:paper
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.25
+					#scaled_debt > 0
+				}
+				OR = {
+					c:FRA ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:paper
+				level = low_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:paper
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				scaled_gold_reserves > 0.45
+				NOT = {
+					OR = {
+						c:FRA ?= this					
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:paper
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:paper
+				level = max_subventions
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					#scaled_gold_reserves > 0.25
+				}
+				NOT = {
+					OR = {
+						c:FRA ?= this				
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:paper
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:paper
+				level = high_subventions
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					#scaled_gold_reserves < 0.25
+					scaled_debt > 0
+				}
+				NOT = {
+					OR = {
+						c:FRA ?= this					
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:paper
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:paper
+				level = low_subventions
+			}
+		}
+		if = {
+			limit = {
+				
+				scaled_gold_reserves > 0.45
+				OR = {
+					c:PRU ?= this
+					c:NGF ?= this
+					c:GER ?= this
+					c:USA ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:fertilizer
+				level = max_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:fertilizer
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					scaled_gold_reserves > 0.25
+				}
+				OR = {
+					c:PRU ?= this
+					c:NGF ?= this
+					c:GER ?= this
+					c:USA ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:fertilizer
+				level = high_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:fertilizer
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.25
+					#scaled_debt > 0
+				}
+				OR = {
+					c:PRU ?= this
+					c:NGF ?= this
+					c:GER ?= this
+					c:USA ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:fertilizer
+				level = low_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:fertilizer
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				scaled_gold_reserves > 0.45
+				NOT = {
+					OR = {
+						c:PRU ?= this
+						c:NGF ?= this
+						c:GER ?= this
+						c:USA ?= this					
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:fertilizer
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:fertilizer
+				level = max_subventions
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					#scaled_gold_reserves > 0.25
+				}
+				NOT = {
+					OR = {
+						c:PRU ?= this
+						c:NGF ?= this
+						c:GER ?= this
+						c:USA ?= this					
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:fertilizer
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:fertilizer
+				level = high_subventions
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					#scaled_gold_reserves < 0.25
+					scaled_debt > 0
+				}
+				NOT = {
+					OR = {
+						c:PRU ?= this
+						c:NGF ?= this
+						c:GER ?= this
+						c:USA ?= this					
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:fertilizer
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:fertilizer
+				level = low_subventions
+			}
+		}
+		if = {
+			limit = {
+				
+				scaled_gold_reserves > 0.45
+				OR = {
+					#c:GBR ?= this
+					c:FRA ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:explosives
+				level = max_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:explosives
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					scaled_gold_reserves > 0.25
+				}
+				OR = {
+					#c:GBR ?= this
+					c:FRA ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:explosives
+				level = high_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:explosives
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.25
+					#scaled_debt > 0
+				}
+				OR = {
+					#c:GBR ?= this
+					c:FRA ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:explosives
+				level = low_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:explosives
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				scaled_gold_reserves > 0.45
+				NOT = {
+					OR = {
+						#c:GBR ?= this
+						c:FRA ?= this					
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:explosives
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:explosives
+				level = max_subventions
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					#scaled_gold_reserves > 0.25
+				}
+				NOT = {
+					OR = {
+						#c:GBR ?= this
+						c:FRA ?= this					
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:explosives
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:explosives
+				level = high_subventions
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					#scaled_gold_reserves < 0.25
+					scaled_debt > 0
+				}
+				NOT = {
+					OR = {
+						#c:GBR ?= this
+						c:FRA ?= this					
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:explosives
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:explosives
+				level = low_subventions
+			}
+		}
+		if = {
+			limit = {
+				
+				scaled_gold_reserves > 0.45
+				OR = {
+					c:GBR ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:dye
+				level = max_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:dye
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					scaled_gold_reserves > 0.25
+				}
+				OR = {
+					c:GBR ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:dye
+				level = high_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:dye
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.25
+					#scaled_debt > 0
+				}
+				OR = {
+					c:GBR ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:dye
+				level = low_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:dye
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				scaled_gold_reserves > 0.45
+				NOT = {
+					OR = {
+						c:GBR ?= this					
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:dye
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:dye
+				level = max_subventions
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					#scaled_gold_reserves > 0.25
+				}
+				NOT = {
+					OR = {
+						c:GBR ?= this					
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:dye
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:dye
+				level = high_subventions
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					#scaled_gold_reserves < 0.25
+					scaled_debt > 0
+				}
+				NOT = {
+					OR = {
+						c:GBR ?= this					
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:dye
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:dye
+				level = low_subventions
+			}
+		}
+		if = {
+			limit = {
+				
+				scaled_gold_reserves > 0.45
+				OR = {
+					c:PRU ?= this
+					c:NGF ?= this
+					c:GER ?= this
+					c:USA ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:steel
+				level = max_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:steel
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					scaled_gold_reserves > 0.25
+				}
+				OR = {
+					c:PRU ?= this
+					c:NGF ?= this
+					c:GER ?= this
+					c:USA ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:steel
+				level = high_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:steel
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.25
+					#scaled_debt > 0
+				}
+				OR = {
+					c:PRU ?= this
+					c:NGF ?= this
+					c:GER ?= this
+					c:USA ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:steel
+				level = low_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:steel
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				scaled_gold_reserves > 0.45
+				NOT = {
+					OR = {
+						c:PRU ?= this
+						c:NGF ?= this
+						c:GER ?= this
+						c:USA ?= this				
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:steel
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:steel
+				level = max_subventions
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					#scaled_gold_reserves > 0.25
+				}
+				NOT = {
+					OR = {
+						c:PRU ?= this
+						c:NGF ?= this
+						c:GER ?= this
+						c:USA ?= this				
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:steel
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:steel
+				level = high_subventions
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					#scaled_gold_reserves < 0.25
+					scaled_debt > 0
+				}
+				NOT = {
+					OR = {
+						c:PRU ?= this
+						c:NGF ?= this
+						c:GER ?= this
+						c:USA ?= this				
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:steel
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:steel
+				level = low_subventions
+			}
+		}
+		}
+		trigger_event = { 
+			id = ai_production_event.2
+			days = 1
+		}
+	}
+}
+
+############################################################################################################################################
+
+#COPY OF THE MAIN EVENT: NEEDED TO SPLITTED IN SEVERAL EVENTS TO AVOID ERRORS
+ai_production_event.2 = {
+    type = country_event
+	placement = ROOT
+	#hidden = yes
+	
+	title = ai_production_event.1.t
+	desc = ai_production_event.1.d
+	flavor = ai_production_event.1.f
+	
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+	
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	
+	duration = 1
+    
+    trigger = {
+		game_date > 1835.1.1
+		is_player = no
+    } 
+	
+    immediate = {
+	
+    }
+	
+	option = {
+		name = ai_production_event.1.a
+		default_option = yes
+		hidden_effect = {
+		if = {
+			limit = {
+				
+				scaled_gold_reserves > 0.45
+				OR = {
+					c:GBR ?= this
+					c:AUS ?= this
+					c:SWE ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:engines
+				level = max_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:engines
+				level = max_tariffs
+			}
+			#set_export_tariff_level = { 
+			#	goods = g:automobiles
+			#	level = max_subventions
+			#}
+			#set_import_tariff_level = { 
+			#	goods = g:automobiles
+			#	level = max_tariffs
+			#}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					scaled_gold_reserves > 0.25
+				}
+				OR = {
+					c:GBR ?= this
+					c:AUS ?= this
+					c:SWE ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:engines
+				level = high_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:engines
+				level = max_tariffs
+			}
+			#set_export_tariff_level = { 
+			#	goods = g:automobiles
+			#	level = high_subventions
+			#}
+			#set_import_tariff_level = { 
+			#	goods = g:automobiles
+			#	level = max_tariffs
+			#}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.25
+					#scaled_debt > 0
+				}
+				OR = {
+					c:GBR ?= this
+					c:AUS ?= this
+					c:SWE ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:engines
+				level = low_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:engines
+				level = max_tariffs
+			}
+			#set_export_tariff_level = { 
+			#	goods = g:automobiles
+			#	level = low_subventions
+			#}
+			#set_import_tariff_level = { 
+			#	goods = g:automobiles
+			#	level = max_tariffs
+			#}
+		}
+		if = {
+			limit = {
+				scaled_gold_reserves > 0.45
+				NOT = {
+					OR = {
+						c:GBR ?= this
+						c:AUS ?= this
+						c:SWE ?= this				
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:engines
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:engines
+				level = max_subventions
+			}
+			#set_export_tariff_level = { 
+			#	goods = g:automobiles
+			#	level = max_tariffs
+			#}
+			#set_import_tariff_level = { 
+			#	goods = g:automobiles
+			#	level = max_subventions
+			#}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					#scaled_gold_reserves > 0.25
+				}
+				NOT = {
+					OR = {
+						c:GBR ?= this
+						c:AUS ?= this
+						c:SWE ?= this				
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:engines
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:engines
+				level = high_subventions
+			}
+			#set_export_tariff_level = { 
+			#	goods = g:automobiles
+			#	level = max_tariffs
+			#}
+			#set_import_tariff_level = { 
+			#	goods = g:automobiles
+			#	level = high_subventions
+			#}
+		}
+		if = {
+			limit = {
+				AND = {
+					#scaled_gold_reserves < 0.25
+					scaled_debt > 0
+				}
+				NOT = {
+					OR = {
+						c:GBR ?= this
+						c:AUS ?= this
+						c:SWE ?= this				
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:engines
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:engines
+				level = low_subventions
+			}
+			#set_export_tariff_level = { 
+			#	goods = g:automobiles
+			#	level = max_tariffs
+			#}
+			#set_import_tariff_level = { 
+			#	goods = g:automobiles
+			#	level = low_subventions
+			#}
+		}
+		if = {
+			limit = {
+				
+				scaled_gold_reserves > 0.45
+				OR = {
+					c:FRA ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:clippers
+				level = high_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:clippers
+				level = max_tariffs
+			}
+			set_export_tariff_level = { 
+				goods = g:steamers
+				level = high_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:steamers
+				level = max_tariffs
+			}
+			set_export_tariff_level = { 
+				goods = g:manowars
+				level = high_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:manowars
+				level = max_tariffs
+			}
+			set_export_tariff_level = { 
+				goods = g:ironclads
+				level = high_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:ironclads
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					scaled_gold_reserves > 0.25
+				}
+				OR = {
+					c:FRA ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:clippers
+				level = low_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:clippers
+				level = max_tariffs
+			}
+			set_export_tariff_level = { 
+				goods = g:steamers
+				level = low_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:steamers
+				level = max_tariffs
+			}
+			set_export_tariff_level = { 
+				goods = g:manowars
+				level = low_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:manowars
+				level = max_tariffs
+			}
+			set_export_tariff_level = { 
+				goods = g:ironclads
+				level = low_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:ironclads
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.25
+					#scaled_debt > 0
+				}
+				OR = {
+					c:FRA ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:clippers
+				level = no_tariffs_or_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:clippers
+				level = max_tariffs
+			}
+			set_export_tariff_level = { 
+				goods = g:steamers
+				level = no_tariffs_or_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:steamers
+				level = max_tariffs
+			}
+			set_export_tariff_level = { 
+				goods = g:manowars
+				level = no_tariffs_or_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:manowars
+				level = max_tariffs
+			}
+			set_export_tariff_level = { 
+				goods = g:ironclads
+				level = no_tariffs_or_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:ironclads
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				scaled_gold_reserves > 0.45
+				NOT = {
+					OR = {
+						c:FRA ?= this				
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:clippers
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:clippers
+				level = max_subventions
+			}
+			set_export_tariff_level = { 
+				goods = g:steamers
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:steamers
+				level = max_subventions
+			}
+			set_export_tariff_level = { 
+				goods = g:manowars
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:manowars
+				level = max_subventions
+			}
+			set_export_tariff_level = { 
+				goods = g:ironclads
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:ironclads
+				level = max_subventions
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					#scaled_gold_reserves > 0.25
+				}
+				NOT = {
+					OR = {
+						c:FRA ?= this			
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:clippers
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:clippers
+				level = high_subventions
+			}
+			set_export_tariff_level = { 
+				goods = g:steamers
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:steamers
+				level = high_subventions
+			}
+			set_export_tariff_level = { 
+				goods = g:manowars
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:manowars
+				level = high_subventions
+			}
+			set_export_tariff_level = { 
+				goods = g:ironclads
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:ironclads
+				level = high_subventions
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					#scaled_gold_reserves < 0.25
+					scaled_debt > 0
+				}
+				NOT = {
+					OR = {
+						c:FRA ?= this				
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:clippers
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:clippers
+				level = low_subventions
+			}
+			set_export_tariff_level = { 
+				goods = g:steamers
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:steamers
+				level = low_subventions
+			}
+			set_export_tariff_level = { 
+				goods = g:manowars
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:manowars
+				level = low_subventions
+			}
+			set_export_tariff_level = { 
+				goods = g:ironclads
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:ironclads
+				level = low_subventions
+			}
+		}
+		if = {
+			limit = {
+				
+				scaled_gold_reserves > 0.45
+				OR = {
+					c:GBR ?= this
+					c:FRA ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:manowars
+				level = max_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:manowars
+				level = max_tariffs
+			}
+			set_export_tariff_level = { 
+				goods = g:ironclads
+				level = max_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:ironclads
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					scaled_gold_reserves > 0.25
+				}
+				OR = {
+					c:GBR ?= this
+					c:FRA ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:manowars
+				level = high_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:manowars
+				level = max_tariffs
+			}
+			set_export_tariff_level = { 
+				goods = g:ironclads
+				level = high_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:ironclads
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.25
+					#scaled_debt > 0
+				}
+				OR = {
+					c:GBR ?= this
+					c:FRA ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:manowars
+				level = low_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:manowars
+				level = max_tariffs
+			}
+			set_export_tariff_level = { 
+				goods = g:ironclads
+				level = low_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:ironclads
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				scaled_gold_reserves > 0.45
+				NOT = {
+					OR = {
+						c:GBR ?= this
+						c:FRA ?= this				
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:manowars
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:manowars
+				level = max_subventions
+			}
+			set_export_tariff_level = { 
+				goods = g:ironclads
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:ironclads
+				level = max_subventions
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					#scaled_gold_reserves > 0.25
+				}
+				NOT = {
+					OR = {
+						c:GBR ?= this
+						c:FRA ?= this			
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:manowars
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:manowars
+				level = high_subventions
+			}
+			set_export_tariff_level = { 
+				goods = g:ironclads
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:ironclads
+				level = high_subventions
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					#scaled_gold_reserves < 0.25
+					scaled_debt > 0
+				}
+				NOT = {
+					OR = {
+						c:GBR ?= this
+						c:FRA ?= this				
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:manowars
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:manowars
+				level = low_subventions
+			}
+			set_export_tariff_level = { 
+				goods = g:ironclads
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:ironclads
+				level = low_subventions
+			}
+		}
+		if = {
+			limit = {
+				
+				scaled_gold_reserves > 0.45
+				OR = {
+					c:PRU ?= this
+					c:NGF ?= this
+					c:GER ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:small_arms
+				level = max_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:small_arms
+				level = max_tariffs
+			}
+			set_export_tariff_level = { 
+				goods = g:artillery
+				level = max_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:artillery
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					scaled_gold_reserves > 0.25
+				}
+				OR = {
+					c:PRU ?= this
+					c:NGF ?= this
+					c:GER ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:small_arms
+				level = high_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:small_arms
+				level = max_tariffs
+			}
+			set_export_tariff_level = { 
+				goods = g:artillery
+				level = high_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:artillery
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.25
+					#scaled_debt > 0
+				}
+				OR = {
+					c:PRU ?= this
+					c:NGF ?= this
+					c:GER ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:small_arms
+				level = low_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:small_arms
+				level = max_tariffs
+			}
+			set_export_tariff_level = { 
+				goods = g:artillery
+				level = low_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:artillery
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				scaled_gold_reserves > 0.45
+				NOT = {
+					OR = {
+						c:PRU ?= this
+						c:NGF ?= this
+						c:GER ?= this				
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:small_arms
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:small_arms
+				level = max_subventions
+			}
+			set_export_tariff_level = { 
+				goods = g:artillery
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:artillery
+				level = max_subventions
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					#scaled_gold_reserves > 0.25
+				}
+				NOT = {
+					OR = {
+						c:PRU ?= this
+						c:NGF ?= this
+						c:GER ?= this				
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:small_arms
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:small_arms
+				level = high_subventions
+			}
+			set_export_tariff_level = { 
+				goods = g:artillery
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:artillery
+				level = high_subventions
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					#scaled_gold_reserves < 0.25
+					scaled_debt > 0
+				}
+				NOT = {
+					OR = {
+						c:PRU ?= this
+						c:NGF ?= this
+						c:GER ?= this				
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:small_arms
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:small_arms
+				level = low_subventions
+			}
+			set_export_tariff_level = { 
+				goods = g:artillery
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:artillery
+				level = low_subventions
+			}
+		}
+		if = {
+			limit = {
+				
+				scaled_gold_reserves > 0.45
+				OR = {
+					c:PRU ?= this
+					c:NGF ?= this
+					c:GER ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:ammunition
+				level = max_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:ammunition
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					scaled_gold_reserves > 0.25
+				}
+				OR = {
+					c:PRU ?= this
+					c:NGF ?= this
+					c:GER ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:ammunition
+				level = high_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:ammunition
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.25
+					#scaled_debt > 0
+				}
+				OR = {
+					c:PRU ?= this
+					c:NGF ?= this
+					c:GER ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:ammunition
+				level = low_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:ammunition
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				scaled_gold_reserves > 0.45
+				NOT = {
+					OR = {
+						c:PRU ?= this
+						c:NGF ?= this
+						c:GER ?= this
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:ammunition
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:ammunition
+				level = max_subventions
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					#scaled_gold_reserves > 0.25
+				}
+				NOT = {
+					OR = {
+						c:PRU ?= this
+						c:NGF ?= this
+						c:GER ?= this
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:ammunition
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:ammunition
+				level = high_subventions
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					#scaled_gold_reserves < 0.25
+					scaled_debt > 0
+				}
+				NOT = {
+					OR = {
+						c:PRU ?= this
+						c:NGF ?= this
+						c:GER ?= this
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:ammunition
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:ammunition
+				level = low_subventions
+			}
+		}
+		if = {
+			limit = {
+				
+				scaled_gold_reserves > 0.45
+				OR = {
+					c:GBR ?= this
+					c:ITA ?= this
+					c:SAR ?= this
+					c:SIC ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:coal
+				level = max_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:coal
+				level = max_tariffs
+			}
+			set_export_tariff_level = { 
+				goods = g:sulfur
+				level = max_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:sulfur
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					scaled_gold_reserves > 0.25
+				}
+				OR = {
+					c:GBR ?= this
+					c:ITA ?= this
+					c:SAR ?= this
+					c:SIC ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:coal
+				level = high_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:coal
+				level = max_tariffs
+			}
+			set_export_tariff_level = { 
+				goods = g:sulfur
+				level = high_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:sulfur
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.25
+					#scaled_debt > 0
+				}
+				OR = {
+					c:GBR ?= this
+					c:ITA ?= this
+					c:SAR ?= this
+					c:SIC ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:coal
+				level = low_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:coal
+				level = max_tariffs
+			}
+			set_export_tariff_level = { 
+				goods = g:sulfur
+				level = low_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:sulfur
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				scaled_gold_reserves > 0.45
+				NOT = {
+					OR = {
+						c:GBR ?= this
+						c:ITA ?= this
+						c:SAR ?= this
+						c:SIC ?= this						
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:coal
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:coal
+				level = max_subventions
+			}
+			set_export_tariff_level = { 
+				goods = g:sulfur
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:sulfur
+				level = max_subventions
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					#scaled_gold_reserves > 0.25
+				}
+				NOT = {
+					OR = {
+						c:GBR ?= this
+						c:ITA ?= this
+						c:SAR ?= this
+						c:SIC ?= this						
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:coal
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:coal
+				level = high_subventions
+			}
+			set_export_tariff_level = { 
+				goods = g:sulfur
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:sulfur
+				level = high_subventions
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					#scaled_gold_reserves < 0.25
+					scaled_debt > 0
+				}
+				NOT = {
+					OR = {
+						c:GBR ?= this
+						c:ITA ?= this
+						c:SAR ?= this
+						c:SIC ?= this						
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:coal
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:coal
+				level = low_subventions
+			}
+			set_export_tariff_level = { 
+				goods = g:sulfur
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:sulfur
+				level = low_subventions
+			}
+		}
+		if = {
+			limit = {
+				
+				scaled_gold_reserves > 0.45
+				OR = {
+					c:AUS ?= this
+					c:RUS ?= this
+					c:ITA ?= this
+					c:SAR ?= this
+					c:SIC ?= this
+					c:SWE ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:iron
+				level = max_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:iron
+				level = max_tariffs
+			}
+			set_export_tariff_level = { 
+				goods = g:lead
+				level = max_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:lead
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					scaled_gold_reserves > 0.25
+				}
+				OR = {
+					c:AUS ?= this
+					c:RUS ?= this
+					c:ITA ?= this
+					c:SAR ?= this
+					c:SIC ?= this
+					c:SWE ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:iron
+				level = high_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:iron
+				level = max_tariffs
+			}
+			set_export_tariff_level = { 
+				goods = g:lead
+				level = high_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:lead
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.25
+					#scaled_debt > 0
+				}
+				OR = {
+					c:AUS ?= this
+					c:RUS ?= this
+					c:ITA ?= this
+					c:SAR ?= this
+					c:SIC ?= this
+					c:SWE ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:iron
+				level = low_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:iron
+				level = max_tariffs
+			}
+			set_export_tariff_level = { 
+				goods = g:lead
+				level = low_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:lead
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				scaled_gold_reserves > 0.45
+				NOT = {
+					OR = {
+						c:AUS ?= this
+						c:RUS ?= this
+						c:ITA ?= this
+						c:SAR ?= this
+						c:SIC ?= this
+						c:SWE ?= this				
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:iron
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:iron
+				level = max_subventions
+			}
+			set_export_tariff_level = { 
+				goods = g:lead
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:lead
+				level = max_subventions
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					#scaled_gold_reserves > 0.25
+				}
+				NOT = {
+					OR = {
+						c:AUS ?= this
+						c:RUS ?= this
+						c:ITA ?= this
+						c:SAR ?= this
+						c:SIC ?= this
+						c:SWE ?= this				
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:iron
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:iron
+				level = high_subventions
+			}
+			set_export_tariff_level = { 
+				goods = g:lead
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:lead
+				level = high_subventions
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					#scaled_gold_reserves < 0.25
+					scaled_debt > 0
+				}
+				NOT = {
+					OR = {
+						c:AUS ?= this
+						c:RUS ?= this
+						c:ITA ?= this
+						c:SAR ?= this
+						c:SIC ?= this
+						c:SWE ?= this				
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:iron
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:iron
+				level = low_subventions
+			}
+			set_export_tariff_level = { 
+				goods = g:lead
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:lead
+				level = low_subventions
+			}
+		}
+		if = {
+			limit = {
+				
+				scaled_gold_reserves > 0.45
+				OR = {
+					c:AUS ?= this
+					c:PER ?= this
+					c:CHI ?= this
+					c:TPG ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:grain
+				level = max_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:grain
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					scaled_gold_reserves > 0.25
+				}
+				OR = {
+					c:AUS ?= this
+					c:PER ?= this
+					c:CHI ?= this
+					c:TPG ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:grain
+				level = high_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:grain
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.25
+					#scaled_debt > 0
+				}
+				OR = {
+					c:AUS ?= this
+					c:PER ?= this
+					c:CHI ?= this
+					c:TPG ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:grain
+				level = low_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:grain
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				scaled_gold_reserves > 0.10
+				NOT = {
+					OR = {
+						c:AUS ?= this
+						c:PER ?= this
+						c:CHI ?= this
+						c:TPG ?= this
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:grain
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:grain
+				level = max_subventions
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.10
+					scaled_gold_reserves > 0
+				}
+				NOT = {
+					OR = {
+						c:AUS ?= this
+						c:PER ?= this
+						c:CHI ?= this
+						c:TPG ?= this
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:grain
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:grain
+				level = high_subventions
+			}
+		}
+		if = {
+			limit = {
+				scaled_debt > 0
+				NOT = {
+					OR = {
+						c:AUS ?= this
+						c:PER ?= this
+						c:CHI ?= this
+						c:TPG ?= this
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:grain
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:grain
+				level = low_subventions
+			}
+		}
+		if = {
+			limit = {
+				
+				scaled_gold_reserves > 0.45
+				OR = {
+					c:ARG ?= this
+					c:USA ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:meat
+				level = max_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:meat
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					scaled_gold_reserves > 0.25
+				}
+				OR = {
+					c:ARG ?= this
+					c:USA ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:meat
+				level = high_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:meat
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.25
+					#scaled_debt > 0
+				}
+				OR = {
+					c:ARG ?= this
+					c:USA ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:meat
+				level = low_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:meat
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				scaled_gold_reserves > 0.10
+				NOT = {
+					OR = {	
+						c:ARG ?= this
+						c:USA ?= this
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:meat
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:meat
+				level = max_subventions
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.10
+					scaled_gold_reserves > 0
+				}
+				NOT = {
+					OR = {	
+						c:ARG ?= this
+						c:USA ?= this
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:meat
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:meat
+				level = high_subventions
+			}
+		}
+		if = {
+			limit = {
+				scaled_debt > 0
+				NOT = {
+					OR = {	
+						c:ARG ?= this
+						c:USA ?= this
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:meat
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:meat
+				level = low_subventions
+			}
+		}
+		}
+		trigger_event = { 
+		id = ai_production_event.3
+		days = 1
+		}
+	}
+}
+
+############################################################################################################################################
+
+#COPY OF THE MAIN EVENT: NEEDED TO SPLITTED IN SEVERAL EVENTS TO AVOID ERRORS
+ai_production_event.3 = {
+    type = country_event
+	placement = ROOT
+	#hidden = yes
+	
+	title = ai_production_event.1.t
+	desc = ai_production_event.1.d
+	flavor = ai_production_event.1.f
+	
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+	
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	
+	duration = 1
+    
+    trigger = {
+		game_date > 1835.1.1
+		is_player = no
+    } 
+	
+    immediate = {
+	
+    }
+	
+	option = {
+		name = ai_production_event.1.a
+		default_option = yes
+		hidden_effect = {
+		if = {
+			limit = {
+				
+				scaled_gold_reserves > 0.45
+				OR = {
+					c:ARG ?= this
+					c:USA ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:meat
+				level = max_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:meat
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					scaled_gold_reserves > 0.25
+				}
+				OR = {
+					c:ARG ?= this
+					c:USA ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:meat
+				level = high_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:meat
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.25
+					#scaled_debt > 0
+				}
+				OR = {
+					c:ARG ?= this
+					c:USA ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:meat
+				level = low_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:meat
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				scaled_gold_reserves > 0.10
+				NOT = {
+					OR = {	
+						c:ARG ?= this
+						c:USA ?= this
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:meat
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:meat
+				level = max_subventions
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.10
+					scaled_gold_reserves > 0
+				}
+				NOT = {
+					OR = {	
+						c:ARG ?= this
+						c:USA ?= this
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:meat
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:meat
+				level = high_subventions
+			}
+		}
+		if = {
+			limit = {
+				scaled_debt > 0
+				NOT = {
+					OR = {	
+						c:ARG ?= this
+						c:USA ?= this
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:meat
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:meat
+				level = low_subventions
+			}
+		}
+		if = {
+			limit = {
+				
+				scaled_gold_reserves > 0.45
+				OR = {
+					c:GBR ?= this
+					c:BIC ?= this
+					c:BRZ ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:coffee
+				level = max_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:coffee
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					scaled_gold_reserves > 0.25
+				}
+				OR = {
+					c:GBR ?= this
+					c:BIC ?= this
+					c:BRZ ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:coffee
+				level = high_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:coffee
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.25
+					#scaled_debt > 0
+				}
+				OR = {
+					c:GBR ?= this
+					c:BIC ?= this
+					c:BRZ ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:coffee
+				level = low_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:coffee
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				scaled_gold_reserves > 0.10
+				NOT = {
+					OR = {
+						c:GBR ?= this
+						c:BIC ?= this
+						c:BRZ ?= this						
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:coffee
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:coffee
+				level = max_subventions
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.10
+					scaled_gold_reserves > 0
+				}
+				NOT = {
+					OR = {
+						c:GBR ?= this
+						c:BIC ?= this
+						c:BRZ ?= this						
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:coffee
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:coffee
+				level = high_subventions
+			}
+		}
+		if = {
+			limit = {
+				scaled_debt > 0
+				NOT = {
+					OR = {
+						c:GBR ?= this
+						c:BIC ?= this
+						c:BRZ ?= this						
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:coffee
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:coffee
+				level = low_subventions
+			}
+		}
+		if = {
+			limit = {
+				
+				scaled_gold_reserves > 0.45
+				OR = {
+					c:GBR ?= this
+					c:BIC ?= this
+					c:PER ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:opium
+				level = max_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:opium
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					scaled_gold_reserves > 0.25
+				}
+				OR = {
+					c:GBR ?= this
+					c:BIC ?= this
+					c:PER ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:opium
+				level = high_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:opium
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.25
+					#scaled_debt > 0
+				}
+				OR = {
+					c:GBR ?= this
+					c:BIC ?= this
+					c:PER ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:opium
+				level = low_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:opium
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				scaled_gold_reserves > 0.45
+				NOT = {
+					OR = {
+						c:GBR ?= this
+						c:BIC ?= this
+						c:PER ?= this						
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:opium
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:opium
+				level = max_subventions
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					#scaled_gold_reserves > 0.25
+				}
+				NOT = {
+					OR = {
+						c:GBR ?= this
+						c:BIC ?= this
+						c:PER ?= this						
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:opium
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:opium
+				level = high_subventions
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					#scaled_gold_reserves < 0.25
+					scaled_debt > 0
+				}
+				NOT = {
+					OR = {
+						c:GBR ?= this
+						c:BIC ?= this
+						c:PER ?= this						
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:opium
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:opium
+				level = low_subventions
+			}
+		}
+		if = {
+			limit = {
+				
+				scaled_gold_reserves > 0.45
+				OR = {
+					#c:JAP ?= this
+					c:CHI ?= this
+					c:TPG ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:tea
+				level = max_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:tea
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					scaled_gold_reserves > 0.25
+				}
+				OR = {
+					#c:JAP ?= this
+					c:CHI ?= this
+					c:TPG ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:tea
+				level = high_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:tea
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.25
+					#scaled_debt > 0
+				}
+				OR = {
+					#c:JAP ?= this
+					c:CHI ?= this
+					c:TPG ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:tea
+				level = low_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:tea
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				scaled_gold_reserves > 0.10
+				NOT = {
+					OR = {
+						#c:JAP ?= this
+						c:CHI ?= this
+						c:TPG ?= this
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:tea
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:tea
+				level = max_subventions
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.10
+					scaled_gold_reserves > 0
+				}
+				NOT = {
+					OR = {
+						#c:JAP ?= this
+						c:CHI ?= this
+						c:TPG ?= this
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:tea
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:tea
+				level = high_subventions
+			}
+		}
+		if = {
+			limit = {
+				scaled_debt > 0
+				NOT = {
+					OR = {
+						#c:JAP ?= this
+						c:CHI ?= this
+						c:TPG ?= this
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:tea
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:tea
+				level = low_subventions
+			}
+		}
+		if = {
+			limit = {
+				
+				scaled_gold_reserves > 0.45
+				OR = {
+					c:TUR ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:tobacco
+				level = max_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:tobacco
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					scaled_gold_reserves > 0.25
+				}
+				OR = {
+					c:TUR ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:tobacco
+				level = high_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:tobacco
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.25
+					#scaled_debt > 0
+				}
+				OR = {
+					c:TUR ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:tobacco
+				level = low_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:tobacco
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				scaled_gold_reserves > 0.45
+				NOT = {
+					OR = {
+						c:TUR ?= this						
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:tobacco
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:tobacco
+				level = max_subventions
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					#scaled_gold_reserves > 0.25
+				}
+				NOT = {
+					OR = {
+						c:TUR ?= this						
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:tobacco
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:tobacco
+				level = high_subventions
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					#scaled_gold_reserves < 0.25
+					scaled_debt > 0
+				}
+				NOT = {
+					OR = {
+						c:TUR ?= this						
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:tobacco
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:tobacco
+				level = low_subventions
+			}
+		}
+		if = {
+			limit = {
+				
+				scaled_gold_reserves > 0.45
+				OR = {
+					c:BRZ ?= this
+					c:MEX ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:sugar
+				level = max_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:sugar
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					scaled_gold_reserves > 0.25
+				}
+				OR = {
+					c:BRZ ?= this
+					c:MEX ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:sugar
+				level = high_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:sugar
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.25
+					#scaled_debt > 0
+				}
+				OR = {
+					c:BRZ ?= this
+					c:MEX ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:sugar
+				level = low_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:sugar
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				scaled_gold_reserves > 0.45
+				NOT = {
+					OR = {
+						c:BRZ ?= this
+						c:MEX ?= this						
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:sugar
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:sugar
+				level = max_subventions
+			}
+		}	
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					#scaled_gold_reserves > 0.25
+				}
+				NOT = {
+					OR = {
+						c:BRZ ?= this
+						c:MEX ?= this						
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:sugar
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:sugar
+				level = high_subventions
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					#scaled_gold_reserves < 0.25
+					scaled_debt > 0
+				}
+				NOT = {
+					OR = {
+						c:BRZ ?= this
+						c:MEX ?= this						
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:sugar
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:sugar
+				level = low_subventions
+			}
+		}
+		if = {
+			limit = {
+				
+				scaled_gold_reserves > 0.45
+				OR = {
+					c:SPA ?= this
+					c:NET ?= this
+					c:MEX ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:fruit
+				level = max_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:fruit
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					scaled_gold_reserves > 0.25
+				}
+				OR = {
+					c:SPA ?= this
+					c:NET ?= this
+					c:MEX ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:fruit
+				level = high_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:fruit
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.25
+					#scaled_debt > 0
+				}
+				OR = {
+					c:SPA ?= this
+					c:NET ?= this
+					c:MEX ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:fruit
+				level = low_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:fruit
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				scaled_gold_reserves > 0.10
+				NOT = {
+					OR = {
+						c:SPA ?= this
+						c:NET ?= this	
+						c:MEX ?= this
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:fruit
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:fruit
+				level = max_subventions
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.10
+					scaled_gold_reserves > 0
+				}
+				NOT = {
+					OR = {
+						c:SPA ?= this
+						c:NET ?= this	
+						c:MEX ?= this
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:fruit
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:fruit
+				level = high_subventions
+			}
+		}
+		if = {
+			limit = {
+				scaled_debt > 0
+				NOT = {
+					OR = {
+						c:SPA ?= this
+						c:NET ?= this	
+						c:MEX ?= this
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:fruit
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:fruit
+				level = low_subventions
+			}
+		}
+		if = {
+			limit = {
+				
+				scaled_gold_reserves > 0.45
+				OR = {
+					c:TUR ?= this
+					c:JAP ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:silk
+				level = max_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:silk
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					scaled_gold_reserves > 0.25
+				}
+				OR = {
+					c:TUR ?= this
+					c:JAP ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:silk
+				level = high_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:silk
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.25
+					#scaled_debt > 0
+				}
+				OR = {
+					c:TUR ?= this
+					c:JAP ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:silk
+				level = low_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:silk
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				scaled_gold_reserves > 0.45
+				NOT = {
+					OR = {
+						c:TUR ?= this
+						c:JAP ?= this						
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:silk
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:silk
+				level = max_subventions
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					#scaled_gold_reserves > 0.25
+				}
+				NOT = {
+					OR = {
+						c:TUR ?= this
+						c:JAP ?= this						
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:silk
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:silk
+				level = high_subventions
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					#scaled_gold_reserves < 0.25
+					scaled_debt > 0
+				}
+				NOT = {
+					OR = {
+						c:TUR ?= this
+						c:JAP ?= this							
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:silk
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:silk
+				level = low_subventions
+			}
+		}
+		if = {
+			limit = {
+				
+				scaled_gold_reserves > 0.45
+				OR = {
+					c:ITA ?= this
+					c:SAR ?= this
+					c:SIC ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:wine
+				level = max_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:wine
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					scaled_gold_reserves > 0.25
+				}
+				OR = {
+					c:ITA ?= this
+					c:SAR ?= this
+					c:SIC ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:wine
+				level = high_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:wine
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.25
+					#scaled_debt > 0
+				}
+				OR = {
+					c:ITA ?= this
+					c:SAR ?= this
+					c:SIC ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:wine
+				level = low_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:wine
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				scaled_gold_reserves > 0.10
+				NOT = {
+					OR = {
+						c:ITA ?= this
+						c:SAR ?= this
+						c:SIC ?= this						
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:wine
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:wine
+				level = max_subventions
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.10
+					scaled_gold_reserves > 0
+				}
+				NOT = {
+					OR = {
+						c:ITA ?= this
+						c:SAR ?= this
+						c:SIC ?= this						
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:wine
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:wine
+				level = high_subventions
+			}
+		}
+		if = {
+			limit = {
+				scaled_debt > 0
+				NOT = {
+					OR = {
+						c:ITA ?= this
+						c:SAR ?= this
+						c:SIC ?= this						
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:wine
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:wine
+				level = low_subventions
+			}
+		}
+		if = {
+			limit = {
+				
+				scaled_gold_reserves > 0.45
+				OR = {
+					c:RUS ?= this
+					c:SWE ?= this
+					c:BRZ ?= this
+					c:MEX ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:wood
+				level = max_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:wood
+				level = max_tariffs
+			}
+			set_export_tariff_level = { 
+				goods = g:hardwood
+				level = max_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:hardwood
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					scaled_gold_reserves > 0.25
+				}
+				OR = {
+					c:RUS ?= this
+					c:SWE ?= this
+					c:BRZ ?= this
+					c:MEX ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:wood
+				level = high_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:wood
+				level = max_tariffs
+			}
+			set_export_tariff_level = { 
+				goods = g:hardwood
+				level = high_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:hardwood
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.25
+					#scaled_debt > 0
+				}
+				OR = {
+					c:RUS ?= this
+					c:SWE ?= this
+					c:BRZ ?= this
+					c:MEX ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:wood
+				level = low_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:wood
+				level = max_tariffs
+			}
+			set_export_tariff_level = { 
+				goods = g:hardwood
+				level = low_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:hardwood
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				scaled_gold_reserves > 0.45
+				NOT = {
+					OR = {
+						c:RUS ?= this
+						c:SWE ?= this
+						c:BRZ ?= this
+						c:MEX ?= this						
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:wood
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:wood
+				level = max_subventions
+			}
+			set_export_tariff_level = { 
+				goods = g:hardwood
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:hardwood
+				level = max_subventions
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					#scaled_gold_reserves > 0.25
+				}
+				NOT = {
+					OR = {
+						c:RUS ?= this
+						c:SWE ?= this
+						c:BRZ ?= this
+						c:MEX ?= this						
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:wood
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:wood
+				level = high_subventions
+			}
+			set_export_tariff_level = { 
+				goods = g:hardwood
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:hardwood
+				level = high_subventions
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					#scaled_gold_reserves < 0.25
+					scaled_debt > 0
+				}
+				NOT = {
+					OR = {
+						c:RUS ?= this
+						c:SWE ?= this
+						c:BRZ ?= this
+						c:MEX ?= this						
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:wood
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:wood
+				level = low_subventions
+			}
+			set_export_tariff_level = { 
+				goods = g:hardwood
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:hardwood
+				level = low_subventions
+			}
+		}
+		if = {
+			limit = {
+				
+				scaled_gold_reserves > 0.45
+				OR = {
+					c:BRZ ?= this
+					c:GBR ?= this
+					c:BIC ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:rubber
+				level = max_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:rubber
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					scaled_gold_reserves > 0.25
+				}
+				OR = {
+					c:BRZ ?= this
+					c:GBR ?= this
+					c:BIC ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:rubber
+				level = high_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:rubber
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.25
+					#scaled_debt > 0
+				}
+				OR = {
+					c:BRZ ?= this
+					c:GBR ?= this
+					c:BIC ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:rubber
+				level = low_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:rubber
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				scaled_gold_reserves > 0.45
+				NOT = {
+					OR = {
+						c:BRZ ?= this
+						c:GBR ?= this
+						c:BIC ?= this			
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:rubber
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:rubber
+				level = max_subventions
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					#scaled_gold_reserves > 0.25
+				}
+				NOT = {
+					OR = {
+						c:BRZ ?= this
+						c:GBR ?= this
+						c:BIC ?= this			
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:rubber
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:rubber
+				level = high_subventions
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					#scaled_gold_reserves < 0.25
+					scaled_debt > 0
+				}
+				NOT = {
+					OR = {
+						c:BRZ ?= this
+						c:GBR ?= this
+						c:BIC ?= this			
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:rubber
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:rubber
+				level = low_subventions
+			}
+		}
+		if = {
+			limit = {
+				
+				scaled_gold_reserves > 0.45
+				OR = {
+					c:JAP ?= this
+					c:SWE ?= this
+					c:ARG ?= this
+					#c:CHI ?= this
+					#c:TPG ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:fish
+				level = max_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:fish
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.45
+					scaled_gold_reserves > 0.25
+				}
+				OR = {
+					c:JAP ?= this
+					c:SWE ?= this
+					c:ARG ?= this
+					#c:CHI ?= this
+					#c:TPG ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:fish
+				level = high_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:fish
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.25
+					#scaled_debt > 0
+				}
+				OR = {
+					c:JAP ?= this
+					c:SWE ?= this
+					c:ARG ?= this
+					#c:CHI ?= this
+					#c:TPG ?= this
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:fish
+				level = low_subventions
+			}
+			set_import_tariff_level = { 
+				goods = g:fish
+				level = max_tariffs
+			}
+		}
+		if = {
+			limit = {
+				scaled_gold_reserves > 0.10
+				NOT = {
+					OR = {
+						c:JAP ?= this
+						c:SWE ?= this
+						c:ARG ?= this
+						#c:CHI ?= this
+						#c:TPG ?= this
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:fish
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:fish
+				level = max_subventions
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					scaled_gold_reserves < 0.10
+					scaled_gold_reserves > 0
+				}
+				NOT = {
+					OR = {
+						c:JAP ?= this
+						c:SWE ?= this
+						c:ARG ?= this
+						#c:CHI ?= this
+						#c:TPG ?= this
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:fish
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:fish
+				level = high_subventions
+			}
+		}
+		if = {
+			limit = {
+				scaled_debt > 0
+				NOT = {
+					OR = {
+						c:JAP ?= this
+						c:SWE ?= this
+						c:ARG ?= this
+						#c:CHI ?= this
+						#c:TPG ?= this
+					}
+				}
+			}
+			set_export_tariff_level = { 
+				goods = g:fish
+				level = max_tariffs
+			}
+			set_import_tariff_level = { 
+				goods = g:fish
+				level = low_subventions
+			}
+		}
+		}
+		trigger_event = { 
+		id = ai_production_event.1
+		days = 1
+		}
+	}
+}

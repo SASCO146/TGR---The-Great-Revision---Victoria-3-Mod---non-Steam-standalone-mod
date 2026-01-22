@@ -1,0 +1,64 @@
+﻿NEconomy = {
+
+	PRICE_RANGE = 0.85																							#0.75			# min price of a good is base * (1 - PRICE_RANGE), Max price is base * (1 + PRICE_RANGE), PRICE_RANGE is locked to [0-1]
+	BUY_SELL_DIFF_AT_MAX_FACTOR = 1.65																			#2				# the difference between buy/consumption and sell/production at min/max pricing, e.g. if set to 4 then if buy orders are 4x sell orders price is maxed
+
+	TARIFF_LEVEL_COOLDOWN_GRACE_PERIOD_DAYS = 1																	#7				# After changing a tariff level, it takes this many days before the cooldown activates (to give you a chance to change your mind)
+	TARIFF_LEVEL_COOLDOWN_MONTHS = 3																			#3				# After changing a tariff level, you must wait this long to change it again
+
+	REINVESTMENT_EFFICIENCY_MAX = 3																				#3.0			# Maximum conversion of reinvestment to investment pool
+	REINVESTMENT_BASE_EFFICIENCY_THRESHOLD = 50000000															#50000000		# Below this amount of GDP, increase reinvestment multiplier on a linear scale up to REINVESTMENT_EFFICIENCY_MAX at 0
+
+	DEFAULT_EXPORT_TARIFFS = no_tariffs_or_subventions															#low_tariffs	# The default export tariff level that is applied when nothing is set in history
+	DEFAULT_IMPORT_TARIFFS = no_tariffs_or_subventions															#low_tariffs	# The default import tariff level that is applied when nothing is set in history
+	
+	# This much of relative advantage translates into a multiplier on price
+	# Applied to the delta between relative advantage and 1
+	# For example, if TRADE_CENTER_ADVANTAGE_PRICE_MULTIPLIER is 0.5 and relative advantage is 2, then the price multiplier is 1 + ( ( 2 - 1 ) * 0.5 ) = 1.5	
+	TRADE_CENTER_ADVANTAGE_PRICE_MULTIPLIER = 0.001																#0.25
+	
+	TRADE_CENTER_ADVANTAGE_BASE = 100																			#100			# Base amount of advantage that Trade Centers have	
+	TRADE_CENTER_ADVANTAGE_MARKET_AREA_PRODUCTION_FACTOR = 300													#200 			# Trade Centers get this amount of export advantage for market area production (scaled against global production/consumption, multiplied by Market Access)
+	TRADE_CENTER_ADVANTAGE_TRADE_AGREEMENT_FACTOR = 200															#100			# Trade Centers get this amount of export/import advantage, scaled against % of opposite-direction trade is from markets covered by trade agreements
+	
+	TRADE_CENTER_PREFERENCE_TRADE_AGREEMENT_MULTIPLIER = 5														#4.0			# Added to weight multiplier for each Trade Agreement between the two countries
+	TRADE_CENTER_PREFERENCE_NO_INTEREST_DIVISOR = 0.01															#0.25			# Added to weight divisor for each side that lacks an Interest in the other's market
+
+	COMPANY_MINIMUM_LEVELS_PER_HQ = 1																			#5				# Minimum building levels per HQ required to establish or maintain a company
+	
+	BUILDING_LAYOFF_HIRING_COOLDOWN_WEEKS = 2																	#4				# If a building does layoffs, don't hire anymore workers for at least this amount of weeks
+
+	AUTO_DOWNSIZE_BUILDING_MIN_EMPTY_PRIVATE_LEVELS = 1.0																		# A (non Trade Center) building must be missing at least this many privately held levels of employment to start considering auto-downsizing (both this and the below requirement are applied)
+	AUTO_DOWNSIZE_BUILDING_MIN_EMPTY_FRACTION = 0.1																				# A (non Trade Center) building must be missing at least this many levels of employment (in relative numbers) to start considering auto-downsizing (both this and the above requirement are applied)
+	AUTO_DOWNSIZE_BUILDING_MIN_UNUSED_TRADE_CAPACITY_FRACTION = 0.01											#0.1			# A Trade Center must have at least this much unused Trade Capacity (as a fraction of the whole) to consider auto downsizing
+	AUTO_DOWNSIZE_BUILDING_MIN_UNUSED_TRADE_CAPACITY = 500														#20				# A Trade Center must have at least this much unused Trade Capacity (in absolute numbers) to consider auto downsizing
+	AUTO_DOWNSIZE_BUILDING_MONTHS_TO_WAIT = 3																	#6				# After a building decides to start auto-downsizing, wait this many months before actually starting to downsize, in case conditions change
+	
+	TARIFF_LEVEL_EFFECT_LOW = 0.25																								# The fraction of tariff rate applied at low level
+	TARIFF_LEVEL_EFFECT_HIGH = 0.50																								# The fraction of tariff rate applied at high level
+	TARIFF_LEVEL_EFFECT_MAXIMUM = 1.0																							# The fraction of tariff rate applied at maximum level
+
+	SUBVENTION_LEVEL_EFFECT_LOW = 0.25																							# The fraction of subvention rate applied at low level
+	SUBVENTION_LEVEL_EFFECT_HIGH = 0.50																							# The fraction of subvention rate applied at high level
+	SUBVENTION_LEVEL_EFFECT_MAXIMUM = 1.0																						# The fraction of subvention rate applied at maximum level
+	
+	BUILDING_PROFIT_TARGET_TO_RAISE_WAGES = 0.25																				# Required profit margin to consider raising wages for SoL or employment reasons, with BUILDING_WEEKS_BETWEEN_PAY_CHANGES weeks cooldown
+	BUILDING_PROFIT_TARGET_TO_LOWER_WAGES = 0.05																#0.15			# If profit margin is this or below, buildings should lower their wages, with BUILDING_WEEKS_BETWEEN_PAY_CHANGES weeks cooldown
+	BUILDING_PROFIT_TARGET_TO_WITHDRAW_CASH = 0.20																#0.15			# If profit margin is this or below, buildings should withdraw money from the cash reserves to make up the difference
+	BUILDING_PROFIT_TARGET_TO_HIRE_EMPLOYEES = 0.25																				# If profit margin is this or above, buildings should try to hire new workers
+
+	
+}
+
+NPops = {
+
+	# To allow local goods to properly compete with non-local ones in large markets, we add a fraction of the market production of the local good that is equal to ( 1 - the state's GDP share ) * this
+	# This is only done for the purposes of goods substitution supply and *not* for price calculations
+	LOCAL_GOODS_SUBSTITUTION_SUPPLY_GDP_FACTOR = 0.05															#0.25
+
+	DEFAULT_PRESTIGE_GOODS_DEMAND_INCREASE = 1.0																#0.5			# Demand for goods is multiplied by ( 1 + this ), scaled by how much of the local supply is prestige goods, can be overriden in pop need
+	PRESTIGE_GOOD_SOL_BONUS_SCALING = 1.0																		#0.4 			# Added multiplier to SoL, scales with % of pop buy package that is prestige goods
+	PRESTIGE_GOOD_SOL_MAX_BONUS = 1.0																			#0.2 			# Added multiplier to SoL from prestige goods cannot be higher than this
+
+	
+}

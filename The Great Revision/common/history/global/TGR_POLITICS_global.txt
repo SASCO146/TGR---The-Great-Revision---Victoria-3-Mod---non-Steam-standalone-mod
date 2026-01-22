@@ -1,0 +1,63 @@
+﻿# This is executed last among all history  
+GLOBAL = {
+
+	every_country = {
+		ig:ig_armed_forces = { add_ideology = ideology_government_armed_forces }
+	}
+	
+	every_country = {
+		ig:ig_devout = { add_ideology = ideology_government_devout }
+	}
+	
+	every_country = {
+		ig:ig_industrialists = { add_ideology = ideology_government_industrialist }
+	}
+	
+	every_country = {
+		ig:ig_intelligentsia = { add_ideology = ideology_government_intelligentsia }
+	}
+	
+	every_country = {
+		ig:ig_landowners = { add_ideology = ideology_government_landowners }
+	}
+	
+	every_country = {
+		ig:ig_petty_bourgeoisie = { add_ideology = ideology_government_petty_bourgeoisie }
+	}
+	
+	every_country = {
+		ig:ig_rural_folk = { add_ideology = ideology_government_rural_folk }
+	}
+	
+	every_country = {
+		ig:ig_trade_unions = { add_ideology = ideology_government_trade_unions }
+	}
+	
+	every_country = {
+		activate_law = law_type:law_local_autonomies
+	}
+	
+	every_country = {
+		activate_law = law_type:law_chamber_of_deputies
+	}
+	
+	every_country = {
+		if = {
+			limit = {
+				OR = {
+					c:GBR = this	
+					c:FRA = this 
+					c:NET = this	
+					c:BEL = this		
+					c:USA = this			
+					c:BRZ = this
+						
+				}
+			}
+			
+			activate_law = law_type:law_proportional_system
+			
+		}
+	}
+	
+}

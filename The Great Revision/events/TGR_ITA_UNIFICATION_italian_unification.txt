@@ -1,0 +1,1416 @@
+﻿namespace = great_revision_italian_unification
+ 
+# TGR - TRIGGER THE RISORGIMENTO STARTING
+great_revision_italian_unification.10 = {
+	type = country_event
+	placement = ROOT
+
+	title = great_revision_italian_unification.10.t
+	desc = great_revision_italian_unification.10.d
+	flavor = great_revision_italian_unification.10.f
+
+	event_image = {
+		video = "votp_garibaldi"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+
+	trigger = {
+		# Fired by JE startup
+	}
+
+	immediate = {
+		root = {
+			save_scope_as = italian_unifier_candidate
+		}
+	}
+
+	option = {
+		name = great_revision_italian_unification.10.a
+		ai_chance = {
+			base = 40
+			modifier = {
+				trigger = {
+					c:SAR ?= this
+				}
+				add = 50
+			}
+			modifier = {
+				trigger = {
+					c:SIC ?= this
+				}
+				add = -35
+			}
+		}
+		default_option = yes
+		custom_tooltip = {
+			text = risorgimento_unifying_stance_set_tt
+			set_variable = risorgimento_unifying_stance
+		}
+		every_interest_group = {
+			limit = {
+				OR = {
+					has_ideology = ideology:ideology_patriotic
+					has_ideology = ideology:ideology_liberal
+					has_ideology = ideology:ideology_liberal_modern
+					leader = {
+						OR = {						
+							has_ideology = ideology:ideology_radical
+							has_ideology = ideology:ideology_jingoist_leader
+						}
+					}
+				}
+			}
+			root = {
+				if = {
+					limit = {
+						country_has_primary_culture = cu:south_italian
+					}
+					add_loyalists = {
+						value = medium_radicals
+						culture = cu:south_italian
+						interest_group = prev
+					}
+				}
+				if = {
+					limit = {
+						country_has_primary_culture = cu:north_italian
+					}
+					add_loyalists = {
+						value = medium_radicals
+						culture = cu:north_italian
+						interest_group = prev
+					}
+				}
+			}
+			add_modifier = {
+				name = modifier_risorgimento_supporters
+				months = normal_modifier_time
+			}
+		}
+		add_modifier = {
+			name = modifier_risorgimento_support
+			months = long_modifier_time
+			is_decaying = yes
+		}
+		every_country = {
+			limit = {
+				has_interest_marker_in_region = region_italy
+				NOT = {
+					THIS = ROOT
+				}
+			}
+			post_notification = ita_italian_unification_intent
+		}
+		if = {
+			limit = {
+				is_ai = yes
+				is_unification_candidate = ITA
+			}
+			set_strategy = ai_strategy_unify_italy
+		}
+	}
+	option = {
+		name = great_revision_italian_unification.10.b
+		ai_chance = {
+			base = 15
+			modifier = {
+				trigger = {
+					has_law = law_type:law_theocracy
+				}
+				add = 50
+			}
+			modifier = {
+				trigger = {
+					has_law = law_type:law_traditionalism
+				}
+				add = 50
+			}
+			modifier = {
+				trigger = {
+					ig:ig_intelligentsia = {
+						is_in_government = yes
+					}
+				}
+				add = -25
+			}
+		}
+		every_interest_group = {
+			limit = {
+				OR = {
+					is_interest_group_type = ig_landowners
+					is_interest_group_type = ig_devout
+					is_interest_group_type = ig_rural_folk
+				}
+				NOT = {
+					leader = {
+						OR = {						
+							has_ideology = ideology:ideology_radical
+							has_ideology = ideology:ideology_jingoist_leader
+						}
+					}
+				}
+			}
+			root = {
+				if = {
+					limit = {
+						country_has_primary_culture = cu:south_italian
+					}
+					add_loyalists = {
+						value = medium_radicals
+						interest_group = prev
+					}
+				}
+				if = {
+					limit = {
+						country_has_primary_culture = cu:north_italian
+					}
+					add_loyalists = {
+						value = medium_radicals
+						interest_group = prev
+					}
+				}
+			}
+			add_modifier = {
+				name = modifier_risorgimento_opponents
+				months = normal_modifier_time
+			}
+		}
+		add_modifier = {
+			name = modifier_risorgimento_opposition
+			months = long_modifier_time
+			is_decaying = yes
+		}
+		set_variable = risorgimento_anti_unifying_stance
+	}
+}
+
+# TGR - TRIGGER THE TRADE AGREEMENT WITH EMILIAN DUCHIES
+great_revision_italian_unification.1 = {
+	type = country_event
+	placement = ROOT
+
+	title = great_revision_italian_unification.1.t
+	desc = great_revision_italian_unification.1.d
+	flavor = great_revision_italian_unification.1.f
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+
+	trigger = {
+	
+	}
+
+	immediate = {
+
+	}
+
+	option = {
+		name = great_revision_italian_unification.1.a
+		default_option = yes
+		trigger_event = {
+			id = great_revision_italian_unification.2
+			popup = yes
+			months = 12
+		}
+	}
+}
+
+# TGR - TRIGGER THE EMILIAN DUCHIES INTEGRATION
+great_revision_italian_unification.2 = {
+	type = country_event
+	placement = ROOT
+
+	title = great_revision_italian_unification.2.t
+	desc = great_revision_italian_unification.2.d
+	flavor = great_revision_italian_unification.2.f
+
+	event_image = {
+		video = "europenorthamerica_capitalists_meeting"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+
+	trigger = {
+	
+	}
+
+	immediate = {
+
+	}
+
+	option = {
+		name = great_revision_italian_unification.2.a
+		default_option = yes
+		if = {
+			limit = {
+				exists = c:LUC
+			}
+			annex_with_incorporation = c:LUC
+		}
+		if = {
+			limit = {
+				exists = c:PAR
+			}
+			annex_with_incorporation = c:PAR
+		}
+		if = {
+			limit = {
+				exists = c:MOD
+			}
+			annex_with_incorporation = c:MOD
+		}
+		create_incident = {
+			country = root
+			value = 10
+		}
+		add_modifier = {
+			name = great_revision_italian_unification_emilian_integration
+			months = 24
+		}
+	}
+}
+
+# TGR - TRIGGER INCREASE RELATIONSHIP WITH TUSCANY
+great_revision_italian_unification.3 = {
+	type = country_event
+	placement = ROOT
+
+	title = great_revision_italian_unification.3.t
+	desc = great_revision_italian_unification.3.d
+	flavor = great_revision_italian_unification.3.f
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+
+	trigger = {
+	
+	}
+
+	immediate = {
+
+	}
+
+	option = {
+		name = great_revision_italian_unification.3.a
+		default_option = yes
+		change_relations = {
+			country = c:TUS
+			value = 100
+		}
+		trigger_event = {
+			id = great_revision_italian_unification.4
+			popup = yes
+			months = 12
+		}
+		add_modifier = {
+			name = great_revision_italian_unification_tuscany_treaty
+			months = 12
+		}
+	}
+}
+
+# TGR - TRIGGER THE ALLIANCE WITH TUSCANY
+great_revision_italian_unification.4 = {
+	type = country_event
+	placement = ROOT
+
+	title = great_revision_italian_unification.4.t
+	desc = great_revision_italian_unification.4.d
+	flavor = great_revision_italian_unification.4.f
+
+	event_image = {
+		video = "unspecific_military_parade"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+
+	trigger = {
+	
+	}
+
+	immediate = {
+
+	}
+
+	option = {
+		name = great_revision_italian_unification.4.a
+		default_option = yes
+		custom_tooltip = {
+			text = great_revision_italian_unification_tuscany_alliance_tt
+		}
+		root = {
+			create_treaty = {
+				first_country = root
+				second_country = c:TUS
+				is_draft = no
+				binding_period = { years = 20 }
+				articles_to_create = {
+					{
+						article = alliance
+					}
+				}
+			}
+		}		
+		add_modifier = {
+			name = great_revision_italian_unification_tuscany_alliance
+			months = 120
+		}
+	}
+}
+
+# TGR - TRIGGER THE EVENT RADICALS IN TWO SICILIES
+great_revision_italian_unification.5 = {
+	type = country_event
+	placement = ROOT
+
+	title = great_revision_italian_unification.5.t
+	desc = great_revision_italian_unification.5.d
+	flavor = great_revision_italian_unification.5.f
+
+	event_image = {
+		video = "europenorthamerica_springtime_of_nations"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+
+	trigger = {
+	
+	}
+
+	immediate = {
+
+	}
+
+	option = {
+		name = great_revision_italian_unification.5.a
+		default_option = yes
+	}
+}
+
+# TGR - TRIGGER THE EVENT TO MAKE REBELS SEIZE TWO SICILIES AND JOIN US
+great_revision_italian_unification.6 = {
+	type = country_event
+	placement = ROOT
+
+	title = great_revision_italian_unification.6.t
+	desc = great_revision_italian_unification.6.d
+	flavor = great_revision_italian_unification.6.f
+
+	event_image = {
+		video = "europenorthamerica_springtime_of_nations"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+
+	trigger = {
+		exists = c:SAR
+		this = c:SAR
+		exists = c:SIC
+		any_country = {
+			this = c:SIC
+			has_revolution = no
+			NOT = { has_law = law_type:law_monarchy }
+		}
+	}
+
+	immediate = {
+		
+	}
+
+	option = {
+		name = great_revision_italian_unification.6.a
+		ai_chance = {
+			base = 100
+		}
+		default_option = yes
+		create_incident = {
+			country = scope:italian_pannational_country
+			value = 20
+		}
+		if = {
+			limit = {
+				scope:italian_pannational_country = {
+					is_player = yes
+				}
+			}
+			scope:italian_pannational_country = {
+				play_as = root
+			}
+		}
+		if = {
+			limit = {
+				exists = c:SIC
+			}
+			annex_with_incorporation = c:SIC
+		}
+	}
+	option = {
+		name = great_revision_italian_unification.6.b
+		ai_chance = {
+			base = 0
+		}
+		create_diplomatic_pact = {
+			country = c:SIC
+			type = puppet
+		}
+		create_incident = {
+			country = c:SIC
+			value = 10
+		}
+	}
+}
+
+# TGR - TRIGGER THE EVENT AFTER COMPLETE JE "TWO SICILIES"
+great_revision_italian_unification.7 = {
+	type = country_event
+	placement = ROOT
+
+	title = great_revision_italian_unification.7.t
+	desc = great_revision_italian_unification.7.d
+	flavor = great_revision_italian_unification.7.f
+
+	event_image = {
+		video = "unspecific_world_fair"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+
+	trigger = {
+	
+	}
+
+	immediate = {
+
+	}
+
+	option = {
+		name = great_revision_italian_unification.7.a
+		default_option = yes
+		trigger_event = {
+			id = great_revision_italian_unification.8
+			popup = yes
+			months = 12
+		}
+		every_scope_state = {
+			limit = {
+				state_region = {
+					is_homeland = cu:south_italian
+				}
+			}
+			if = {
+				limit = {
+					ROOT = {
+						country_rank >= rank_value:major_power
+					}
+				}
+				add_loyalists_in_state = {
+					value = 0.25
+					culture = cu:south_italian
+				}
+			}
+			else = {
+				add_loyalists_in_state = {
+					value = 0.25
+					culture = cu:south_italian
+				}
+			}
+		}
+	}
+}
+
+# TGR - TRIGGER THE EVENT TO ANNEX TUSCANY
+great_revision_italian_unification.8 = {
+	type = country_event
+	placement = ROOT
+
+	title = great_revision_italian_unification.8.t
+	desc = great_revision_italian_unification.8.d
+	flavor = great_revision_italian_unification.8.f
+
+	event_image = {
+		video = "unspecific_ruler_speaking_to_people"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+
+	trigger = {
+	
+	}
+
+	immediate = {
+
+	}
+
+	option = {
+		name = great_revision_italian_unification.8.a
+		default_option = yes
+		if = {
+			limit = {
+				exists = c:TUS
+			}
+			annex_with_incorporation = c:TUS
+		}
+		create_incident = {
+			country = c:TUS
+			value = 10
+		}
+		if = {
+			limit = {
+				exists = c:LUC
+			}
+			annex_with_incorporation = c:LUC
+		}
+		if = {
+			limit = {
+				exists = c:PAR
+			}
+			annex_with_incorporation = c:PAR
+		}
+		if = {
+			limit = {
+				exists = c:MOD
+			}
+			annex_with_incorporation = c:MOD
+		}
+	}
+}
+
+# TGR - TRIGGER THE EVENT TREATY OF TURIN
+great_revision_italian_unification.9 = {
+	type = country_event
+	placement = ROOT
+
+	title = great_revision_italian_unification.9.t
+	desc = great_revision_italian_unification.9.d
+	flavor = great_revision_italian_unification.9.f
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+
+	trigger = {
+	
+	}
+
+	immediate = {
+
+	}
+
+	option = {
+		name = great_revision_italian_unification.9.a
+		default_option = yes
+		set_global_variable = fra_annexed_savoy
+		set_global_variable = fra_savoy_sardinia
+		c:FRA = {
+			set_owes_obligation_to = {
+				country = ROOT
+				setting = yes
+			}
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_SAVOY
+			}
+			set_state_owner = c:FRA
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_PROVENCE
+			}
+			set_state_owner = c:FRA
+		}
+		s:STATE_SAVOY = {
+			remove_homeland = cu:north_italian
+		}
+		c:FRA = { trigger_event = { id = natural_borders.3 popup = yes } }
+	}
+}
+
+# TGR - TRIGGER THE EVENT WAR TO PAPAL STATE
+great_revision_italian_unification.11 = {
+	type = country_event
+	placement = ROOT
+
+	title = great_revision_italian_unification.11.t
+	desc = great_revision_italian_unification.11.d
+	flavor = great_revision_italian_unification.11.f
+
+	event_image = {
+		video = "europenorthamerica_before_the_battle"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+
+	trigger = {
+	
+	}
+
+	immediate = {
+
+	}
+
+	option = {
+		name = great_revision_italian_unification.11.a
+		default_option = yes
+		s:STATE_UMBRIA = { 
+			if = {
+				limit = {
+					any_scope_state = {
+						NOT = {
+							owner = ROOT
+						}
+					}
+				}
+				add_claim = ROOT 
+			}
+		}
+		s:STATE_ROMAGNA = { 
+			if = {
+				limit = {
+					any_scope_state = {
+						NOT = {
+							owner = ROOT
+						}
+					}
+				}
+				add_claim = ROOT 
+			}
+		}
+		s:STATE_LAZIO = { 
+			if = {
+				limit = {
+					any_scope_state = {
+						NOT = {
+							owner = ROOT
+						}
+					}
+				}
+				add_claim = ROOT 
+			}
+		}
+		create_diplomatic_play = {
+			name = return_state
+			type = dp_return_state
+			target_state = s:STATE_UMBRIA.region_state:PAP
+			add_war_goal = {
+				holder = c:SAR
+				type = return_state
+				target_state = s:STATE_ROMAGNA.region_state:PAP
+			}
+			add_war_goal = {
+				holder = c:SAR
+				type = return_state
+				target_state = s:STATE_LAZIO.region_state:PAP
+			}
+		}
+		create_incident = {
+			country = root
+			value = 20
+		}
+	}
+}
+
+# TGR - TRIGGER THE EVENT TO CLAIM ROME
+great_revision_italian_unification.12 = {
+	type = country_event
+	placement = ROOT
+
+	title = great_revision_italian_unification.12.t
+	desc = great_revision_italian_unification.12.d
+	flavor = great_revision_italian_unification.12.f
+
+	event_image = {
+		video = "europenorthamerica_london_center"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+
+	trigger = {
+	
+	}
+
+	immediate = {
+
+	}
+
+	option = {
+		name = great_revision_italian_unification.12.a
+		default_option = yes
+		add_modifier = {
+			name = great_revision_italian_unification_papal_state_war_end
+			months = 36
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					exists = c:SIC
+				}
+				annex_with_incorporation = c:SIC
+			}
+		}
+	}
+}
+
+# TGR - TRIGGER THE EVENT TO ANNEX TUSCANY, MODENA, PARMA AND LUCCA IN CASE ITALY IS FORMED, BUT THE OTHER MINOR NATIONS ARE NOT YET UNIFIED
+great_revision_italian_unification.13 = {
+	type = country_event
+	placement = ROOT
+
+	title = great_revision_italian_unification.13.t
+	desc = great_revision_italian_unification.13.d
+	flavor = great_revision_italian_unification.13.f
+
+	event_image = {
+		video = "unspecific_ruler_speaking_to_people"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+
+	trigger = {
+		exists = c:ITA
+		exists = c:TUS
+		this = c:ITA
+		game_date > 1866.6.24
+	}
+
+	immediate = {
+
+	}
+
+	option = {
+		name = great_revision_italian_unification.13.a
+		default_option = yes
+		if = {
+			limit = {
+				exists = c:TUS
+			}
+			annex_with_incorporation = c:TUS
+		}
+		if = {
+			limit = {
+				exists = c:PAR
+			}
+			annex_with_incorporation = c:PAR
+		}
+		if = {
+			limit = {
+				exists = c:MOD
+			}
+			annex_with_incorporation = c:MOD
+		}
+		if = {
+			limit = {
+				exists = c:LUC
+			}
+			annex_with_incorporation = c:LUC
+		}
+		if = {
+			limit = {
+				exists = c:SAR
+			}
+			annex_with_incorporation = c:SAR
+		}
+	}
+}
+
+
+# TGR - TRIGGER THE EVENT TO ANNEX PAPAL STATE IN CASE SARDINIA-PIEDMONT CANNOT CONQUER CENTRAL ITALY
+great_revision_italian_unification.14 = {
+	type = country_event
+	placement = ROOT
+
+	title = great_revision_italian_unification.14.t
+	desc = great_revision_italian_unification.14.d
+	flavor = great_revision_italian_unification.14.f
+
+	event_image = {
+		video = "unspecific_ruler_speaking_to_people"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+
+	trigger = {
+		exists = c:SAR
+		this = c:SAR
+		game_date > 1866.4.25
+	}
+
+	immediate = {
+
+	}
+
+	option = {
+		name = great_revision_italian_unification.14.a
+		default_option = yes
+		if = {
+			limit = {
+				exists = c:PAP
+			}
+			annex_with_incorporation = c:PAP
+		}
+	}
+}
+
+# TGR - TRIGGER THE EVENT AFTER CONQUERED LOMBARDY AND VENETIA AGAIST AUSTRIA TO MAKE ITALY ANNEX ALL ITALIAN TERRITORIES IN CASE OF SOME BORDER GORE OR OTHER STUPID AI THINGS
+great_revision_italian_unification.15 = {
+	type = country_event
+	placement = ROOT
+
+	title = great_revision_italian_unification.15.t
+	desc = great_revision_italian_unification.15.d
+	flavor = great_revision_italian_unification.15.f
+
+	event_image = {
+		video = "unspecific_military_parade"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+
+	trigger = {
+
+	}
+
+	immediate = {
+
+	}
+
+	#TO SUCCESS TO MAKE A SPECIFIC COUNTRY TO ANNEX A SPECIFIC TERRITORY, YOU MUST TRIGGER AN EVENT TO THE ORIGINAL OWNER OF THAT TERRITORY, AND NOT TO THE BENEFICIARY OF THE EVENT (STUPID PARADOX LOGIC)
+	#SO IN CASE YOU WANT CREATE EVENTS TO ELIMINATE BORDER GORE, CREATE AN EVENT THAT TRIGGER TO ALL THE COUNTRIES, SO THEN THE CODE HERE BELOW WILL WORK PROPERLY	
+	option = {
+		name = great_revision_italian_unification.15.a
+		default_option = yes
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_EMILIA
+			}
+			set_state_owner = c:ITA
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_LOMBARDY
+			}
+			set_state_owner = c:ITA
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_VENETIA
+			}
+			set_state_owner = c:ITA
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_TUSCANY
+			}
+			set_state_owner = c:ITA
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_ROMAGNA
+			}
+			set_state_owner = c:ITA
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_PIEDMONT
+			}
+			set_state_owner = c:ITA
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_UMBRIA
+			}
+			set_state_owner = c:ITA
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_ABRUZZO
+			}
+			set_state_owner = c:ITA
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_CAMPANIA
+			}
+			set_state_owner = c:ITA
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_CALABRIA
+			}
+			set_state_owner = c:ITA
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_APULIA
+			}
+			set_state_owner = c:ITA
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_SICILY
+			}
+			set_state_owner = c:ITA
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_SARDINIA
+			}
+			set_state_owner = c:ITA
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_LAZIO
+			}
+			set_state_owner = c:ITA
+		}
+	}
+}
+
+# TGR - TRIGGER THE EVENT WAR TO AUSTRIA
+great_revision_italian_unification.16 = {
+	type = country_event
+	placement = ROOT
+
+	title = great_revision_italian_unification.16.t
+	desc = great_revision_italian_unification.16.d
+	flavor = great_revision_italian_unification.16.f
+
+	event_image = {
+		video = "europenorthamerica_before_the_battle"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+
+	trigger = {
+	
+	}
+
+	immediate = {
+
+	}
+
+	option = {
+		name = great_revision_italian_unification.16.a
+		default_option = yes
+		s:STATE_LOMBARDY = { 
+			if = {
+				limit = {
+					any_scope_state = {
+						NOT = {
+							owner = ROOT
+						}
+					}
+				}
+				add_claim = ROOT 
+			}
+		}
+		s:STATE_VENETIA = { 
+			if = {
+				limit = {
+					any_scope_state = {
+						NOT = {
+							owner = ROOT
+						}
+					}
+				}
+				add_claim = ROOT 
+			}
+		}
+		change_relations = {
+			country = c:PRU
+			value = 100
+		}
+		change_relations = {
+			country = c:NGF
+			value = 100
+		}
+		create_diplomatic_play = {
+			name = return_state
+			type = dp_return_state
+			#escalation = 80
+			target_state = s:STATE_LOMBARDY.region_state:AUS
+			add_war_goal = {
+				holder = c:ITA
+				type = return_state
+				target_state = s:STATE_VENETIA.region_state:AUS
+			}
+		}
+		#add_modifier = {
+		#	name = great_revision_italian_unification_austria_hungary_war_maneuvers
+		#	months = 36
+		#}
+	}
+}
+
+# Owned by Pan-Nationalist Radicals
+great_revision_italian_unification.17 = {
+	type = country_event
+	placement = ROOT
+
+	title = great_revision_italian_unification.17.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = great_revision_italian_unification.17.d_annex
+				trigger = {
+					OR = {
+						any_scope_state = {
+							count < 2
+						}
+						has_variable = owned_by_pan_nationalist_radicals
+					}
+				}
+			}
+			triggered_desc = {
+				desc = great_revision_italian_unification.17.d_coup
+				trigger = {
+					any_scope_state = {
+						count >= 2
+					}
+				}
+			}
+		}
+	}
+	flavor = great_revision_italian_unification.17.f
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 3
+
+	trigger = {
+		exists = c:SIC
+		this = c:SIC
+		has_law = law_type:law_monarchy
+		any_political_movement = {
+			is_insurrectionary = yes
+		}
+	}
+
+	immediate = {
+		set_variable = risorgimento_unifying_stance
+		if = {
+			limit = {
+				has_variable = risorgimento_anti_unifying_stance
+			}
+			remove_variable = risorgimento_anti_unifying_stance
+		}
+		capital = {
+			save_scope_as = capital_scope
+		}
+		ordered_country = { # Why is this structured so strangely? So that the ordering always gets at least one country.
+			limit = {
+				OR = {
+					country_has_primary_culture = cu:north_italian
+					country_has_primary_culture = cu:south_italian
+				}
+				is_adjacent_to_country = ROOT
+				NOT = {
+					is_subject = yes
+				}
+				has_variable = risorgimento_unifying_stance
+				NOT = {
+					THIS = ROOT
+				}
+			}
+			order_by = country_rank
+			save_scope_as = italian_leader
+		}
+		if = {
+			limit = {
+				NOT = {
+					exists = scope:italian_leader
+				}
+			}
+			ordered_country = {
+				limit = {
+					OR = {
+						country_has_primary_culture = cu:north_italian
+						country_has_primary_culture = cu:south_italian
+					}
+					NOT = {
+						is_subject = yes
+					}
+					has_variable = risorgimento_unifying_stance
+					NOT = {
+						THIS = ROOT
+					}
+				}
+				order_by = country_rank
+				save_scope_as = italian_leader
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					exists = scope:italian_leader
+				}
+			}
+			ordered_country = {
+				limit = {
+					OR = {
+						country_has_primary_culture = cu:north_italian
+						country_has_primary_culture = cu:south_italian
+					}
+					NOT = {
+						is_subject = yes
+					}
+					NOT = {
+						THIS = ROOT
+					}
+				}
+				order_by = country_rank
+				save_scope_as = italian_leader
+			}
+		}
+		save_scope_as = italian_pannational_country
+	}
+
+	option = {
+		name = great_revision_italian_unification.17.a
+		default_option = yes
+		trigger = {
+			any_scope_state = {
+				count < 2
+			}
+		}
+		#scope:italian_leader = {
+		#	trigger_event = { id = italian_unification.5 popup = yes }
+		#}
+	}
+
+	option = {
+		name = great_revision_italian_unification.17.b
+		trigger = {
+			any_scope_state = {
+				count >= 2
+			}
+			NOT = {
+				has_variable = owned_by_pan_nationalist_radicals
+			}
+		}
+		default_option = yes
+		custom_tooltip = risorgimento_unifying_stance_set_tt
+		ruler = {
+			exile_character_with_martyrdom = yes
+		}
+		activate_law = law_type:law_parliamentary_republic
+		activate_law = law_type:law_census_voting
+		set_variable = owned_by_pan_nationalist_radicals
+		if = {
+			limit = {
+				has_law = law_type:law_hereditary_bureaucrats
+			}
+			activate_law = law_type:law_appointed_bureaucrats
+		}
+		call_election = {
+			months = 3
+		}
+		add_loyalists = {
+			value = very_large_radicals
+			culture = cu:north_italian
+		}
+		add_loyalists = {
+			value = very_large_radicals
+			culture = cu:south_italian
+		}
+		#scope:italian_leader = {
+		#	trigger_event = { id = italian_unification.6 popup = yes }
+		#}
+	}
+
+	option = {
+		name = great_revision_italian_unification.17.c
+		trigger = {
+			any_scope_state = {
+				count >= 2
+			}
+			has_variable = owned_by_pan_nationalist_radicals
+		}
+		default_option = yes
+		#scope:italian_leader = {
+		#	trigger_event = { id = italian_unification.5 popup = yes }
+		#}
+	}
+}
+
+#TWO SICILIES CIVIL WAR: EVENT TO MAKE REBELS WIN AGAINST MONARCHIST
+great_revision_italian_unification.18 = {
+	type = country_event
+	placement = ROOT
+	hidden = yes
+
+	title = great_revision_italian_unification.18.t
+	desc = great_revision_italian_unification.18.d
+	flavor = great_revision_italian_unification.18.f
+
+	event_image = {
+		video = "europenorthamerica_before_the_battle"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+
+	trigger = {
+		OR = {
+			is_revolutionary = yes
+			is_secessionist = yes
+		}
+		NOT = { has_modifier = great_revision_italian_unification_two_sicilies_monarchist_civil_war }
+		any_diplomatic_play = {
+			initiator = root
+			target = c:SIC
+			is_diplomatic_play_type = dp_revolution
+		}
+	}
+	
+	immediate = {
+		add_modifier = {
+			name = great_revision_italian_unification_two_sicilies_monarchist_civil_war
+			months = 18
+		}
+		c:SIC = {
+			add_modifier = {
+			name = great_revision_italian_unification_two_sicilies_rebels_civil_war
+			months = 18
+			}
+		}
+	}		
+	
+}
+
+#TWO SICILIES CIVIL WAR: EVENT TO MAKE REBELS WIN AGAINST MONARCHIST
+great_revision_italian_unification.19 = {
+	type = country_event
+	placement = ROOT
+
+	title = great_revision_italian_unification.19.t
+	desc = great_revision_italian_unification.19.d
+	flavor = great_revision_italian_unification.19.f
+
+	event_image = {
+		video = "europenorthamerica_before_the_battle"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 1
+
+	trigger = {
+		exists = c:SIC
+		OR = {
+			is_revolutionary = yes
+			is_secessionist = yes
+		}
+		any_diplomatic_play = {
+			initiator = root
+			target = c:SIC
+		}
+	}
+	
+	
+	immediate = {
+		save_scope_as = country_to_be_annexed
+		ordered_country = {
+			limit = {
+				OR = {
+					this = c:SIC
+				}
+				has_variable = risorgimento_unifying_stance
+			}
+			save_scope_as = country_that_annex
+		}
+	}		
+	
+	option = {
+		name = great_revision_italian_unification.19.a
+		default_option = yes
+		scope:country_that_annex = {
+			annex_with_incorporation = scope:country_to_be_annexed
+		}
+
+	}
+}

@@ -1,0 +1,8 @@
+﻿DIPLOMACY = {
+	c:PRU ?= {
+		create_bidirectional_truce = {
+			country = c:DEN
+			months = 147
+		}
+	}	
+}

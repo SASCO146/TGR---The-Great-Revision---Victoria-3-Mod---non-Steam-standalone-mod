@@ -1,0 +1,28 @@
+﻿REPLACE_OR_CREATE:je_tuscan_alliance = {
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	
+	group = je_group_historical_content
+
+	is_shown_when_inactive = {
+
+	}	
+	
+	scripted_button = je_risorgimento_sardinia_path_button_event_4
+	
+	possible = {
+		has_technology_researched = nationalism
+		this = c:SAR
+	}
+	
+	visible = { 
+		this = c:SAR
+	}
+
+	complete = {
+		has_modifier = great_revision_italian_unification_tuscany_alliance
+	}
+
+	weight = 100
+
+	should_be_pinned_by_default = yes
+} 

@@ -1,0 +1,29 @@
+﻿namespace = gain_ideology_pol
+ 
+# Completion event 1
+gain_ideology_pol.1 = {
+	type = country_event
+	placement = root
+	hidden = yes
+
+	duration = 1
+
+	event_image = {
+
+	}
+
+	trigger = {
+		game_date > 1836.1.1
+	}
+
+	immediate = {
+		ig:ig_armed_forces = { add_ideology = ideology_government_armed_forces }
+		ig:ig_devout = { add_ideology = ideology_government_devout }
+		ig:ig_industrialists = { add_ideology = ideology_government_industrialist }
+		ig:ig_intelligentsia = { add_ideology = ideology_government_intelligentsia }
+		ig:ig_landowners = { add_ideology = ideology_government_landowners }
+		ig:ig_petty_bourgeoisie = { add_ideology = ideology_government_petty_bourgeoisie }
+		ig:ig_rural_folk = { add_ideology = ideology_government_rural_folk }
+		ig:ig_trade_unions = { add_ideology = ideology_government_trade_unions }
+	}
+}

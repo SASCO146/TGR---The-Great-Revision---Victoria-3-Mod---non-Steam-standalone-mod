@@ -1,0 +1,14 @@
+﻿# For on_actions launched by the code itself.
+
+# Root = Country
+on_yearly_pulse_country = {
+	events = {
+		ai_production_event.2
+	}
+}
+
+#on_yearly_pulse_country = {
+#	events = {
+#		ai_production_event.1
+#	}
+#}

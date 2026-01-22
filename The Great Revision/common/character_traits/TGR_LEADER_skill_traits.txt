@@ -1,0 +1,53 @@
+﻿### skill Traits
+
+REPLACE_OR_CREATE:social_agitator = {
+	type = skill
+	texture = "gfx/interface/icons/character_trait_icons/social_banditry.dds"
+
+	character_modifier = {
+	}
+
+	agitator_modifier = {
+		political_movement_pop_attraction_mult = 0.25
+		political_movement_radicalism_add = 0.25
+	}
+
+	interest_group_modifier = {
+	}
+
+	possible = {
+		NOT = { age < define:NCharacters|ADULT_AGE }
+	}
+
+	weight = {
+		value = 0
+	}
+
+	value = 1
+}
+
+REPLACE_OR_CREATE:revolutionary_agitator = {
+	type = skill
+	texture = "gfx/interface/icons/character_trait_icons/social_banditry.dds"
+
+	character_modifier = {
+	}
+
+	agitator_modifier = {
+		political_movement_pop_attraction_mult = 0.50
+		political_movement_radicalism_add = 0.50
+	}
+
+	interest_group_modifier = {
+	}
+
+	possible = {
+		NOT = { age < define:NCharacters|ADULT_AGE }
+	}
+
+	weight = {
+		value = 0
+	}
+
+	value = 1
+}

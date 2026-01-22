@@ -1,0 +1,39 @@
+﻿REPLACE_OR_CREATE:je_two_sicilies_campaign = {
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	
+	group = je_group_historical_content
+
+	is_shown_when_inactive = {
+
+	}	
+	
+	scripted_button = je_risorgimento_sardinia_path_button_event_6
+	
+	possible = {
+		has_technology_researched = nationalism
+		this = c:SAR
+	}
+	
+	visible = { 
+		this = c:SAR
+	}
+
+	complete = {
+		country_or_subject_owns_entire_state_region = STATE_CAMPANIA
+		country_or_subject_owns_entire_state_region = STATE_ABRUZZO
+		country_or_subject_owns_entire_state_region = STATE_APULIA
+		country_or_subject_owns_entire_state_region = STATE_CALABRIA
+		country_or_subject_owns_entire_state_region = STATE_SICILY
+	}
+	
+	on_complete = {
+		trigger_event = {
+			id = great_revision_italian_unification.7
+			popup = yes
+		}
+	}
+
+	weight = 100
+
+	should_be_pinned_by_default = yes
+}

@@ -1,0 +1,136 @@
+﻿ ##########################  POP'S MODIFIERS #########################
+
+REPLACE_OR_CREATE:country_shopkeepers_pol_str_mult={
+	decimals=1
+	color=neutral
+	percent=yes
+	game_data={
+		ai_value=0
+	}
+}
+
+REPLACE_OR_CREATE:country_clerks_pol_str_mult={
+	decimals=1
+	color=neutral
+	percent=yes
+	game_data={
+		ai_value=0
+	}
+}
+
+REPLACE_OR_CREATE:state_aristocrats_consumption_multiplier_add={
+	decimals=1
+	color=neutral
+	percent=yes
+	game_data={
+		ai_value=0
+	}
+}
+
+REPLACE_OR_CREATE:state_capitalists_consumption_multiplier_add={
+	decimals=1
+	color=neutral
+	percent=yes
+	game_data={
+		ai_value=0
+	}
+}
+
+ ##########################  INSTITUTIONS #########################
+
+REPLACE_OR_CREATE:country_institution_incentive_primary_max_investment_add={
+	decimals=0
+	color=good
+	game_data={
+		ai_value=0
+	}
+}
+
+REPLACE_OR_CREATE:country_institution_incentive_secondary_max_investment_add={
+	decimals=0
+	color=good
+	game_data={
+		ai_value=0
+	}
+}
+
+REPLACE_OR_CREATE:country_institution_incentive_tertiary_max_investment_add={
+	decimals=0
+	color=good
+	game_data={
+		ai_value=0
+	}
+}
+
+
+REPLACE_OR_CREATE:country_institution_incentive_public_max_investment_add={
+	decimals=0
+	color=good
+	game_data={
+		ai_value=0
+	}
+}
+
+REPLACE_OR_CREATE:country_institution_pension_max_investment_add={
+	decimals=0
+	color=good
+	game_data={
+		ai_value=0
+	}
+}
+
+REPLACE_OR_CREATE:country_institution_salary_max_investment_add={
+	decimals=0
+	color=good
+	game_data={
+		ai_value=0
+	}
+}
+
+REPLACE_OR_CREATE:country_institution_foreign_max_investment_add={
+	decimals=0
+	color=good
+	game_data={
+		ai_value=0
+	}
+} 
+
+REPLACE_OR_CREATE:country_institution_administration_max_investment_add={
+	decimals=0
+	color=good
+	game_data={
+		ai_value=0
+	}
+}
+
+REPLACE_OR_CREATE:country_institution_propaganda_max_investment_add={
+	decimals=0
+	color=good
+	game_data={
+		ai_value=0
+	}
+}
+
+REPLACE_OR_CREATE:country_institution_information_max_investment_add={
+	decimals=0
+	color=good
+	game_data={
+		ai_value=0
+	}
+}
+
+REPLACE_OR_CREATE:country_institution_environment_max_investment_add={
+	decimals=0
+	color=good
+	game_data={
+		ai_value=0
+	}
+} 
+
+country_institution_defense_max_investment_add={
+	decimals=0
+	color=good
+	game_data={
+		ai_value=0
+	}
+} 

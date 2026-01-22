@@ -1,0 +1,10 @@
+﻿REPLACE_OR_CREATE:migration_agreement_delay_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_prestige_mult = -0.10
+}
+
+REPLACE_OR_CREATE:migration_agreement_modifier_attraction_state = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_migration_pull_add = 25
+	state_migration_pull_mult = 0.25
+}

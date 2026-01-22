@@ -1,0 +1,172 @@
+﻿namespace = migration_agreement_campaign
+
+# Migration Agreement Campaign Start
+migration_agreement_campaign.1 = {
+	type = country_event
+	placement = ROOT
+	
+	title = migration_agreement_campaign.1.t
+	desc = migration_agreement_campaign.1.d
+	flavor = migration_agreement_campaign.1.f
+	
+	event_image = {
+		video = "votp_realist_household"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	
+	duration = 3
+	
+	trigger = {
+		is_player = yes
+		any_scope_treaty = {
+			any_scope_article = {
+				has_type = migration_agreement
+				#target_country = root
+			}
+		}
+	}
+
+	immediate = {
+		random_country = {
+			limit = {
+				any_scope_treaty = {
+					any_scope_article = {
+						has_type = migration_agreement
+						#target_country = root
+					}
+				}
+				any_primary_culture = {
+					culture_can_have_mass_migration_to_country = ROOT
+				}
+				any_scope_state = {
+					is_incorporated = yes
+				}
+			}
+			save_scope_as = migration_agreement_country_event_2
+		}
+	}
+
+	option = {
+		name = migration_agreement_campaign.1.a
+		default_option = yes
+		trigger_event = { 
+			id = migration_agreement_campaign.2
+			popup = yes
+		}		
+	}
+	
+	option = {
+		name = migration_agreement_campaign.1.b
+		custom_tooltip = migration_agreement_1_tt	
+		add_modifier = {
+			name = migration_agreement_delay_modifier
+			months = 12
+		}
+	}
+}
+
+# Migration Agreement Mass Migration
+migration_agreement_campaign.2 = {
+	type = country_event
+	placement = ROOT
+	
+	title = migration_agreement_campaign.2.t
+	desc = migration_agreement_campaign.2.d
+	flavor = migration_agreement_campaign.2.f
+	
+	event_image = {
+		video = "southamerica_factory_opening"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	
+	duration = 3
+	
+	trigger = {
+
+    }
+
+	immediate = {
+		random_country = {
+			limit = {
+				is_player = no
+				any_scope_treaty = {
+					any_scope_article = {
+						has_type = migration_agreement
+						#target_country = root
+					}
+				}
+				any_primary_culture = {
+					culture_can_have_mass_migration_to_country = ROOT
+				}
+				any_scope_state = {
+					is_incorporated = yes
+				}
+			}
+			save_scope_as = migration_country
+			random_scope_state = {
+				limit = {
+					is_incorporated = yes
+					state_population > 300000
+					random_scope_culture = {
+						culture_can_have_mass_migration_to_country = ROOT
+					}
+				}
+				save_scope_as = migration_state
+				random_scope_culture = {
+					limit = {
+						culture_can_have_mass_migration_to_country = ROOT
+						is_primary_culture_of = scope:migration_country
+						order_by = total_size
+					}
+					save_scope_as = migration_culture
+				}
+			}
+		}
+		ordered_scope_state = {
+			limit = {
+				owner = ROOT
+				is_incorporated = yes
+				state_is_eligible_as_mass_migration_target = yes
+			}
+			order_by = migration_pull
+			save_scope_as = migration_target_state
+		}			
+	}
+
+	option = {
+		name = migration_agreement_campaign.2.a
+		default_option = yes
+		custom_tooltip = migration_agreement_2_tt	
+		custom_tooltip = migration_agreement_4_tt		
+		custom_tooltip = migration_agreement_3_tt
+		scope:migration_target_state = {
+			create_mass_migration = {
+				origin = scope:migration_country
+				culture = scope:migration_culture
+			}
+		}
+		scope:migration_state = {
+			ordered_scope_pop = {
+                order_by = total_size
+                move_partial_pop = {
+                    state = scope:migration_target_state
+                    population_ratio = {
+                        value = 0.05
+                    }
+                }
+            }
+		}
+		scope:migration_target_state = {
+			add_modifier = {
+				name = migration_agreement_modifier_attraction_state
+				months = 12
+			}
+		}		
+	}
+}
