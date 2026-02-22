@@ -51,7 +51,7 @@ REPLACE_OR_CREATE:economic_incentives_extracting_mining = {
 	institution_modifier = {
 		building_group_bg_mining_tax_mult = -0.05
 		building_group_bg_mining_throughput_add = 0.05
-		country_engineers_pol_str_mult = 0.40
+		country_engineers_pol_str_mult = 0.15
 	}
 
 	ai_enact_weight_modifier = { #Petitions
@@ -87,7 +87,7 @@ REPLACE_OR_CREATE:economic_incentives_extracting_logging = {
 	institution_modifier = {
 		building_group_bg_logging_tax_mult = -0.05
 		building_group_bg_logging_throughput_add = 0.05
-		country_engineers_pol_str_mult = 0.40
+		country_engineers_pol_str_mult = 0.15
 	}
 
 	ai_enact_weight_modifier = { #Petitions
@@ -123,7 +123,7 @@ REPLACE_OR_CREATE:economic_incentives_extracting_oil = {
 	institution_modifier = {
 		building_group_bg_oil_extraction_tax_mult = -0.05
 		building_group_bg_oil_extraction_throughput_add = 0.05
-		country_capitalists_pol_str_mult = 0.40
+		country_capitalists_pol_str_mult = 0.15
 	}
 
 	ai_enact_weight_modifier = { #Petitions

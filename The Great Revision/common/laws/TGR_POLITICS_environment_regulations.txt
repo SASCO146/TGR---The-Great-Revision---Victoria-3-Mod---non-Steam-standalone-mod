@@ -46,7 +46,7 @@ REPLACE_OR_CREATE:law_minimum_environment_regulations = {
 		building_group_bg_oil_extraction_throughput_add = -0.01
 		building_group_bg_manufacturing_throughput_add = -0.01
 		
-		country_farmers_pol_str_mult = 0.20
+		#country_farmers_pol_str_mult = 0.20
 		
 		interest_group_ig_rural_folk_pol_str_mult = 0.02
 		interest_group_ig_rural_folk_pop_attraction_mult = 0.05
@@ -97,7 +97,7 @@ REPLACE_OR_CREATE:law_standard_environment_regulations = {
 		interest_group_ig_rural_folk_pol_str_mult = 0.05
 		interest_group_ig_rural_folk_pop_attraction_mult = 0.10
 		
-		country_farmers_pol_str_mult = 0.40
+		country_farmers_pol_str_mult = 0.10
 		
 	}
 
@@ -138,7 +138,7 @@ REPLACE_OR_CREATE:law_eco_environment_regulations = {
 		interest_group_ig_rural_folk_pol_str_mult = 0.10
 		interest_group_ig_rural_folk_pop_attraction_mult = 0.20
 		
-		country_farmers_pol_str_mult = 0.50
+		country_farmers_pol_str_mult = 0.20
 		
 	}
 

@@ -290,7 +290,7 @@ great_revision_events.10 = {
 	duration = 1
 	
 	trigger = {
-
+		has_game_rule = tgr_core_return_great_powers_enabled
 	}
 	
 	immediate = {
@@ -455,7 +455,7 @@ great_revision_events.11 = {
 	duration = 1
 	
 	trigger = {
-
+		has_game_rule = tgr_core_return_great_powers_enabled
 	}
 	
 	immediate = {
@@ -659,6 +659,7 @@ great_revision_events.8 = {
 	
 	trigger = {
 		game_date > 1870.1.1
+		has_game_rule = tgr_core_return_great_powers_enabled
 		exists = c:TUR
 		exists = c:EGY
 		any_country = {
@@ -814,7 +815,7 @@ great_revision_events.88 = {
 	duration = 1
 	
 	trigger = {
-
+		has_game_rule = tgr_core_return_great_powers_enabled
 	}
 	
 	immediate = {

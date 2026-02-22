@@ -24,33 +24,27 @@ politician_progaganda_campaign.1 = {
 
 	immediate = {
 
-	}		
+	}
 	
 	option = {
 		name = politician_progaganda_campaign.1.a
+		default_option = yes
 		scope:great_revision_propaganda_leader = {
 			add_modifier = {
 				name = great_revision_politician_progaganda_campaign_pro_success_1
 				months = 60
 			}
-			interest_group = {
-				add_modifier = {
-					name = great_revision_politician_progaganda_campaign_pro_success_interest_group_1
-					months = 60
-				}
-			}
 		}
 		owner = {
 			add_modifier = {
 				name = great_revision_politician_progaganda_campaign_pro_alert
-				months = 12
+				months = 24
 			}
-		}		
+		}
 	}
 	
 	option = {
 		name = politician_progaganda_campaign.1.b
-		default_option = yes
 		scope:great_revision_propaganda_leader = {
 			add_modifier = {
 				name = great_revision_politician_progaganda_campaign_pro_success_2
@@ -66,35 +60,31 @@ politician_progaganda_campaign.1 = {
 		owner = {
 			add_modifier = {
 				name = great_revision_politician_progaganda_campaign_pro_alert
-				months = 12
+				months = 24
 			}
 		}
 	}
 	
 	option = {
-		name = politician_progaganda_campaign.1.c
-		scope:great_revision_propaganda_leader = {
-			add_modifier = {
-				name = great_revision_politician_progaganda_campaign_pro_success_3
-				months = 60
-			}
-			interest_group = {
-				add_modifier = {
-					name = great_revision_politician_progaganda_campaign_pro_success_interest_group_3
-					months = 60
+		name = politician_progaganda_campaign.2.c
+		trigger = {
+			scope:great_revision_propaganda_leader = {
+				interest_group = {
+					has_party = yes
 				}
 			}
 		}
-		owner = {
-			add_modifier = {
-				name = great_revision_politician_progaganda_campaign_pro_success_legittimacy
-				months = 60
+		scope:great_revision_propaganda_leader = {
+			interest_group = {
+				party = {
+					add_momentum = 0.75
+				}
 			}
-		}
-		owner = {
-			add_modifier = {
-				name = great_revision_politician_progaganda_campaign_pro_alert
-				months = 12
+			owner = {
+				add_modifier = {
+					name = great_revision_politician_progaganda_campaign_pro_alert
+					months = 24
+				}
 			}
 		}
 	}
@@ -134,16 +124,10 @@ politician_progaganda_campaign.2 = {
 				name = great_revision_politician_progaganda_campaign_against_success_1
 				months = 60
 			}
-			interest_group = {
-				add_modifier = {
-					name = great_revision_politician_progaganda_campaign_against_success_interest_group_1
-					months = 60
-				}
-			}
 			owner = {
 				add_modifier = {
 					name = great_revision_politician_progaganda_campaign_against_alert
-					months = 12
+					months = 24
 				}
 			}
 		}	
@@ -160,12 +144,36 @@ politician_progaganda_campaign.2 = {
 				add_modifier = {
 					name = great_revision_politician_progaganda_campaign_against_success_interest_group_2
 					months = 60
+				}	
+			}
+			owner = {
+				add_modifier = {
+					name = great_revision_politician_progaganda_campaign_against_alert
+					months = 24
+				}
+			}
+		}
+	}
+	
+	option = {
+		name = politician_progaganda_campaign.2.c
+		trigger = {
+			scope:great_revision_propaganda_leader = {
+				interest_group = {
+					has_party = yes
+				}
+			}
+		}
+		scope:great_revision_propaganda_leader = {
+			interest_group = {
+				party = {
+					add_momentum = -0.75
 				}
 			}
 			owner = {
 				add_modifier = {
 					name = great_revision_politician_progaganda_campaign_against_alert
-					months = 12
+					months = 24
 				}
 			}
 		}
@@ -205,12 +213,12 @@ politician_progaganda_campaign.3 = {
 		scope:great_revision_propaganda_leader = {
 			add_modifier = {
 				name = great_revision_politician_progaganda_campaign_agitator_activism
-				months = 60
+				months = 30
 			}
 			political_movement ?= {
 				add_modifier = {
 				name = great_revision_politician_progaganda_campaign_political_movement_activism_1
-				months = 60
+				months = 30
 				}
 			}
 		}	
@@ -221,12 +229,12 @@ politician_progaganda_campaign.3 = {
 		scope:great_revision_propaganda_leader = {
 			add_modifier = {
 				name = great_revision_politician_progaganda_campaign_agitator_activism
-				months = 60
+				months = 30
 			}
 			political_movement ?= {
 				add_modifier = {
 				name = great_revision_politician_progaganda_campaign_political_movement_activism_2
-				months = 60
+				months = 30
 				}
 			}
 		}
@@ -299,15 +307,23 @@ politician_progaganda_campaign.5 = {
 			if = {
 				limit = { 
 					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_landowners } 
+					has_technology_researched = stock_exchange
 				} 	
 				create_character = {
 					ig_leader = yes
 					interest_group = ig_landowners
 					on_created = {
-						set_ideology = ideology:ideology_moderate
+						set_ideology = ideology:ideology_market_liberal
 					}
 				}
-				custom_tooltip = ideology_moderate_tt
+				custom_tooltip = ideology_market_liberal_tt
+			}
+			if = {				
+				limit = {  
+					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_landowners } 
+					NOT = {has_technology_researched = stock_exchange }
+				}
+				custom_tooltip = ideology_market_liberal_technology_tt
 			}
 		}
 		owner = {
@@ -483,10 +499,10 @@ politician_progaganda_campaign.5 = {
 					ig_leader = yes
 					interest_group = ig_landowners
 					on_created = {
-						set_ideology = ideology:ideology_traditionalist
+						set_ideology = ideology:ideology_moderate
 					}
 				}
-				custom_tooltip = ideology_traditionalist_tt
+				custom_tooltip = ideology_moderate_tt
 			}
 		}
 		owner = {
@@ -650,23 +666,15 @@ politician_progaganda_campaign.5 = {
 			if = {
 				limit = { 
 					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_landowners } 
-					has_technology_researched = stock_exchange
 				} 	
 				create_character = {
 					ig_leader = yes
 					interest_group = ig_landowners
 					on_created = {
-						set_ideology = ideology:ideology_market_liberal
+						set_ideology = ideology:ideology_traditionalist
 					}
 				}
-				custom_tooltip = ideology_market_liberal_tt
-			}
-			if = {				
-				limit = {  
-					scope:great_revision_propaganda_leader_party = { is_interest_group_type = ig_landowners } 
-					NOT = {has_technology_researched = stock_exchange }
-				}
-				custom_tooltip = ideology_market_liberal_technology_tt
+				custom_tooltip = ideology_traditionalist_tt
 			}
 		}
 		owner = {

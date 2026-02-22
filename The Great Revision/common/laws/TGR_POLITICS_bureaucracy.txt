@@ -13,8 +13,8 @@
 	institution = institution_administration	
 	institution_modifier = {
 		state_tax_capacity_add = 50
-		country_aristocrats_pol_str_mult = 0.40
-		country_clergymen_pol_str_mult = 0.40
+		country_aristocrats_pol_str_mult = 0.20
+		country_clergymen_pol_str_mult = 0.20
 		
 	}
 
@@ -64,8 +64,8 @@ REPLACE_OR_CREATE:law_appointed_bureaucrats = {
 	institution = institution_administration	
 	institution_modifier = {
 		state_tax_capacity_add = 50
-		country_bureaucrats_pol_str_mult = 0.40
-		country_clerks_pol_str_mult = 0.40
+		country_bureaucrats_pol_str_mult = 0.20
+		country_clerks_pol_str_mult = 0.20
 		
 	}
 
@@ -145,10 +145,10 @@ REPLACE_OR_CREATE:law_elected_bureaucrats = {
 	institution_modifier = {
 		state_tax_capacity_add = 50
 		#state_tax_collection_mult = -0.02
-		country_academics_pol_str_mult = 0.40
-		country_engineers_pol_str_mult = 0.40
-		country_officers_pol_str_mult = 0.40
-		country_bureaucrats_pol_str_mult = 0.40
+		country_academics_pol_str_mult = 0.20
+		country_engineers_pol_str_mult = 0.20
+		country_officers_pol_str_mult = 0.20
+		country_bureaucrats_pol_str_mult = 0.20
 		
 	}
 

@@ -23,6 +23,7 @@ great_revision_events_core_return.1 = {
 	trigger = {
 		is_player = no
 		game_date > 1846.1.1
+		has_game_rule = tgr_core_return_great_powers_enabled
 		exists = c:FRA
 		NOT = { this = c:FRA }
 		NOT = { has_modifier = refused_to_return_core_modifier }
@@ -125,6 +126,7 @@ great_revision_events_core_return.2 = {
 	trigger = {
 		is_player = no
 		game_date > 1870.1.1
+		has_game_rule = tgr_core_return_great_powers_enabled
 		exists = c:JAP
 		NOT = { this = c:JAP }
 		NOT = { has_modifier = refused_to_return_core_modifier }
@@ -210,8 +212,8 @@ great_revision_events_core_return.3 = {
 
 	trigger = {
 		is_player = no
-		is_player = no
 		game_date > 1846.1.1
+		has_game_rule = tgr_core_return_great_powers_enabled
 		exists = c:AUS
 		NOT = { this = c:AUS }
 		NOT = { has_modifier = refused_to_return_core_modifier }
@@ -239,6 +241,7 @@ great_revision_events_core_return.3 = {
 			owns_entire_state_region = STATE_CROATIA
 			owns_entire_state_region = STATE_BOSNIA
 			owns_entire_state_region = STATE_SLAVONIA
+			owns_entire_state_region = STATE_WEST_GALICIA
 		}
 	}
 	
@@ -269,6 +272,7 @@ great_revision_events_core_return.3 = {
 					state_region = s:STATE_CROATIA
 					state_region = s:STATE_BOSNIA
 					state_region = s:STATE_SLAVONIA
+					state_region = s:STATE_WEST_GALICIA
 				}
 			}
 			save_scope_as = austria_core_territories
@@ -320,6 +324,7 @@ great_revision_events_core_return.4 = {
 	trigger = {
 		is_player = no
 		game_date > 1846.1.1
+		has_game_rule = tgr_core_return_great_powers_enabled
 		exists = c:SPA
 		NOT = { this = c:SPA }
 		NOT = { has_modifier = refused_to_return_core_modifier }
@@ -412,6 +417,7 @@ great_revision_events_core_return.5 = {
 	trigger = {
 		is_player = no
 		game_date > 1846.1.1
+		has_game_rule = tgr_core_return_great_powers_enabled
 		exists = c:POR
 		NOT = { this = c:POR }
 		NOT = { has_modifier = refused_to_return_core_modifier }
@@ -480,6 +486,7 @@ great_revision_events_core_return.6 = {
 	trigger = {
 		is_player = no
 		game_date > 1870.1.1
+		has_game_rule = tgr_core_return_great_powers_enabled
 		exists = c:ITA
 		NOT = { this = c:ITA }
 		NOT = { has_modifier = refused_to_return_core_modifier }
@@ -571,6 +578,7 @@ great_revision_events_core_return.7 = {
 	trigger = {
 		is_player = no
 		game_date > 1870.1.1
+		has_game_rule = tgr_core_return_great_powers_enabled
 		exists = c:GER
 		NOT = { this = c:GER }
 		NOT = { has_modifier = refused_to_return_core_modifier }
@@ -677,6 +685,7 @@ great_revision_events_core_return.8 = {
 	trigger = {
 		is_player = no
 		game_date > 1870.1.1
+		has_game_rule = tgr_core_return_great_powers_enabled
 		exists = c:RUS
 		NOT = { this = c:RUS }
 		NOT = { has_modifier = refused_to_return_core_modifier }

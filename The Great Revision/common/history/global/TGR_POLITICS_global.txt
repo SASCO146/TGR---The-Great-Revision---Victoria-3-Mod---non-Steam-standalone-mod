@@ -42,6 +42,10 @@ GLOBAL = {
 	}
 	
 	every_country = {
+		set_tax_level = medium
+	}
+	
+	every_country = {
 		if = {
 			limit = {
 				OR = {

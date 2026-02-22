@@ -57,24 +57,21 @@ REPLACE_OR_CREATE:tgr_loans_button_4 = {
 		}
 	}
 	
-	#TRIGGER FOR AI: THE GOAL IS TO KEEP UNDER CONTROL THE OVERPRODUCTION OF COUNTRIES
-	#IF INVESTMENT POOL NET INCOME IS >200k AI CAN USE THIS ACTION TO DECREASE THE INVESTMENTS FROM ARISTOCRATS AND CAPITALISTS. THIS MAKE THEM INVEST LESS, AND SPEND MORE OF THEIR INCOME ON OTHER GOODS.
-	#ON THE OTHER WAY, LESS MONEY INTO THE INVESTMENT POOL MEANS LESS NEW CONSTRUCTION, SO THE ECONOMY SHOULD HAVE TIME TO ASSEST ITSELF
 	ai_chance = {
 		value = 0	
-		if = {
-			limit = {
-				OR = {
-					investment_pool >= 15000000 # £15M	
-					AND = {
-						# £5M and after 1876
-						game_date > 1876.1.1
-						investment_pool >= 5000000 
-					}
-				}
-			}
-			add = 9999
-		}
+		#if = {
+		#	limit = {
+		#		OR = {
+		#			investment_pool >= 15000000 # £15M	
+		#			AND = {
+		#				# £5M and after 1876
+		#				game_date > 1876.1.1
+		#				investment_pool >= 5000000 
+		#			}
+		#		}
+		#	}
+		#	add = 9999
+		#}
 	}
 
 	effect = {
@@ -118,11 +115,24 @@ REPLACE_OR_CREATE:tgr_loans_button_7 = {
 		}
 	}
 	
-	#TRIGGER FOR AI: THE GOAL IS TO KEEP UNDER CONTROL THE OVERPRODUCTION OF COUNTRIES
-	#IF INVESTMENT POOL NET INCOME IS >200k AI CAN USE THIS ACTION TO DECREASE THE INVESTMENTS FROM ARISTOCRATS AND CAPITALISTS. THIS MAKE THEM INVEST LESS, AND SPEND MORE OF THEIR INCOME ON OTHER GOODS.
-	#ON THE OTHER WAY, LESS MONEY INTO THE INVESTMENT POOL MEANS LESS NEW CONSTRUCTION, SO THE ECONOMY SHOULD HAVE TIME TO ASSEST ITSELF
+	#TRIGGER FOR AI: At the start of the game AI will incentive investments to start mass production of goods for 5 years, then it will take 5 years of stop to let pops absorb this production, then restart again for last time.
 	ai_chance = {
-		value = 0
+		value = 0	
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						game_date > 1836.1.1 
+						game_date < 1841.1.1 
+					}
+					AND = {
+						game_date > 1846.1.1 
+						game_date < 1851.1.1
+					}
+				}
+			}
+			add = 9999
+		}
 	}
 
 	effect = {
@@ -165,29 +175,26 @@ REPLACE_OR_CREATE:tgr_loans_button_8 = {
 		}
 	}
 	
-	#TRIGGER FOR AI: THE GOAL IS TO KEEP UNDER CONTROL THE OVERPRODUCTION OF COUNTRIES
-	#IF INVESTMENT POOL NET INCOME IS >200k AI CAN USE THIS ACTION TO DECREASE THE INVESTMENTS FROM ARISTOCRATS AND CAPITALISTS. THIS MAKE THEM INVEST LESS, AND SPEND MORE OF THEIR INCOME ON OTHER GOODS.
-	#ON THE OTHER WAY, LESS MONEY INTO THE INVESTMENT POOL MEANS LESS NEW CONSTRUCTION, SO THE ECONOMY SHOULD HAVE TIME TO ASSEST ITSELF
+	#TRIGGER FOR AI: after 1876 AI will decrease investments from pool to avoid overproduction without any buy orders. This is to let pops absorb this production of goods over time
 	ai_chance = {
 		value = 0	
 		if = {
 			limit = {
 				OR = {
-					investment_pool >= 15000000 # £15M
 					AND = {
-						# £5M and after 1886
-						game_date > 1876.1.1
+						# £15M and is UK
+						investment_pool >= 15000000
+						c:GBR ?= this
+					}
+					AND = {
+						# £25M
+						investment_pool >= 25000000
+					}
+					AND = {
+						# £5M after 1886
+						game_date > 1886.1.1
 						investment_pool >= 5000000 
 					}
-					# we make a list of "checkpoints" for AI to give breath to the global economy to absorb the overproduction
-					#AND = {
-					#	game_date > 1846.1.1 
-					#	game_date < 1851.1.1 
-					#}
-					#AND = {
-					#	game_date > 1861.1.1 
-					#	game_date < 1866.1.1
-					#}
 				}
 			}
 			add = 9999

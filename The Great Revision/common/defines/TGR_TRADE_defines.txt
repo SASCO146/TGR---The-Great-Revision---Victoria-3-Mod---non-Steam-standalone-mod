@@ -3,8 +3,8 @@
 	PRICE_RANGE = 0.85																							#0.75			# min price of a good is base * (1 - PRICE_RANGE), Max price is base * (1 + PRICE_RANGE), PRICE_RANGE is locked to [0-1]
 	BUY_SELL_DIFF_AT_MAX_FACTOR = 1.65																			#2				# the difference between buy/consumption and sell/production at min/max pricing, e.g. if set to 4 then if buy orders are 4x sell orders price is maxed
 
-	TARIFF_LEVEL_COOLDOWN_GRACE_PERIOD_DAYS = 1																	#7				# After changing a tariff level, it takes this many days before the cooldown activates (to give you a chance to change your mind)
-	TARIFF_LEVEL_COOLDOWN_MONTHS = 3																			#3				# After changing a tariff level, you must wait this long to change it again
+	TARIFF_LEVEL_COOLDOWN_GRACE_PERIOD_DAYS = 4																	#7				# After changing a tariff level, it takes this many days before the cooldown activates (to give you a chance to change your mind)
+	TARIFF_LEVEL_COOLDOWN_MONTHS = 1																			#3				# After changing a tariff level, you must wait this long to change it again
 
 	REINVESTMENT_EFFICIENCY_MAX = 3																				#3.0			# Maximum conversion of reinvestment to investment pool
 	REINVESTMENT_BASE_EFFICIENCY_THRESHOLD = 50000000															#50000000		# Below this amount of GDP, increase reinvestment multiplier on a linear scale up to REINVESTMENT_EFFICIENCY_MAX at 0
@@ -31,8 +31,8 @@
 	AUTO_DOWNSIZE_BUILDING_MIN_EMPTY_PRIVATE_LEVELS = 1.0																		# A (non Trade Center) building must be missing at least this many privately held levels of employment to start considering auto-downsizing (both this and the below requirement are applied)
 	AUTO_DOWNSIZE_BUILDING_MIN_EMPTY_FRACTION = 0.1																				# A (non Trade Center) building must be missing at least this many levels of employment (in relative numbers) to start considering auto-downsizing (both this and the above requirement are applied)
 	AUTO_DOWNSIZE_BUILDING_MIN_UNUSED_TRADE_CAPACITY_FRACTION = 0.01											#0.1			# A Trade Center must have at least this much unused Trade Capacity (as a fraction of the whole) to consider auto downsizing
-	AUTO_DOWNSIZE_BUILDING_MIN_UNUSED_TRADE_CAPACITY = 500														#20				# A Trade Center must have at least this much unused Trade Capacity (in absolute numbers) to consider auto downsizing
-	AUTO_DOWNSIZE_BUILDING_MONTHS_TO_WAIT = 3																	#6				# After a building decides to start auto-downsizing, wait this many months before actually starting to downsize, in case conditions change
+	AUTO_DOWNSIZE_BUILDING_MIN_UNUSED_TRADE_CAPACITY = 50														#20				# A Trade Center must have at least this much unused Trade Capacity (in absolute numbers) to consider auto downsizing
+	AUTO_DOWNSIZE_BUILDING_MONTHS_TO_WAIT = 1																	#6				# After a building decides to start auto-downsizing, wait this many months before actually starting to downsize, in case conditions change
 	
 	TARIFF_LEVEL_EFFECT_LOW = 0.25																								# The fraction of tariff rate applied at low level
 	TARIFF_LEVEL_EFFECT_HIGH = 0.50																								# The fraction of tariff rate applied at high level
@@ -47,6 +47,7 @@
 	BUILDING_PROFIT_TARGET_TO_WITHDRAW_CASH = 0.20																#0.15			# If profit margin is this or below, buildings should withdraw money from the cash reserves to make up the difference
 	BUILDING_PROFIT_TARGET_TO_HIRE_EMPLOYEES = 0.25																				# If profit margin is this or above, buildings should try to hire new workers
 
+	MINIMUM_EMPLOYEES = 5000																					#10				# If a building has fewer employees than this, it will always attempt to hire
 	
 }
 

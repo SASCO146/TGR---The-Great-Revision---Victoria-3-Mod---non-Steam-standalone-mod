@@ -3,6 +3,13 @@
  ########################### MODIFIERS ###########################
  refused_to_return_core_modifier: "Refused to hand over legitimate territory"
  
+ ########################### GAME RULES ###########################
+ rule_tgr_core_return_great_powers:0 "TGR Core return"
+ setting_tgr_core_return_great_powers_enabled:0 "Enabled"
+ setting_tgr_core_return_great_powers_enabled_desc:0 "The Great Powers can send an #red;bold; Ultimatum#! to Player and other AI Nations.\n@warning! This allows AI to ask for the return of their historically legitimate territories, improving the border gore."
+ setting_tgr_core_return_great_powers_disabled:0 "Disabled"
+ setting_tgr_core_return_great_powers_disabled_desc:0 "Event for #yellow;bold; Core Return#! will not be triggered."
+ 
  
  ########################### EVENTS ###########################
 

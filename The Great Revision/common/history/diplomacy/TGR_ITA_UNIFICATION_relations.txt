@@ -1,6 +1,7 @@
 ﻿DIPLOMACY = {
 	c:SAR ?= {
 		set_relations = { country = c:TUS value = 50 }
+		set_relations = { country = c:LUC value = 50 }
 		set_relations = { country = c:PAP value = 0 }
 		set_relations = { country = c:SIC value = -10 }
 	}

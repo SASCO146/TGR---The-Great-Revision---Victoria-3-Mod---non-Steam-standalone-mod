@@ -3,7 +3,7 @@ GLOBAL = {
 
 	every_country = {
 		trigger_event = {
-			id = ai_production_event.1
+			id = ai_production_event.4
 		}
 	}
 	

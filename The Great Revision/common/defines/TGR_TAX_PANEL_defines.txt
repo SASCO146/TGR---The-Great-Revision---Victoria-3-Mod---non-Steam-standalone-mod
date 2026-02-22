@@ -26,7 +26,7 @@
 	MONEY_SPENDING_MIN_GOLD_RESERVE_FRACTION_TO_ADD_WANTS_TO_HAVE = 0.3												#0.2		# If we don't have at least this fraction of gold reserves, don't increase spending on a 'wants-to-have'
 	MONEY_SPENDING_MIN_GOLD_RESERVE_FRACTION_TO_ADD_NICE_TO_HAVE = 0.35												#0.3 		# If we don't have at least this fraction of gold reserves, don't increase spending on a 'nice-to-have'
 
-	MONEY_SPENDING_LAND_THREAT_THRESHOLD = 0.25 																				# If a hostile country has a more than this much larger army than AI does, it wants to increase military spending
+	MONEY_SPENDING_LAND_THREAT_THRESHOLD = 0.15 																	#0.25		# If a hostile country has a more than this much larger army than AI does, it wants to increase military spending
 	MONEY_SPENDING_NAVY_THREAT_THRESHOLD = 0.50 																				# If a hostile country has a more than this much larger navy than AI does, it wants to increase military spending
 	MONEY_SPENDING_PRESTIGE_RIVAL_THRESHOLD = 0.5 																				# If a rival has this much more prestige than AI does, it wants to increase spending on art academies
 
@@ -34,7 +34,7 @@
 	MONEY_SPENDING_MILITARY_EXCESSIVE_THRESHOLD = 5.0 																#2.0		# If actual-to-wanted number of barracks/naval bases is above this, AI considers it a target for cutting spending when needed
 	
 	MONEY_SPENDING_CONSTRUCTION_CRITICAL_THRESHOLD = 0.95																		# If actual-to-wanted construction production is below this, AI considers it very important to get more
-	MONEY_SPENDING_CONSTRUCTION_EXCESSIVE_THRESHOLD = 3.0															#1.05		# If actual-to-wanted construction production is at least this, AI considers it nice to have
+	MONEY_SPENDING_CONSTRUCTION_EXCESSIVE_THRESHOLD = 5.0															#1.05		# If actual-to-wanted construction production is at least this, AI considers it nice to have
 	
 	MONEY_SPENDING_INNOVATION_CRITICAL_THRESHOLD = 0.4																#0.75 		# If innovation production compared to cap is worse than this, AI considers it very important to improve
 	MONEY_SPENDING_INNOVATION_DESIRED_THRESHOLD = 0.5																#1.0 		# If innovation production compared to cap is worse than this, AI considers it important to improve

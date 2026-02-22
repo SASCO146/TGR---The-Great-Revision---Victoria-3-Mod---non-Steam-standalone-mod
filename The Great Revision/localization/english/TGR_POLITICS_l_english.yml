@@ -63,6 +63,9 @@
   country_institution_defense_max_investment_add:0 "Max $institution_defense$ [concept_institution] Investment"
   country_institution_defense_max_investment_add_desc:0 "A bonus or penalty to the maximum investment level of the $institution_defense$ [concept_institution]" 
   
+  country_institution_cost_institution_pension_mult:0 "@bur![Nbsp][concept_bureaucracy] Cost of [GetInstitutionType('institution_pension').GetName]"
+  country_institution_cost_institution_pension_mult_desc:0 "An increase or reduction to the @bur![Nbsp][concept_bureaucracy] cost of bringing [GetInstitutionType('institution_pension').GetName] to the citizens"
+  
   bg_consumer_goods:0 "Consumer's Buildings" 
   bg_industry_light:0 "Light Industry Buildings" 
   bg_industry_heavy:0 "Heavy Industry Buildings" 

@@ -72,18 +72,10 @@
   great_revision_politician_progaganda_campaign_against:0 "Discrediting Campaign"
   
   great_revision_politician_progaganda_campaign_pro_success_1:0 "Orator of the Masses"
-  great_revision_politician_progaganda_campaign_pro_success_interest_group_1:0 "Orator of the Masses"
-  
   great_revision_politician_progaganda_campaign_pro_success_2:0 "Political Operator"
   great_revision_politician_progaganda_campaign_pro_success_interest_group_2:0 "Political Operator"
   
-  great_revision_politician_progaganda_campaign_pro_success_3:0 "Conflicting Speech"
-  great_revision_politician_progaganda_campaign_pro_success_interest_group_3:0 "Conflicting Speech"
-  great_revision_politician_progaganda_campaign_pro_success_legittimacy:0 "Abuse of Office Powers"
-  
   great_revision_politician_progaganda_campaign_against_success_1:0 "Character Discredited"
-  great_revision_politician_progaganda_campaign_against_success_interest_group_1:0 "Character Discredited"
-  
   great_revision_politician_progaganda_campaign_against_success_2:0 "Mud Machine"
   great_revision_politician_progaganda_campaign_against_success_interest_group_2:0 "Mud Machine"
   
@@ -98,15 +90,7 @@
   politician_progaganda_campaign.1.d:0 "The Campaign to increase the popularity of [SCOPE.sCharacter('great_revision_propaganda_leader').GetFullName] is started. Now we have to choose whether to pursue a proactive path, or a more aggressive strategy."
   politician_progaganda_campaign.1.f:0 "'That's exactly it, my friend. I say it here and I don't deny it here, [SCOPE.sCharacter('great_revision_propaganda_leader').GetFullName] is the politician we need, the right man at the right time!'\n\n\"Isn't he a little too exuberant to take the reins of the party?'\n\n\'Why on earth do you say that?'\n\n\'Friend... the other day he literally began by saying: I will lead MY party to greatness, leading our nation... for the good of the Empire... er, I meant, of the Republic..'"
   politician_progaganda_campaign.1.a:0 "Let [SCOPE.sCharacter('great_revision_propaganda_leader').GetFullName] use his dialectic to speak to the crowd."
-  politician_progaganda_campaign.1.b:0 "[SCOPE.sCharacter('great_revision_propaganda_leader').GetFullName] must focus his speech on the problems that afflict our country."
-  politician_progaganda_campaign.1.c:0 "Use the speech of [SCOPE.sCharacter('great_revision_propaganda_leader').GetFullName] to strengthen the influence of our party in government, even if this were to be seen as an act of force."
-  
-  politician_progaganda_campaign_country.1:0 "The Party loses credibility"
-  politician_progaganda_campaign_country.1.t:0 "The Party loses credibility"
-  politician_progaganda_campaign_country.1.desc:0 "The Party loses credibility"
-  politician_progaganda_campaign_country.1.d:0 "The Campaign to increase the popularity of [SCOPE.sCharacter('great_revision_propaganda_leader').GetFullName] worked, but the abuse of our political influence led the party to lose credibility with public opinion."
-  politician_progaganda_campaign_country.1.f:0 "'That's exactly it, my friend. I say it here and I don't deny it here, [SCOPE.sCharacter('great_revision_propaganda_leader').GetFullName] is the politician we need, the right man at the right time!'\n\n\"Isn't he a little too exuberant to take the reins of the party?'\n\n\'Why on earth do you say that?'\n\n\'Friend... the other day he literally began by saying: I will lead MY party to greatness, leading our nation... for the good of the Empire... er, I meant, of the Republic..'"
-  politician_progaganda_campaign_country.1.a:0 "A small price to secure our power.."
+  politician_progaganda_campaign.1.b:0 "[SCOPE.sCharacter('great_revision_propaganda_leader').GetFullName] must focus his speech to convince the people to side with our party."
   
   politician_progaganda_campaign.2:0 "The Discredit Campaign"
   politician_progaganda_campaign.2.t:0 "The Discredit Campaign"
@@ -115,6 +99,7 @@
   politician_progaganda_campaign.2.f:0 "Mud, Mud, Mud, I LOVE Mud, especially when I throw it in people's faces."
   politician_progaganda_campaign.2.a:0 "Let's start a smear campaign against [SCOPE.sCharacter('great_revision_propaganda_leader').GetFullName]."
   politician_progaganda_campaign.2.b:0 "It's not enough! Make sure that even his Mother doesn't want to have anything to do with him anymore!"
+  politician_progaganda_campaign.2.c:0 "Use the campaign to manipulate the [Concept('concept_election','$concept_elections$')] outcome."
   
   politician_progaganda_campaign.3:0 "The Revolutionary Campaign"
   politician_progaganda_campaign.3.t:0 "The Revolutionary Campaign"

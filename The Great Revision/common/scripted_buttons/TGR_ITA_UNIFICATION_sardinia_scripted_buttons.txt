@@ -330,7 +330,7 @@ REPLACE_OR_CREATE:je_risorgimento_sardinia_path_button_event_8 = {
 			exists = c:ITA
 		}
 		OR = {
-			this = c:SAR
+			exists = c:ITA
 			this = c:ITA
 		}
 		game_date > 1859.10.28

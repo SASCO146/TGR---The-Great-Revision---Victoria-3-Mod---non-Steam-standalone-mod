@@ -1,0 +1,11 @@
+tgr_core_return_great_powers = {
+	default = consolidated_arabian_peninsula_enabled 
+	
+	#This will affect core return event, USA/MEX consolidation borders and Ottomans/Romania consolidation borders
+	
+	tgr_core_return_great_powers_enabled = {
+	}
+
+	tgr_core_return_great_powers_disabled = {
+	}
+}

@@ -51,7 +51,7 @@ REPLACE_OR_CREATE:economic_incentives_services = {
 	institution_modifier = {
 		building_group_bg_service_tax_mult = -0.05
 		building_group_bg_service_throughput_add = 0.05
-		country_bureaucrats_pol_str_mult = 0.40
+		country_bureaucrats_pol_str_mult = 0.15
 	}
 
 	ai_enact_weight_modifier = { #Petitions
@@ -87,7 +87,7 @@ REPLACE_OR_CREATE:economic_incentives_university = {
 	institution_modifier = {
 		building_group_bg_technology_tax_mult = -0.05
 		building_university_throughput_add = 0.05
-		country_academics_pol_str_mult = 0.40
+		country_academics_pol_str_mult = 0.15
 	}
 
 	ai_enact_weight_modifier = { #Petitions
@@ -123,7 +123,7 @@ REPLACE_OR_CREATE:economic_incentives_military = {
 	institution_modifier = {
 		building_group_bg_military_tax_mult = -0.05
 		building_group_bg_military_throughput_add = 0.05
-		country_officers_pol_str_mult = 0.40
+		country_officers_pol_str_mult = 0.15
 	}
 
 	ai_enact_weight_modifier = { #Petitions

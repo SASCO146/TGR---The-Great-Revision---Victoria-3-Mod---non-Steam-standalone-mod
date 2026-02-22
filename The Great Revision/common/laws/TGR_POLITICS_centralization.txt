@@ -23,12 +23,10 @@
 	}
 	
 	modifier = {
-		state_tax_collection_mult = -0.20
+		state_tax_collection_mult = -0.15
 		state_bureaucracy_population_base_cost_factor_mult = -0.25
 		country_bureaucracy_investment_cost_factor_mult = -0.25
-		state_capitalists_investment_pool_efficiency_mult = 0.25
-		state_aristocrats_investment_pool_efficiency_mult = 0.25
-		state_construction_mult = 0.10
+		country_max_weekly_construction_progress_add = 10
 	}
 
 	ai_enact_weight_modifier = { #Petitions
@@ -52,9 +50,7 @@ REPLACE_OR_CREATE:law_administrative_decentralism = {
 		state_tax_collection_mult = -0.10
 		state_bureaucracy_population_base_cost_factor_mult = -0.15
 		country_bureaucracy_investment_cost_factor_mult = -0.15
-		state_capitalists_investment_pool_efficiency_mult = 0.10
-		state_aristocrats_investment_pool_efficiency_mult = 0.10
-		state_construction_mult = 0.05
+		country_max_weekly_construction_progress_add = 5
 	}
 	
 	disallowing_laws = {

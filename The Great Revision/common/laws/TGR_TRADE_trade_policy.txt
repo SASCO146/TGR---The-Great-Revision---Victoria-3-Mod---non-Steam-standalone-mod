@@ -14,8 +14,8 @@ REPLACE_OR_CREATE:law_mercantilism = {
 	}
 
 	modifier = {
-		state_tariff_import_add = 0.75
-		state_tariff_export_add = 0.50
+		state_tariff_import_add = 1.0
+		state_tariff_export_add = 0.75
 		state_subvention_export_add = 0.25
 		state_subvention_import_add = 0.20
 		state_export_advantage_mult = 0.25
@@ -59,8 +59,8 @@ REPLACE_OR_CREATE:law_protectionism = {
 	}
 
 	modifier = {
-		state_tariff_import_add = 0.50
-		state_tariff_export_add = 0.50
+		state_tariff_import_add = 0.85
+		state_tariff_export_add = 0.85
 		state_subvention_export_add = 0.25
 		state_subvention_import_add = 0.25
 		state_import_advantage_mult = 0.25
@@ -175,13 +175,11 @@ REPLACE_OR_CREATE:law_isolationism = {
 		country_authority_mult = 0.5
 		state_tax_capacity_mult = 0.25
 		country_tech_spread_mult = -0.15
-
 		country_leverage_resistance_mult = 1.0
 		country_support_separatism_resistance_mult = 0.5
-
 		country_max_declared_interests_mult = -0.5
-
-		country_disallow_trade_bool = yes
+		state_trade_capacity_mult = -0.95
+		#country_disallow_trade_bool = yes
 	}
 
 	ai_will_do = {

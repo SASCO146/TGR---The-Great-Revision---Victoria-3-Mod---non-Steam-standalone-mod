@@ -33,7 +33,7 @@
 	MONEY_SPENDING_MIN_GOLD_RESERVE_FRACTION_TO_ADD_WANTS_TO_HAVE = 0.3												#0.2		# If we don't have at least this fraction of gold reserves, don't increase spending on a 'wants-to-have'
 	MONEY_SPENDING_MIN_GOLD_RESERVE_FRACTION_TO_ADD_NICE_TO_HAVE = 0.35												#0.3 		# If we don't have at least this fraction of gold reserves, don't increase spending on a 'nice-to-have'
 
-	MONEY_SPENDING_LAND_THREAT_THRESHOLD = 0.25 																				# If a hostile country has a more than this much larger army than AI does, it wants to increase military spending
+	MONEY_SPENDING_LAND_THREAT_THRESHOLD = 0.15 																	#0.25		# If a hostile country has a more than this much larger army than AI does, it wants to increase military spending
 	MONEY_SPENDING_NAVY_THREAT_THRESHOLD = 0.50 																				# If a hostile country has a more than this much larger navy than AI does, it wants to increase military spending
 	MONEY_SPENDING_PRESTIGE_RIVAL_THRESHOLD = 0.5 																				# If a rival has this much more prestige than AI does, it wants to increase spending on art academies
 
@@ -41,7 +41,7 @@
 	MONEY_SPENDING_MILITARY_EXCESSIVE_THRESHOLD = 5.0 																#2.0		# If actual-to-wanted number of barracks/naval bases is above this, AI considers it a target for cutting spending when needed
 	
 	MONEY_SPENDING_CONSTRUCTION_CRITICAL_THRESHOLD = 0.95																		# If actual-to-wanted construction production is below this, AI considers it very important to get more
-	MONEY_SPENDING_CONSTRUCTION_EXCESSIVE_THRESHOLD = 3.0									 						#1.05		# If actual-to-wanted construction production is at least this, AI considers it nice to have
+	MONEY_SPENDING_CONSTRUCTION_EXCESSIVE_THRESHOLD = 5.0									 						#1.05		# If actual-to-wanted construction production is at least this, AI considers it nice to have
 	
 	MONEY_SPENDING_INNOVATION_CRITICAL_THRESHOLD = 0.4																#0.75 		# If innovation production compared to cap is worse than this, AI considers it very important to improve
 	MONEY_SPENDING_INNOVATION_DESIRED_THRESHOLD = 0.5																#1.0 		# If innovation production compared to cap is worse than this, AI considers it important to improve
@@ -69,7 +69,7 @@
 
 	AUTONOMOUS_TRADE_DESIRE_SUBVENTIONS_FACTOR = 300																#100 		# Desire for a trade is increased by ( subventions as percentage * this ), this is an additional factor on top of the impact on revenue
 	AUTONOMOUS_TRADE_DESIRE_SUBVENTIONS_FACTOR_NEW_GOODS_MULT = 1													#20.0		# The subventions impact on desire for a trade is multiplied by this for importing goods that don't exist in the market
-	AUTONOMOUS_TRADE_DESIRE_TARIFFS_FACTOR = 50																		#25 		# Desire for a trade is decreased by ( tariffs as percentage * this ), this is an additional factor on top of the impact on revenue
+	AUTONOMOUS_TRADE_DESIRE_TARIFFS_FACTOR = 200																	#25 		# Desire for a trade is decreased by ( tariffs as percentage * this ), this is an additional factor on top of the impact on revenue
 	AUTONOMOUS_TRADE_DESIRE_SHORTAGE_FACTOR = 2000																	#300 		# Desire to import goods in shortage is increased by this, scaled by the severity of the shortage penalty
 
 	# When determining trade potential for a good in a state, the revenue per unit is normalized against the good base cost * this, to account for the fact that revenue will drop as trades increase
@@ -94,7 +94,7 @@
 	PRODUCTION_BUILDING_AUTONOMOUS_INVESTMENT_PROFIT_FACTOR_MULT = 1.0												#1.5 		# Multiplies PRODUCTION_BUILDING_GOODS_PROFIT_FACTOR for autonomous investment pool constructions
 	PRODUCTION_BUILDING_AUTONOMOUS_INVESTMENT_PRODUCED_VALUE_FACTOR_MULT = 1.0										#1.25		# Multiplies PRODUCTION_BUILDING_PRODUCED_VALUE_FACTOR for autonomous investment pool constructions
 
-	PRODUCTION_BUILDING_PRODUCED_TRADE_CAPACITY_FACTOR = 50000														#10000		# Per produced trade capacity, multiplied by the available potential for trade in the state and divided by state GDP
+	PRODUCTION_BUILDING_PRODUCED_TRADE_CAPACITY_FACTOR = 30000														#10000		# Per produced trade capacity, multiplied by the available potential for trade in the state and divided by state GDP
 	PRODUCTION_BUILDING_PRODUCED_TRADE_CAPACITY_EXPECTED_REVENUE_PER_UNIT = 5										#25			# Each trade capacity is loosely expected to generate about this much revenue, used when predicting revenue from new TCs
 
 

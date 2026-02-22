@@ -41,7 +41,8 @@ REPLACE_OR_CREATE:law_minimum_pension = {
 	}
 	
 	modifier = {
-	country_institution_pension_max_investment_add = 2
+		country_institution_cost_institution_pension_mult = -1.0
+		country_institution_pension_max_investment_add = 2
 	}
 
 	institution = institution_pension	
@@ -79,7 +80,8 @@ REPLACE_OR_CREATE:law_medium_pension = {
 	}
 	
 	modifier = {
-	country_institution_pension_max_investment_add = 2
+		country_institution_cost_institution_pension_mult = -1.0
+		country_institution_pension_max_investment_add = 2
 	}
 
 	institution = institution_pension	
@@ -119,7 +121,8 @@ REPLACE_OR_CREATE:law_modern_pension = {
 	}
 	
 	modifier = {
-	country_institution_pension_max_investment_add = 2
+		country_institution_cost_institution_pension_mult = -1.0
+		country_institution_pension_max_investment_add = 2
 	}
 	
 	institution = institution_pension	

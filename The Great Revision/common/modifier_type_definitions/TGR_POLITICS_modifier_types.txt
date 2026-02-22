@@ -1,0 +1,17 @@
+﻿REPLACE_OR_CREATE:state_tax_collection_mult={
+	decimals=1
+	color=good
+	percent=yes
+	game_data={
+		ai_value=0
+	}
+}
+
+REPLACE_OR_CREATE:country_block_government_reform_bool={
+	decimals=1
+	color=bad
+	boolean=yes
+	game_data={
+		ai_value=0
+	}
+}

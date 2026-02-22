@@ -47,7 +47,7 @@ REPLACE_OR_CREATE:resign_from_office_politician = {
 		}
 	}
 
-	cooldown = { months = 12 }
+	cooldown = { months = 24 }
 
 	ai_chance = {
 		value = -50
@@ -73,9 +73,11 @@ REPLACE_OR_CREATE:politician_progaganda_campaign_pro = {
 			has_technology_researched = mass_communication
 		}
 		NOT = { 
-			OR = { 
+			OR = {
+				has_modifier = great_revision_politician_progaganda_campaign_pro_success_1
+				has_modifier = great_revision_politician_progaganda_campaign_pro_success_2
 				has_modifier = great_revision_politician_progaganda_campaign_against_success_1 
-				has_modifier = great_revision_politician_progaganda_campaign_against_success_2 
+				has_modifier = great_revision_politician_progaganda_campaign_against_success_2
 			}
 		}
 	}
@@ -89,7 +91,7 @@ REPLACE_OR_CREATE:politician_progaganda_campaign_pro = {
 		}
 	}
 
-	cooldown = { months = 12 }
+	cooldown = { months = 24 }
 
 	ai_chance = {
 		value = -50
@@ -118,8 +120,10 @@ REPLACE_OR_CREATE:politician_progaganda_campaign_against = {
 		}
 		NOT = { 
 			OR = { 
-				has_modifier = great_revision_politician_progaganda_campaign_pro_success_1 
-				has_modifier = great_revision_politician_progaganda_campaign_pro_success_2 
+				has_modifier = great_revision_politician_progaganda_campaign_pro_success_1
+				has_modifier = great_revision_politician_progaganda_campaign_pro_success_2
+				has_modifier = great_revision_politician_progaganda_campaign_against_success_1 
+				has_modifier = great_revision_politician_progaganda_campaign_against_success_2
 			}
 		}
 	}
@@ -133,7 +137,7 @@ REPLACE_OR_CREATE:politician_progaganda_campaign_against = {
 		}
 	}
 
-	cooldown = { months = 12 }
+	cooldown = { months = 24 }
 
 	ai_chance = {
 		value = -50

@@ -5,8 +5,12 @@
 
 	building_modifiers = {
 		unscaled = {
-			building_employment_clerks_add = 1500																			#TGR ADJUSTMENT	#800
-			building_employment_shopkeepers_add = 500																		#TGR ADJUSTMENT	#200
+			building_employment_clerks_add = 675																			#TGR ADJUSTMENT	#800
+			building_employment_shopkeepers_add = 225																		#TGR ADJUSTMENT	#200
+		}
+		level_scaled = {
+			building_employment_clerks_add = 75																				#TGR ADJUSTMENT	#800
+			building_employment_shopkeepers_add = 25																		#TGR ADJUSTMENT	#200
 		}
 	}
 	state_modifiers = {
@@ -37,8 +41,12 @@ REPLACE_OR_CREATE:pm_trade_center_principle_external_trade_2 = {
 
 	building_modifiers = {
 		unscaled = {
-			building_employment_clerks_add = 1500																			#TGR ADJUSTMENT	#800
-			building_employment_shopkeepers_add = 500																		#TGR ADJUSTMENT	#200
+			building_employment_clerks_add = 675																			#TGR ADJUSTMENT	#800
+			building_employment_shopkeepers_add = 225																		#TGR ADJUSTMENT	#200
+		}
+		level_scaled = {
+			building_employment_clerks_add = 75																				#TGR ADJUSTMENT	#800
+			building_employment_shopkeepers_add = 25																		#TGR ADJUSTMENT	#200
 		}
 	}
 	state_modifiers = {
@@ -63,11 +71,8 @@ REPLACE_OR_CREATE:pm_trade_center_trade_quantity_limited = {
 		}
 	}
 	state_modifiers = {
-		#unscaled = {																										#TGR ADJUSTMENT #TO OPTIMIZE THE EFFICIENCY OF EACH SINGLE TRADE LEVEL WE REMOVE THIS MODIFIER, ADDING INSTEAD FURTHER TRADE CAPACITY
-		#	state_trade_quantity_mult = -0.5
-		#}
-		workforce_scaled = {																								
-			state_trade_capacity_add = -50																					#TGR ADJUSTMENT #10
+		unscaled = {																										#TGR ADJUSTMENT #TO OPTIMIZE THE EFFICIENCY OF EACH SINGLE TRADE LEVEL WE REMOVE THIS MODIFIER, ADDING INSTEAD FURTHER TRADE CAPACITY
+			state_trade_quantity_mult = -0.5
 		}
 	}
 }
@@ -93,12 +98,11 @@ REPLACE_OR_CREATE:pm_trade_center_trade_quantity_high = {
 		}
 	}
 	state_modifiers = {
-		level_scaled = {				
-			state_weekly_trades_add = 10
-			state_trade_capacity_add = 40																				
+		unscaled = {																										#TGR ADJUSTMENT #TO OPTIMIZE THE EFFICIENCY OF EACH SINGLE TRADE LEVEL WE REMOVE THIS MODIFIER, ADDING INSTEAD FURTHER TRADE CAPACITY
+			state_trade_quantity_mult = 0.5
 		}
-		workforce_scaled = {		
-			state_trade_capacity_add = 10																					
+		level_scaled = {				
+			state_weekly_trades_add = 5																			
 		}
 	}
 }
@@ -114,12 +118,11 @@ REPLACE_OR_CREATE:pm_trade_center_trade_quantity_very_high = {
 		}
 	}
 	state_modifiers = {
-		level_scaled = {				
-			state_weekly_trades_add = 25
-			state_trade_capacity_add = 75																				
+		unscaled = {																										#TGR ADJUSTMENT #TO OPTIMIZE THE EFFICIENCY OF EACH SINGLE TRADE LEVEL WE REMOVE THIS MODIFIER, ADDING INSTEAD FURTHER TRADE CAPACITY
+			state_trade_quantity_mult = 1.0
 		}
-		workforce_scaled = {		
-			state_trade_capacity_add = 25																					
+		level_scaled = {				
+			state_weekly_trades_add = 10																				
 		}
 	}
 }

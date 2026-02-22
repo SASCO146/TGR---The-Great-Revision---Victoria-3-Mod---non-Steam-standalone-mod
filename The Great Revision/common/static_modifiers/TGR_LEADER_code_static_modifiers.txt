@@ -4,47 +4,19 @@
 
 REPLACE_OR_CREATE:great_revision_politician_progaganda_campaign_pro_success_1 = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
-	character_popularity_add = 25
+	character_popularity_add = 75
 }
-
-REPLACE_OR_CREATE:great_revision_politician_progaganda_campaign_pro_success_interest_group_1 = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
-	#interest_group_pol_str_mult = 0.10
-	interest_group_pop_attraction_mult = 0.10
-}
-
-
-
 
 REPLACE_OR_CREATE:great_revision_politician_progaganda_campaign_pro_success_2 = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds	
-	character_popularity_add = 50
+	character_popularity_add = 25
 }
 
 REPLACE_OR_CREATE:great_revision_politician_progaganda_campaign_pro_success_interest_group_2 = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
-	interest_group_pol_str_mult = 0.10
-	interest_group_pop_attraction_mult = 0.25
-}
-
-
-
-
-REPLACE_OR_CREATE:great_revision_politician_progaganda_campaign_pro_success_3 = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
-	character_popularity_add = 100
-}
-
-REPLACE_OR_CREATE:great_revision_politician_progaganda_campaign_pro_success_interest_group_3 = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
 	interest_group_pol_str_mult = 0.25
-	interest_group_pop_attraction_mult = 0.50
 }
 
-REPLACE_OR_CREATE:great_revision_politician_progaganda_campaign_pro_success_legittimacy = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
-	country_legitimacy_base_add = -15
-}
 
 
 
@@ -54,27 +26,17 @@ REPLACE_OR_CREATE:great_revision_politician_progaganda_campaign_against_alert = 
 
 REPLACE_OR_CREATE:great_revision_politician_progaganda_campaign_against_success_1 = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
-	character_popularity_add = -50
+	character_popularity_add = -75
 }
-
-REPLACE_OR_CREATE:great_revision_politician_progaganda_campaign_against_success_interest_group_1 = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
-	interest_group_pol_str_mult = -0.15
-	interest_group_pop_attraction_mult = -0.25
-}
-
-
-
 
 REPLACE_OR_CREATE:great_revision_politician_progaganda_campaign_against_success_2 = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds	
-	character_popularity_add = -75
+	character_popularity_add = -25
 }
 
 REPLACE_OR_CREATE:great_revision_politician_progaganda_campaign_against_success_interest_group_2 = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
 	interest_group_pol_str_mult = -0.25
-	interest_group_pop_attraction_mult = -0.50
 }
 
 

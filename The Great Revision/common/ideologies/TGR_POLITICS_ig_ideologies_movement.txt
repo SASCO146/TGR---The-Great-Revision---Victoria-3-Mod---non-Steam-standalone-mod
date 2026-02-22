@@ -619,7 +619,7 @@ REPLACE_OR_CREATE:ideology_liberal_movement = {
 	
 	#################### TGR ADDITION ####################
 	lawgroup_legislative_process = {
-		law_advisory_parliament_only = neutral
+		law_advisory_parliament_only = strongly_disapprove
 		law_restricted_parliamentary_authority = disapprove
 		law_chamber_of_deputies = neutral
 		law_unicameral_parliamentary_system = approve

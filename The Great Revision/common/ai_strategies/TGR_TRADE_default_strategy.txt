@@ -1,0 +1,200 @@
+﻿INJECT:ai_strategy_default = {
+
+	# How much construction output should the AI aim for
+	# Using this value in other strategies will function additively
+	wanted_construction_output = {
+		value = 0
+
+		add = {
+			value = investment_pool_income
+			subtract = 5000 # So small nations don't overshoot early on
+			divide = 500 # 1 construction output per this much into the investment pool
+			min = 0
+			max = 500
+		}
+
+		add = {
+			value = net_fixed_income
+			divide = 500 # 1 construction output per this much income
+
+			min = {
+				value = fixed_income
+				divide = 3000 # 1 construction output per this much income
+			}
+
+			min = 0
+			max = 250
+		}
+
+		# Improved technology enables cheaper construction
+		# Cost per wood construction 2000/2 = 1000
+		# Cost per iron construction 3600/5 = 720
+		# Cost per steel construction 5400/10 = 540
+		if = {
+			limit = { NOT = { has_technology_researched = urban_planning } }
+			multiply = 0.72
+		}
+
+		if = {
+			limit = { NOT = { has_technology_researched = steel_frame_buildings } }
+			multiply = 0.75
+		}
+
+		# Accounts for the 2-10 free construction from base modifiers
+		if = {
+			limit = {
+				OR = {
+					has_game_rule = free_construction_unscaled
+					AND = { # for when AI is enabled for player country via console
+						is_ai = no
+						has_game_rule = free_construction_scaled_player_exemption
+					}
+				}
+			}
+			add = 10
+		}
+		else = {
+			add = {
+				value = 2
+				add = {
+					value = gdp
+					divide = 2000000
+					multiply = 8
+				}
+				max = 10
+			}
+		}
+
+		min = 2
+	}
+
+	# Set the weights for combat unit groups, this determines the ratio that the AI aims to have of each, and thus what unit types it adds to formations
+	# Using this value in other strategies will function additively
+	# root = country
+	# scope:military_formation = military formation
+	combat_unit_group_weights = {
+		combat_unit_group_infantry = {
+			value = 100
+		}
+		combat_unit_group_artillery = {
+			value = 0
+			if = {
+				limit = { has_technology_researched = artillery }
+				add = 15
+			}
+			if = {
+				limit = { has_technology_researched = napoleonic_warfare }
+				add = 5
+			}
+			if = {
+				limit = { has_technology_researched = breech_loading_artillery }
+				add = 10
+			}
+			if = {
+				limit = { has_technology_researched = wargaming }
+				add = 10
+			}
+
+			if = {
+				limit = { has_law_or_variant = law_type:law_peasant_levies }
+				multiply = 0.5
+			}
+			else_if = {
+				limit = { has_law_or_variant = law_type:law_national_militia }
+				multiply = 0.75
+			}
+			else_if = {
+				limit = { has_law_or_variant = law_type:law_professional_army }
+				multiply = 1.25
+			}
+		}
+		combat_unit_group_cavalry = {
+			value = 20
+			if = {
+				limit = { has_technology_researched = mobile_armor }
+				add = 10
+			}
+
+			if = {
+				limit = { has_law_or_variant = law_type:law_national_militia }
+				multiply = 0.5
+			}
+			else_if = {
+				limit = { has_law_or_variant = law_type:law_professional_army }
+				multiply = 1.25
+			}
+			else_if = {
+				limit = { has_law_or_variant = law_type:law_peasant_levies }
+				multiply = 1.5
+			}
+		}
+		combat_unit_group_light_ship = {
+			value = 100
+		}
+		combat_unit_group_capital_ship = {
+			value = 30
+		}
+		combat_unit_group_support_ship = {
+			value = 0
+			if = {
+				limit = { has_technology_researched = submarine }
+				add = 10
+			}
+			if = {
+				limit = { has_technology_researched = carrier_tech }
+				add = 10
+			}
+		}
+	}
+
+	# How many conscript battalions should the AI aim to have for each regular battalion in a formation?
+	# root = country
+	# scope:military_formation = military formation
+	# Using this value in other strategies will function additively
+	conscript_battalion_ratio = {
+		value = 0.5
+		if = {
+			limit = { has_law_or_variant = law_type:law_national_militia }
+			add = 4.5
+		}
+		else_if = {
+			limit = { has_law_or_variant = law_type:law_peasant_levies }
+			add = 0.5
+		}
+		else_if = {
+			limit = { has_law_or_variant = law_type:law_mass_conscription }
+			add = 0.5
+		}
+
+		if = {
+			limit = {
+				has_technology_researched = mandatory_service
+			}
+			multiply = 1.15
+		}
+		if = {
+			limit = {
+				has_technology_researched = army_reserves
+			}
+			multiply = 1.15
+		}
+		if = {
+			limit = {
+				has_technology_researched = logistics
+			}
+			multiply = 1.2
+		}
+		if = {
+			limit = {
+				has_technology_researched = enlistment_offices
+			}
+			multiply = 1.2
+		}
+		if = {
+			limit = {
+				has_technology_researched = war_propaganda
+			}
+			multiply = 1.25
+		}
+	}
+}

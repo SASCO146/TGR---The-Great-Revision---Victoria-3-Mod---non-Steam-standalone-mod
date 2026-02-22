@@ -51,7 +51,7 @@ REPLACE_OR_CREATE:economic_incentives_industry_manufactoring = {
 	institution_modifier = {
 		building_group_bg_consumer_goods_tax_mult = -0.05
 		building_group_bg_consumer_goods_throughput_add = 0.05
-		country_shopkeepers_pol_str_mult = 0.40
+		country_shopkeepers_pol_str_mult = 0.15
 	}
 	
 	on_activate = {
@@ -93,7 +93,7 @@ REPLACE_OR_CREATE:economic_incentives_industry_light = {
 	institution_modifier = {
 		building_group_bg_industry_light_tax_mult = -0.05
 		building_group_bg_industry_light_throughput_add = 0.05
-		country_capitalists_pol_str_mult = 0.40
+		country_capitalists_pol_str_mult = 0.15
 	}
 	
 	on_activate = {
@@ -135,7 +135,7 @@ REPLACE_OR_CREATE:economic_incentives_industry_heavy = {
 	institution_modifier = {
 		building_group_bg_industry_heavy_tax_mult = -0.05
 		building_group_bg_industry_heavy_throughput_add = 0.05
-		country_officers_pol_str_mult = 0.40
+		country_officers_pol_str_mult = 0.15
 	}
 	
 	on_activate = {

@@ -209,6 +209,7 @@
 				is_pop_type = capitalists
 			}
 		}
+		
 		OR = {
 			pop_employment_building_group = bg_manufacturing
 			pop_employment_building_group = bg_service
@@ -221,6 +222,13 @@
 			pop_employment_building_group = bg_fishing
 			pop_employment_building_group = bg_whaling
 			pop_employment_building_group = bg_oil_extraction
+			
+			##### TGR ADDITION #####
+			pop_employment_building_group = bg_army
+			pop_employment_building_group = bg_conscription
+			pop_employment_building_group = bg_navy
+			#######################
+			
 			AND = {
 				custom_tooltip = {
 					text = owner_has_homesteading_tt
@@ -246,6 +254,9 @@
 			limit = {
 				strata = lower
 				standard_of_living > 10
+				NOT = {
+					is_pop_type = soldiers
+				}
 			}
 			add = {
 				desc = "POP_BASE_ATTRACTION"
@@ -256,6 +267,9 @@
 		else_if = {
 			limit = {
 				strata = middle
+				NOT = {
+					is_pop_type = officers
+				}
 			}
 			add = {
 				desc = "POP_BASE_ATTRACTION"
@@ -337,6 +351,12 @@
 		if = {
 			limit = {
 				standard_of_living >= 10
+				NOT = {
+					OR = {
+						is_pop_type = officers
+						is_pop_type = soldiers
+					}
+				}
 				NOR = {
 					pop_employment_building_group = bg_agriculture
 					pop_employment_building_group = bg_ranching
@@ -349,6 +369,30 @@
 				multiply = 2
 			}
 		}
+		
+		##### TGR ADDITION #####
+		
+		if = {
+			limit = {
+				owner = {
+					has_law_or_variant = law_type:law_dedicated_police
+				}
+			}
+			add = {
+				desc = "Owner has [GetLawType('law_dedicated_police').GetName]"
+				if = {
+					limit = {
+						OR = {
+							is_pop_type = officers
+							is_pop_type = soldiers
+						}
+					}
+					value = 25
+				}
+			}
+		}
+		
+		########################
 
 		if = {
 			limit = {

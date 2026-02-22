@@ -19,7 +19,7 @@
 		interest_group_ig_landowners_pol_str_mult = 0.05
 		interest_group_ig_landowners_pop_attraction_mult = 0.10
 		country_aristocrats_pol_str_mult = 0.20
-		country_officers_pol_str_mult = 0.40
+		country_officers_pol_str_mult = 0.10
 	}
 	
 	can_impose = {
@@ -90,8 +90,8 @@ REPLACE_OR_CREATE:law_professional_army = {
 		unit_experience_gain_mult = 0.2
 		interest_group_ig_armed_forces_pol_str_mult = 0.05
 		interest_group_ig_armed_forces_pop_attraction_mult = 0.10
-		country_officers_pol_str_mult = 0.40
-		country_soldiers_pol_str_mult = 0.20
+		country_officers_pol_str_mult = 0.20
+		country_soldiers_pol_str_mult = 0.10
 	}
 
 	can_impose = {
@@ -185,8 +185,8 @@ REPLACE_OR_CREATE:law_national_militia = {
 		building_training_rate_mult = 0.2
 		interest_group_ig_armed_forces_pol_str_mult = 0.02
 		interest_group_ig_armed_forces_pop_attraction_mult = 0.05
-		country_officers_pol_str_mult = 0.20
-		country_soldiers_pol_str_mult = 0.40
+		country_officers_pol_str_mult = 0.10
+		country_soldiers_pol_str_mult = 0.20
 	}
 	
 	can_enact = {
@@ -252,8 +252,8 @@ REPLACE_OR_CREATE:law_mass_conscription = {
 		state_conscription_rate_add = 0.01
 		interest_group_ig_armed_forces_pol_str_mult = 0.05
 		interest_group_ig_armed_forces_pop_attraction_mult = 0.10
-		country_officers_pol_str_mult = 0.40
-		country_soldiers_pol_str_mult = 0.40
+		country_officers_pol_str_mult = 0.15
+		country_soldiers_pol_str_mult = 0.15
 	}
 
 	can_impose = {

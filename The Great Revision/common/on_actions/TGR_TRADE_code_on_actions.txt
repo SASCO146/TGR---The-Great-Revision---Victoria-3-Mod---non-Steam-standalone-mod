@@ -3,7 +3,7 @@
 # Root = Country
 on_yearly_pulse_country = {
 	events = {
-		ai_production_event.2
+		ai_production_event.1
 	}
 }
 

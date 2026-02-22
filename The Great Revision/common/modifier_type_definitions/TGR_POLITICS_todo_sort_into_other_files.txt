@@ -127,10 +127,19 @@ REPLACE_OR_CREATE:country_institution_environment_max_investment_add={
 	}
 } 
 
-country_institution_defense_max_investment_add={
+REPLACE_OR_CREATE:country_institution_defense_max_investment_add={
 	decimals=0
 	color=good
 	game_data={
 		ai_value=0
 	}
 } 
+
+REPLACE_OR_CREATE:country_institution_cost_institution_pension_mult={
+	decimals=0
+	color=bad
+	percent=yes
+	game_data={
+		ai_value=0
+	}
+}

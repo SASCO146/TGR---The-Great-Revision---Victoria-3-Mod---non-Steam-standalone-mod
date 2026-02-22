@@ -48,9 +48,10 @@ REPLACE_OR_CREATE:law_proportional_system = {
 
 	modifier = {
 		country_legitimacy_govt_size_add = 1
-		interest_group_in_government_attraction_mult = -0.10
+		country_legitimacy_govt_total_votes_add = 25
 		country_electoral_confidence_impact_mult = 0.1
 		country_legitimacy_ideological_incoherence_mult = 0.10
+		state_political_strength_from_wealth_mult = -0.85
 	}
 	
 	disallowing_laws = {
@@ -99,9 +100,9 @@ REPLACE_OR_CREATE:law_majoritarian_system = {
 	
 	modifier = {	
 		country_legitimacy_govt_total_votes_add = 75
-		interest_group_in_government_attraction_mult = 0.25
 		country_electoral_confidence_impact_mult = -0.25
 		political_movement_radicalism_from_enactment_disapproval_mult = 0.10
+		state_political_strength_from_wealth_mult = -0.35
 	}
 	
 	on_enact = {
@@ -128,9 +129,9 @@ REPLACE_OR_CREATE:law_mixed_system = {
 
 	modifier = {
 		country_legitimacy_govt_total_votes_add = 50
-		interest_group_in_government_attraction_mult = 0.10
 		country_electoral_confidence_impact_mult = -0.1
 		country_legitimacy_headofstate_add = -10
+		state_political_strength_from_wealth_mult = -0.50
 	}
 	
 	disallowing_laws = {
@@ -168,9 +169,10 @@ REPLACE_OR_CREATE:law_ranked_system = {
 
 	modifier = {
 		state_bureaucracy_population_base_cost_factor_mult = 0.10
-		country_legitimacy_govt_total_votes_add = 50
+		country_legitimacy_govt_total_votes_add = 60
 		country_electoral_confidence_impact_mult = 0.1
-		country_voting_power_mult = -0.1
+		#country_voting_power_mult = -0.1
+		state_political_strength_from_wealth_mult = -0.65
 	}
 
 	on_enact = {

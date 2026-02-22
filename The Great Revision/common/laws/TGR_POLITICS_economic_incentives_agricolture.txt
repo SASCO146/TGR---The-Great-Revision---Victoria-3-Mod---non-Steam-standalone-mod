@@ -53,7 +53,7 @@ REPLACE_OR_CREATE:economic_incentives_agricolture = {
 		building_group_bg_ranching_tax_mult = -0.05
 		building_group_bg_agriculture_throughput_add = 0.05
 		building_group_bg_ranching_throughput_add = 0.05
-		country_farmers_pol_str_mult = 0.40
+		country_farmers_pol_str_mult = 0.15
 	}
 
 	ai_enact_weight_modifier = { #Petitions
@@ -89,7 +89,7 @@ REPLACE_OR_CREATE:economic_incentives_plantation = {
 	institution_modifier = {
 		building_group_bg_plantations_tax_mult = -0.05
 		building_group_bg_plantations_throughput_add = 0.05
-		country_aristocrats_pol_str_mult = 0.40
+		country_aristocrats_pol_str_mult = 0.15
 	}
 
 	ai_enact_weight_modifier = { #Petitions
@@ -127,7 +127,7 @@ REPLACE_OR_CREATE:economic_incentives_fishing = {
 		building_group_bg_whaling_tax_mult = -0.05
 		building_group_bg_fishing_throughput_add = 0.05
 		building_group_bg_whaling_throughput_add = 0.05
-		country_shopkeepers_pol_str_mult = 0.40
+		country_shopkeepers_pol_str_mult = 0.15
 	}
 
 	ai_enact_weight_modifier = { #Petitions

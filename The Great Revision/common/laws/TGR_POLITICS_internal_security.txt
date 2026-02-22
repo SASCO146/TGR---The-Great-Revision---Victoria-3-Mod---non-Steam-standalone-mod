@@ -43,8 +43,8 @@ REPLACE_OR_CREATE:law_national_guard = {
 		state_harvest_condition_drought_impact_mult= -0.05
 		interest_group_ig_armed_forces_pol_str_mult = 0.05
 		interest_group_ig_armed_forces_pop_attraction_mult = 0.10
-		country_officers_pol_str_mult = 0.40
-		country_soldiers_pol_str_mult = 0.40
+		country_officers_pol_str_mult = 0.15
+		country_soldiers_pol_str_mult = 0.15
 		
 	}
 
@@ -85,8 +85,8 @@ REPLACE_OR_CREATE:law_secret_police = {
 	institution_modifier = {
 		country_suppression_attraction_factor = -0.05
 		political_movement_radicalism_add = -0.15
-		country_officers_pol_str_mult = 0.40
-		country_bureaucrats_pol_str_mult = 0.40
+		country_officers_pol_str_mult = 0.15
+		country_bureaucrats_pol_str_mult = 0.15
 	}
 
 	on_enact = {
@@ -126,8 +126,8 @@ REPLACE_OR_CREATE:law_guaranteed_liberties = {
 		country_secession_progress_mult = -0.15
 		interest_group_ig_trade_unions_pol_str_mult = 0.05
 		interest_group_ig_trade_unions_pop_attraction_mult = 0.10
-		country_machinists_pol_str_mult = 0.40
-		country_laborers_pol_str_mult = 0.40
+		country_machinists_pol_str_mult = 0.15
+		country_laborers_pol_str_mult = 0.15
 		
 	}
 	

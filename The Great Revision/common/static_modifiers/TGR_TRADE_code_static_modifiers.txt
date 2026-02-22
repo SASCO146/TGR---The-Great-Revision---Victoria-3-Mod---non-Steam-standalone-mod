@@ -24,8 +24,3 @@ INJECT:top_prestige_ranking = {
 	country_company_throughput_bonus_add = -0.10										
 	country_company_construction_efficiency_bonus_add = -0.10						
 }
-
-INJECT:unemployment_birth_penalty_state = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
-	state_birth_rate_mult = -0.6
-}

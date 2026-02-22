@@ -33,7 +33,7 @@ REPLACE_OR_CREATE:law_charitable_health_system = {
 	}
 
 	modifier = {
-		country_institution_cost_institution_health_system_mult = -0.2
+		country_institution_cost_institution_health_system_mult = -1.0
 		country_institution_health_system_max_investment_add = 2
 	}
 
@@ -44,7 +44,7 @@ REPLACE_OR_CREATE:law_charitable_health_system = {
 		interest_group_ig_devout_pop_attraction_mult = 0.10
 		state_food_security_add = 0.02
 		state_lower_strata_standard_of_living_add = 0.5
-		#state_tax_collection_mult = -0.02
+		state_tax_collection_mult = -0.02
 		
 	}
 	
@@ -77,7 +77,7 @@ REPLACE_OR_CREATE:law_private_health_insurance = {
 	}
 	
 	modifier = {
-		country_institution_cost_institution_health_system_mult = -0.4
+		country_institution_cost_institution_health_system_mult = -1.0
 		country_institution_health_system_max_investment_add = 2
 	}	
 	
@@ -87,7 +87,7 @@ REPLACE_OR_CREATE:law_private_health_insurance = {
 		interest_group_ig_petty_bourgeoisie_pop_attraction_mult = 0.10
 		state_mortality_wealth_mult = -0.002
 		state_upper_strata_standard_of_living_add = 0.5
-		#state_tax_collection_mult = -0.01
+		state_tax_collection_mult = -0.01
 		
 	}
 
@@ -112,6 +112,7 @@ REPLACE_OR_CREATE:law_public_health_insurance = {
 	}
 	
 	modifier = {
+		country_institution_cost_institution_health_system_mult = -1.0
 		country_institution_health_system_max_investment_add = 2
 	}		
 	
@@ -119,7 +120,7 @@ REPLACE_OR_CREATE:law_public_health_insurance = {
 	institution_modifier = {
 		state_mortality_mult = -0.05
 		state_standard_of_living_add = 0.5
-		#state_tax_collection_mult = -0.03
+		state_tax_collection_mult = -0.03
 		
 	}
 
